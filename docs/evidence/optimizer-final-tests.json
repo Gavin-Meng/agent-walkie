@@ -1,0 +1,109 @@
+{
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "Python 3.13.13",
+    "chromium_test": "Real Playwright Chromium with injected ASR and a fake Agent backend. No physical microphone or native Codex turn in this check."
+  },
+  "code_sha256": {
+    "walkie/optimizer.py": "d8f7d8752b4922f95ff094ea4c17c5c2fe28ccd17ec848b06e37c471ec1585f1",
+    "tests/test_optimizer.py": "18414708113261a7d02366b3f8660efb2744e1d17aebf709d499da09219ba969",
+    "tests/browser_optimizer.py": "5fcd63975728f0e6db8e9c448147812f1ade5349c8953c23e331efe63719fa26"
+  },
+  "unit": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "completed_utc": "2026-11-27T15:42:51.032+00:00",
+    "passed": 49,
+    "failed": 0,
+    "stdout_stderr": [
+      "test_ack_loss_leaves_dispatch_outcome_unknown (test_codex.CodexTest.test_ack_loss_leaves_dispatch_outcome_unknown) ... ok",
+      "test_changed_session_is_rejected_before_turn_start (test_codex.CodexTest.test_changed_session_is_rejected_before_turn_start) ... ok",
+      "test_disconnected_transport_can_be_reopened_for_reads (test_codex.CodexTest.test_disconnected_transport_can_be_reopened_for_reads) ... ok",
+      "test_pagination_and_event_deduplication_through_subprocess (test_codex.CodexTest.test_pagination_and_event_deduplication_through_subprocess) ... ok",
+      "test_server_request_is_visible_and_never_replied_to (test_codex.CodexTest.test_server_request_is_visible_and_never_replied_to) ... ok",
+      "test_active_list_keeps_original_row_indices (test_core.ControllerTest.test_active_list_keeps_original_row_indices) ... ok",
+      "test_bare_chinese_followup_uses_bound_session (test_core.ControllerTest.test_bare_chinese_followup_uses_bound_session) ... ok",
+      "test_cancel_invalidates_a_prepared_confirmation (test_core.ControllerTest.test_cancel_invalidates_a_prepared_confirmation) ... ok",
+      "test_coding_prompt_is_not_normalized_or_stripped (test_core.ControllerTest.test_coding_prompt_is_not_normalized_or_stripped) ... ok",
+      "test_duplicate_intent_is_suppressed_even_with_a_new_token (test_core.ControllerTest.test_duplicate_intent_is_suppressed_even_with_a_new_token) ... ok",
+      "test_preview_does_not_send_and_confirm_uses_the_grounded_id (test_core.ControllerTest.test_preview_does_not_send_and_confirm_uses_the_grounded_id) ... ok",
+      "test_refresh_cannot_rebind_an_ordinal_or_confirm_a_stale_preview (test_core.ControllerTest.test_refresh_cannot_rebind_an_ordinal_or_confirm_a_stale_preview) ... ok",
+      "test_unknown_outcome_cannot_be_retried_as_a_new_intent (test_core.ControllerTest.test_unknown_outcome_cannot_be_retried_as_a_new_intent) ... ok",
+      "test_controls_do_not_fall_through_to_task_text (test_core.IntentTest.test_controls_do_not_fall_through_to_task_text) ... ok",
+      "test_duplicate_names_require_a_row_selection (test_core.IntentTest.test_duplicate_names_require_a_row_selection) ... ok",
+      "test_mixed_language_ordinal (test_core.IntentTest.test_mixed_language_ordinal) ... ok",
+      "test_stale_explicit_current_does_not_fallback (test_core.IntentTest.test_stale_explicit_current_does_not_fallback) ... ok",
+      "test_task_preserves_technical_text (test_core.IntentTest.test_task_preserves_technical_text) ... ok",
+      "test_unbound_target_is_ambiguous (test_core.IntentTest.test_unbound_target_is_ambiguous) ... ok",
+      "test_yesterday_with_followup (test_core.IntentTest.test_yesterday_with_followup) ... ok",
+      "test_control_requires_same_origin (test_http.LocalBrowserBoundaryTest.test_control_requires_same_origin) ... ok",
+      "test_session_metadata_requires_local_token_and_host (test_http.LocalBrowserBoundaryTest.test_session_metadata_requires_local_token_and_host) ... ok",
+      "test_transcription_does_not_prepare_or_send (test_http.LocalBrowserBoundaryTest.test_transcription_does_not_prepare_or_send) ... ok",
+      "test_clear_minimal_text_never_calls_model (test_optimizer.OptimizerTest.test_clear_minimal_text_never_calls_model) ... ok",
+      "test_current_rule_set_has_no_eligible_model_edits (test_optimizer.OptimizerTest.test_current_rule_set_has_no_eligible_model_edits) ... ok",
+      "test_known_interior_fillers_with_asr_errors_are_left_intact (test_optimizer.OptimizerTest.test_known_interior_fillers_with_asr_errors_are_left_intact) ... ok",
+      "test_malformed_or_unauthorized_patch_gets_rejected (test_optimizer.OptimizerTest.test_malformed_or_unauthorized_patch_gets_rejected) ... ok",
+      "test_minimal_removes_only_a_delineated_opening_hesitation (test_optimizer.OptimizerTest.test_minimal_removes_only_a_delineated_opening_hesitation) ... ok",
+      "test_old_interior_patch_is_rejected_on_submission (test_optimizer.OptimizerTest.test_old_interior_patch_is_rejected_on_submission) ... ok",
+      "test_overlapping_hesitations_keep_the_words_in_conflict (test_optimizer.OptimizerTest.test_overlapping_hesitations_keep_the_words_in_conflict) ... ok",
+      "test_protects_unquoted_argument_lists (test_optimizer.OptimizerTest.test_protects_unquoted_argument_lists) ... ok",
+      "test_quoted_literal_and_numerical_self_repair_are_protected (test_optimizer.OptimizerTest.test_quoted_literal_and_numerical_self_repair_are_protected) ... ok",
+      "test_raw_and_structured_are_explicit (test_optimizer.OptimizerTest.test_raw_and_structured_are_explicit) ... ok",
+      "test_accepted_edit_keeps_original_task_route (test_scenarios.ControlScenariosTest.test_accepted_edit_keeps_original_task_route) ... ok",
+      "test_ambiguous_task_target_requests_clarification (test_scenarios.ControlScenariosTest.test_ambiguous_task_target_requests_clarification) ... ok",
+      "test_ask_uses_the_bound_session_and_preserves_task (test_scenarios.ControlScenariosTest.test_ask_uses_the_bound_session_and_preserves_task) ... ok",
+      "test_changed_turn_cannot_be_interrupted (test_scenarios.ControlScenariosTest.test_changed_turn_cannot_be_interrupted) ... ok",
+      "test_claude_request_cannot_silently_go_to_codex (test_scenarios.ControlScenariosTest.test_claude_request_cannot_silently_go_to_codex) ... ok",
+      "test_compound_control_select_then_resume (test_scenarios.ControlScenariosTest.test_compound_control_select_then_resume) ... ok",
+      "test_general_passthrough_requires_explicit_task_envelope (test_scenarios.ControlScenariosTest.test_general_passthrough_requires_explicit_task_envelope) ... ok",
+      "test_interrupt_targets_the_observed_turn_after_confirmation (test_scenarios.ControlScenariosTest.test_interrupt_targets_the_observed_turn_after_confirmation) ... ok",
+      "test_explicit_raw_preference_prevents_skill_loading (test_scenarios.WorkflowTest.test_explicit_raw_preference_prevents_skill_loading) ... ok",
+      "test_four_primary_scenarios_and_fallback (test_scenarios.WorkflowTest.test_four_primary_scenarios_and_fallback) ... ok",
+      "test_multiscenario_preserves_every_character (test_scenarios.WorkflowTest.test_multiscenario_preserves_every_character) ... ok",
+      "test_native_skill_exports_share_canonical_bytes (test_scenarios.WorkflowTest.test_native_skill_exports_share_canonical_bytes) ... ok",
+      "test_quoted_clause_is_not_a_second_workflow (test_scenarios.WorkflowTest.test_quoted_clause_is_not_a_second_workflow) ... ok",
+      "test_reads_mono_samples_within_limit (test_voice.AudioTest.test_reads_mono_samples_within_limit) ... ok",
+      "test_rejects_silence_before_ASR (test_voice.AudioTest.test_rejects_silence_before_ASR) ... ok",
+      "test_rejects_unbounded_or_incompatible_audio (test_voice.AudioTest.test_rejects_unbounded_or_incompatible_audio) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 49 tests in 0.369s",
+      "",
+      "OK"
+    ],
+    "raw_sha256": "6507cb38612ba30bb03f707eb166a844a53a1d80ed14510dc1628adf798dd3c0"
+  },
+  "browser": {
+    "command": "PYTHONPATH=. .venv/bin/python tests/browser_optimizer.py",
+    "completed_utc": "2026-11-27T15:42:54.404+00:00",
+    "result": "Chromium: raw text available before optimizer, late replies after editing and submitting ignored, confirmed requests sent once each.",
+    "raw_sha256": "95fa4df9276f32823bfb1969c3e6c6d27d787df25aa77d02104b062c9f65ec1c"
+  },
+  "archived_regressions": {
+    "tests": [
+      "test_known_interior_fillers_with_asr_errors_are_left_intact",
+      "test_old_interior_patch_is_rejected_on_submission"
+    ],
+    "before": {
+      "subtest_failures": 4,
+      "failures_in_order": [
+        "test_known_interior_fillers_with_asr_errors_are_left_intact",
+        "test_known_interior_fillers_with_asr_errors_are_left_intact",
+        "test_known_interior_fillers_with_asr_errors_are_left_intact",
+        "test_old_interior_patch_is_rejected_on_submission"
+      ],
+      "raw_sha256": "fa4327e9bc46ade85b4bfb220b8be89e398cf20d2cc38b46f74076db77309c49"
+    },
+    "after": {
+      "failed": 0,
+      "stdout_stderr": [
+        "..",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 0.001s",
+        "",
+        "OK"
+      ],
+      "raw_sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658"
+    }
+  }
+}

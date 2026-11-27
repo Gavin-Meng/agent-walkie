@@ -12,7 +12,7 @@ Agent Walkie shows your raw transcript first. Conservative edits are optional,
 and the selected coding workflow uses the existing Codex session. The panel
 shows native events as Codex runs.
 
-In a 30-case transcript pilot, the default path accepted 7 minimal edits.
+In an earlier 30-case transcript pilot, the default path accepted 7 minimal edits.
 All 7 matched the frozen references, and no annotated constraint was lost.
 An independent Chromium run used a complete speech clip to ask a question in
 an existing Codex session and verified the source file stayed unchanged.
@@ -82,7 +82,7 @@ selected server cannot observe.
 The panel forwards the confirmed task as text to Codex. Audio stays in browser
 and local process memory. Codex approval policy remains in effect. Native
 requests appear in the activity panel for handling in Codex.
-[Runtime behavior and limits](docs/architecture.md)
+[Runtime behavior and limits](docs/architecture.md) · [Technical audit (Chinese)](docs/technical-dossier.md)
 
 ## Compatibility
 

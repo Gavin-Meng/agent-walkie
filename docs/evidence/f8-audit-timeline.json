@@ -1,0 +1,31 @@
+{
+  "existing_evidence": "docs/evidence/experience-browser-f8.json",
+  "recording": {
+    "original_local_path": "benchmark/results/experience-browser-f8/demo.webm",
+    "sha256": "ddcc795f769969649a7830c9ea710939ed6b89875efc04b30738afa5a4018868",
+    "container_creation_utc": "2026-11-27T15:22:18.831000Z",
+    "container_duration_seconds": 32.48,
+    "fps": 25
+  },
+  "browser_clock_origin": "tests/live_browser.py browser_start before page.goto",
+  "browser_clock_ms": {
+    "recording_ready_approx": 2740,
+    "stop_requested_approx": 5293,
+    "preview_observed_approx": 18469
+  },
+  "confirmation_clock_origin": "tests/live_browser.py send_at before click",
+  "confirmation_clock_ms": {
+    "confirmation_requested": 0,
+    "acknowledgement_observed": 1429,
+    "completed_event_observed": 5264
+  },
+  "outcome": {
+    "synthetic_audio": true,
+    "native_codex": true,
+    "native_result": "completed",
+    "same_thread": true,
+    "expected_history_marker": "ORBIT-431",
+    "other_thread_unchanged": true
+  },
+  "collection_boundary": "Relative values are calculated only from this one receipt. Upload/optimizer timestamps and the exact preview-to-send gap were not stored."
+}

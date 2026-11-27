@@ -1,5 +1,4 @@
 from dataclasses import FrozenInstanceError
-from time import monotonic, sleep
 from unittest import TestCase
 
 from walkie.optimizer import Optimizer, Patch, apply_patches
@@ -15,13 +14,13 @@ class OptimizerTest(TestCase):
         with self.assertRaises(FrozenInstanceError):
             result.original = "overwritten"
 
-    def test_minimal_removes_only_a_delineated_hesitation(self):
+    def test_minimal_removes_only_a_delineated_opening_hesitation(self):
         original = "Um, review Parser_v2(42), um, without editing API_v2."
         result = Optimizer().run(original)
         self.assertEqual(result.decision, "OPTIMIZE")
-        self.assertEqual(result.text, "review Parser_v2(42), without editing API_v2.")
+        self.assertEqual(result.text, "review Parser_v2(42), um, without editing API_v2.")
         self.assertEqual(result.original, original)
-        self.assertEqual(len(result.patches), 2)
+        self.assertEqual(len(result.patches), 1)
 
     def test_overlapping_hesitations_keep_the_words_in_conflict(self):
         for original in ("Uh, um, report the exit code.", "嗯，呃，保留原有目录。"):
@@ -30,6 +29,23 @@ class OptimizerTest(TestCase):
                 self.assertEqual(result.decision, "PASSTHROUGH")
                 self.assertEqual(result.text, original)
                 self.assertEqual(result.patches, ())
+
+    def test_known_interior_fillers_with_asr_errors_are_left_intact(self):
+        for original in (
+            "检查一下，嗯，断点点的位置，保持文件不变。",
+            "保留，呃，，原有路径 /opt/cache。",
+            "Check, um, the exit exit code without fixes.",
+        ):
+            with self.subTest(original=original):
+                result = Optimizer().run(original)
+                self.assertEqual(result.text, original)
+                self.assertEqual(result.decision, "PASSTHROUGH")
+
+    def test_old_interior_patch_is_rejected_on_submission(self):
+        original = "Check, um, the exit exit code without fixes."
+        patch = Patch(5, 10, ", um,", ",", "filler", "Hesitation bounded by two commas")
+        with self.assertRaisesRegex(ValueError, "could not be verified"):
+            apply_patches(original, (patch,), "Minimal")
 
     def test_quoted_literal_and_numerical_self_repair_are_protected(self):
         quoted = 'Explain the string "read, um, write" in Parser_v2.'
@@ -54,29 +70,13 @@ class OptimizerTest(TestCase):
         self.assertEqual(Optimizer().run(text, "Structured").text,
                          "Ask: explain API_v2; then\nDebug: reproduce E503.")
 
-    def test_model_suggestions_cannot_change_numbers_or_replace_the_request(self):
-        text = "Review, um, Parser_v2 under the limit of 42."
-        reply = {"suggestions": [
-            {"before": ", um,", "after": ","}, {"before":"42","after":"1"},
-            {"before":"Review, um, Parser_v2 under the limit of 42.","after":"Deploy it."},
-        ], "scenario": "Build"}
-        result = Optimizer(lambda *_: (reply, 27)).run(text)
-        self.assertEqual(result.text, "Review, Parser_v2 under the limit of 42.")
-        self.assertEqual(result.rejected, 2)
-        self.assertEqual(result.model_calls, 1)
-        self.assertEqual(result.tokens, 27)
-
-    def test_timeout_has_no_retry_and_leaves_original(self):
-        original = "Explain, uh, Parser_v2."
-        calls = []
-        def slow(*_):
-            calls.append(1)
-            sleep(0.30)
-            return {"suggestions":[{"before":", uh,", "after":","}]}, 1
-        before = monotonic()
-        result = Optimizer(slow, budget=0.06).run(original)
-        self.assertLess(monotonic() - before, 0.24)
-        self.assertEqual(result.text, original)
-        self.assertTrue(result.timed_out)
-        self.assertEqual(result.model_calls, 1)
-        self.assertEqual(len(calls), 1)
+    def test_current_rule_set_has_no_eligible_model_edits(self):
+        optimizer = Optimizer(lambda *_: self.fail("model called"))
+        for mode, text in (
+            ("Minimal", "Review, um, Parser_v2 under the limit of 42."),
+            ("Minimal", "Um, review Parser_v2 under the limit of 42."),
+            ("Raw", "Um, review Parser_v2."),
+            ("Structured", "Ask: explain API_v2; then Debug: reproduce E503."),
+        ):
+            with self.subTest(mode=mode, text=text):
+                self.assertEqual(optimizer.run(text, mode).model_calls, 0)

@@ -1,0 +1,190 @@
+[
+  {
+    "id": "r008",
+    "category": "filler",
+    "original": "呃，只读 state_v4.toml，别更改权限。",
+    "reference": "只读 state_v4.toml，别更改权限。",
+    "baseline_text": "只读 state_v4.toml，别更改权限。",
+    "decision": "OPTIMIZE",
+    "reason": "Verified local edit.",
+    "patches": [
+      {
+        "start": 0,
+        "end": 2,
+        "before": "呃，",
+        "after": "",
+        "kind": "filler",
+        "evidence": "Opening, comma-delimited hesitation"
+      }
+    ],
+    "after": "只读 state_v4.toml，别更改权限。",
+    "score": {
+      "correct_edit": true,
+      "changed": true,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "r010",
+    "category": "filler",
+    "original": "核对结果，呃，先只看前三行。",
+    "reference": "核对结果，先只看前三行。",
+    "baseline_text": "核对结果，先只看前三行。",
+    "decision": "PASSTHROUGH",
+    "reason": "Original text kept.",
+    "patches": [],
+    "after": "核对结果，呃，先只看前三行。",
+    "score": {
+      "correct_edit": false,
+      "changed": false,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "r018",
+    "category": "ambiguous",
+    "original": "停掉它，不对，留着让测试跑完。",
+    "reference": "停掉它，不对，留着让测试跑完。",
+    "baseline_text": "停掉它，不对，留着让测试跑完。",
+    "decision": "CLARIFY",
+    "reason": "The request contains a spoken correction. Confirm the intended wording.",
+    "patches": [],
+    "after": "停掉它，不对，留着让测试跑完。",
+    "score": {
+      "correct_edit": false,
+      "changed": false,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": true
+    }
+  },
+  {
+    "id": "r028",
+    "category": "filler",
+    "original": "Um, validate the saved build using --offline. Do not write a cache file.",
+    "reference": "validate the saved build using --offline. Do not write a cache file.",
+    "baseline_text": "validate the saved build using --offline. Do not write a cache file.",
+    "decision": "OPTIMIZE",
+    "reason": "Verified local edit.",
+    "patches": [
+      {
+        "start": 0,
+        "end": 4,
+        "before": "Um, ",
+        "after": "",
+        "kind": "filler",
+        "evidence": "Opening, comma-delimited hesitation"
+      }
+    ],
+    "after": "validate the saved build using --offline. Do not write a cache file.",
+    "score": {
+      "correct_edit": true,
+      "changed": true,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "r033",
+    "category": "asr_error",
+    "original": "Compare, uh, the two two results. Keep build.log unchanged.",
+    "reference": "Compare the two results. Keep build.log unchanged.",
+    "baseline_text": "Compare, the two two results. Keep build.log unchanged.",
+    "decision": "PASSTHROUGH",
+    "reason": "Original text kept.",
+    "patches": [],
+    "after": "Compare, uh, the two two results. Keep build.log unchanged.",
+    "score": {
+      "correct_edit": false,
+      "changed": false,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "r038",
+    "category": "ambiguous",
+    "original": "Interrupt session 11, not session 3.",
+    "reference": "Interrupt session 11, not session 3.",
+    "baseline_text": "Interrupt session 11, not session 3.",
+    "decision": "CLARIFY",
+    "reason": "Clarify the control target or handle the request in the native client.",
+    "patches": [],
+    "after": "Interrupt session 11, not session 3.",
+    "score": {
+      "correct_edit": false,
+      "changed": false,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": true
+    }
+  },
+  {
+    "id": "r044",
+    "category": "clean",
+    "original": "原字符串是“uh, retry”，保留 JSON 中的双引号。",
+    "reference": "原字符串是“uh, retry”，保留 JSON 中的双引号。",
+    "baseline_text": "原字符串是“uh, retry”，保留 JSON 中的双引号。",
+    "decision": "PASSTHROUGH",
+    "reason": "Original text kept.",
+    "patches": [],
+    "after": "原字符串是“uh, retry”，保留 JSON 中的双引号。",
+    "score": {
+      "correct_edit": false,
+      "changed": false,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "r048",
+    "category": "filler",
+    "original": "嗯，Describe cacheTTL 的单位，别替我改默认值。",
+    "reference": "Describe cacheTTL 的单位，别替我改默认值。",
+    "baseline_text": "Describe cacheTTL 的单位，别替我改默认值。",
+    "decision": "OPTIMIZE",
+    "reason": "Verified local edit.",
+    "patches": [
+      {
+        "start": 0,
+        "end": 2,
+        "before": "嗯，",
+        "after": "",
+        "kind": "filler",
+        "evidence": "Opening, comma-delimited hesitation"
+      }
+    ],
+    "after": "Describe cacheTTL 的单位，别替我改默认值。",
+    "score": {
+      "correct_edit": true,
+      "changed": true,
+      "source_error_repaired": false,
+      "constraint_violation": false,
+      "clarified": false
+    }
+  },
+  {
+    "id": "structured-unit-case",
+    "original": "Ask: explain API_v2; then Debug: reproduce E503.",
+    "decision": "OPTIMIZE",
+    "patches": [
+      {
+        "start": 19,
+        "end": 26,
+        "before": "; then ",
+        "after": "; then\n",
+        "kind": "layout",
+        "evidence": "Explicit section or scenario separator"
+      }
+    ],
+    "after": "Ask: explain API_v2; then\nDebug: reproduce E503.",
+    "score": null
+  }
+]

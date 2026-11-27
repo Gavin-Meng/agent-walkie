@@ -21,7 +21,7 @@ def main() -> int:
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--no-browser", action="store_true")
     serve.add_argument("--codex", default="codex", help="Codex CLI executable.")
-    serve.add_argument("--optimizer-url", help="Experimental loopback model optimizer. Disabled unless set.")
+    serve.add_argument("--optimizer-url", help="Experimental loopback optimizer endpoint. Current rules offer no model patches.")
     serve.add_argument("--optimizer-timeout-ms", type=int, default=1000)
     transports = serve.add_mutually_exclusive_group()
     transports.add_argument("--stdio", action="store_true", help="Start an independent App Server.")

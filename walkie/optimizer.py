@@ -11,7 +11,6 @@ from .scenarios import CONTROL_ONLY, LITERAL, explicit_clauses
 
 MODES = ("Minimal", "Raw", "Structured")
 LEADING_FILLER = re.compile(r"^(?:um|uh|嗯|呃)\s*[,，][ \t]*(?=\S)", re.I)
-MID_FILLER = re.compile(r"(?<=.)[,，][ \t]*(?:um|uh|嗯|呃)[ \t]*[,，](?=[ \t]*\S)", re.I)
 SECTION = re.compile(r"[;；][ \t]+(?=(?:requirements?|constraints?|steps?|acceptance|需求|约束|步骤|验收)\s*[:：])", re.I)
 SELF_REPAIR = re.compile(r"[,，;；]\s*(?:no\s+wait\b|sorry[, ]+i mean\b|no[, ]+i mean\b|不对|等等，我是说|我的意思是)", re.I)
 UNCLEAR_CONTROL = re.compile(
@@ -20,8 +19,6 @@ UNCLEAR_CONTROL = re.compile(
     r"(?:切到|切换到|中断|继续)\s*(?:那个|另一个|哪一个)(?:会话|任务))", re.I,
 )
 QUALITY_MARKERS = re.compile(r"\[(?:inaudible|unintelligible|unclear|听不清)\]|<unk>|\ufffd", re.I)
-EXPRESSION = re.compile(r"\([^()\n]*\)|\[[^\[\]\n]*\]|\{[^{}\n]*\}")
-MENTION = re.compile(r"\b(?:literal|tokens?|identifiers?|values?|states?|word)\b|字面量|标识符|取值", re.I)
 
 
 @dataclass(frozen=True)
@@ -81,12 +78,8 @@ def _allowed(text: str, mode: str) -> tuple[Patch, ...]:
     protected = _protected(text)
     allowed = []
     leading = LEADING_FILLER.match(text)
-    if leading and _outside(*leading.span(), protected):
+    if leading and not LEADING_FILLER.match(text[leading.end():]) and _outside(*leading.span(), protected):
         allowed.append(Patch(*leading.span(), leading[0], "", "filler", "Opening, comma-delimited hesitation"))
-    expression = protected + [(m.start(), m.end()) for m in EXPRESSION.finditer(text)]
-    for match in MID_FILLER.finditer(text):
-        if _outside(*match.span(), expression) and not MENTION.search(text):
-            allowed.append(Patch(*match.span(), match[0], match[0][0], "filler", "Hesitation bounded by two commas"))
     if mode == "Structured":
         for match in [*explicit_clauses(text), *SECTION.finditer(text)]:
             if _outside(*match.span(), protected):
@@ -177,6 +170,7 @@ class Optimizer:
         timed_out = False
         hint = None
         selected = allowed
+        # The current Minimal rules only offer an opening deletion. No model patch is eligible.
         if (self.proposer and mode == "Minimal" and allowed and len(original) <= 768
                 and all(patch.start > 0 for patch in allowed)):
             # Give cleanup and response serialization a small part of the budget.

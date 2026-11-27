@@ -10,7 +10,7 @@ Agent Walkie 是面向 Vibe Coding 的轻量语音原生 Agent Harness 控制层
 
 [English](README.md) · [Linux Demo](docs/demo.mp4) · [评测](benchmark/README.md)
 
-在 30 条冻结转录的初测中，默认路径接受 7 条修改，均匹配预先标注的最小修改，
+在较早的 30 条冻结转录初测中，默认路径接受 7 条修改，均匹配预先标注的最小修改，
 未发现所标注的关键约束丢失。真实 Codex 语音 Ask 验收命中已有会话，并核对源文件未变。
 [初测与原生回执](docs/optimizer-validation.md)
 
@@ -40,7 +40,7 @@ ASR 模型下载约 838 MiB。第一次转录会加载模型。如果浏览器�
 
 编辑模式默认 **Minimal**，只提出可校验的局部修改。**Raw** 保留转录，
 **Structured** 由用户主动选择。澄清前，界面保留用户听到或编辑过的文字。
-默认路径在本机运行，Optimizer 无额外模型调用。可选的 LLM 优化需要显式启用。
+当前路径在本机运行，Optimizer 无额外模型调用。
 
 | 命令 | 操作 |
 | --- | --- |
@@ -83,6 +83,6 @@ ASR 模型下载约 838 MiB。第一次转录会加载模型。如果浏览器�
 - **Claude Code** 已调查 SDK，实际运行返回登录错误。
 - **Kimi Code / OpenCode** 已核对接口与 Skills 目录，适配待验证。
 
-[产品体验与 Mac 验收](docs/product-acceptance.md) · [复用决策](REUSE.md) · [场景与客户端](docs/scenarios.md) · [架构与边界](docs/architecture.md) · [实测证据](docs/optimizer-validation.md) · [路线图](docs/roadmap.md) · [贡献](CONTRIBUTING.md) · [厂商合作](docs/hardware-partnership.md)
+[产品体验与 Mac 验收](docs/product-acceptance.md) · [复用决策](REUSE.md) · [场景与客户端](docs/scenarios.md) · [架构与边界](docs/architecture.md) · [技术审计](docs/technical-dossier.md) · [路线图](docs/roadmap.md) · [贡献](CONTRIBUTING.md) · [厂商合作](docs/hardware-partnership.md)
 
 代码采用 [Apache License 2.0](LICENSE)。模型与运行依赖见 [第三方说明](THIRD_PARTY_NOTICES.md)。

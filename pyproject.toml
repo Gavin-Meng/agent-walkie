@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-walkie"
+version = "0.2.1"
+description = "A precision-first voice workflow for coding agents."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "Apache-2.0"
+dependencies = ["numpy==2.4.3", "sherpa-onnx==2.0.3", "websockets==16.0"]
+
+[project.optional-dependencies]
+test = ["playwright==1.65.2"]
+
+[project.scripts]
+agent-walkie = "walkie.__main__:main"
+
+[tool.setuptools]
+packages = ["walkie"]
+
+[tool.setuptools.package-data]
+walkie = ["static/*", "skills/*/*"]

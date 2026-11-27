@@ -1,0 +1,7 @@
+{
+  "matched_existing_thread": true,
+  "matched_running_turn": true,
+  "native_acknowledgment": "interruptRequested",
+  "native_status": "interrupted",
+  "confirm_to_event_ms": 153
+}

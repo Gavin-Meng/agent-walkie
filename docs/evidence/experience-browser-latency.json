@@ -1,0 +1,138 @@
+{
+  "mode": "Linux Chromium Open WAV",
+  "browser": "159.0.8154.6",
+  "rows": [
+    {
+      "upload_to_raw_ms": 11573.80000114441,
+      "asr_ms": 11546.999081969261,
+      "optimizer_ms": 0.18715858459472656,
+      "optimizer_http_ms": 8.610000000000001,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 1,
+      "phase": "cold",
+      "process_start_to_listen_ms": 987.3705077916384
+    },
+    {
+      "upload_to_raw_ms": 1266.8999996185303,
+      "asr_ms": 1245.557352900505,
+      "optimizer_ms": 0.12968853116035461,
+      "optimizer_http_ms": 19.934,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 1,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 1572.5,
+      "asr_ms": 1546.7122718691826,
+      "optimizer_ms": 0.13666413724422455,
+      "optimizer_http_ms": 7.723,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 1,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 1586.8000011444092,
+      "asr_ms": 1564.2078183591366,
+      "optimizer_ms": 0.1159273087978363,
+      "optimizer_http_ms": 3.074,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 1,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 11952.5,
+      "asr_ms": 11898.045219480991,
+      "optimizer_ms": 0.17150305211544037,
+      "optimizer_http_ms": 10.494,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 2,
+      "phase": "cold",
+      "process_start_to_listen_ms": 1147.3159287124872
+    },
+    {
+      "upload_to_raw_ms": 1059.2000007629395,
+      "asr_ms": 1023.8858666270971,
+      "optimizer_ms": 0.13396143913269043,
+      "optimizer_http_ms": 5.166,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 2,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 1075.0,
+      "asr_ms": 1053.1805735081434,
+      "optimizer_ms": 0.10759569704532623,
+      "optimizer_http_ms": 6.9319999999999995,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 2,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 996.7999992370605,
+      "asr_ms": 970.5534130334854,
+      "optimizer_ms": 0.07923319935798645,
+      "optimizer_http_ms": 5.484,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 2,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 10673.60000038147,
+      "asr_ms": 10623.566692695022,
+      "optimizer_ms": 0.1533031463623047,
+      "optimizer_http_ms": 9.956999999999999,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 3,
+      "phase": "cold",
+      "process_start_to_listen_ms": 860.9943520277739
+    },
+    {
+      "upload_to_raw_ms": 1039.8000011444092,
+      "asr_ms": 1012.4317072331905,
+      "optimizer_ms": 0.105319544672966,
+      "optimizer_http_ms": 6.153,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 3,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 1053.6999988555908,
+      "asr_ms": 1028.7302639335394,
+      "optimizer_ms": 0.14597922563552856,
+      "optimizer_http_ms": 3.705,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 3,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    },
+    {
+      "upload_to_raw_ms": 1200.7999992370605,
+      "asr_ms": 1161.4427007734776,
+      "optimizer_ms": 0.15275925397872925,
+      "optimizer_http_ms": 3.251,
+      "model_calls": 0,
+      "transcript": "Continue the second session.",
+      "process": 3,
+      "phase": "warm",
+      "process_start_to_listen_ms": null
+    }
+  ]
+}

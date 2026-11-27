@@ -1,0 +1,22 @@
+name: Hardware compatibility or technical partnership
+description: Share a device test result or point to an SDK for Agent Walkie.
+title: "[Hardware] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Vendor, model and firmware
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS, browser and connection type
+      placeholder: macOS, Chromium, USB Audio
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Audio, controls or status observed
+      description: Include a public protocol or SDK link when available. Keep private recordings and credentials out of the issue.
+    validations:
+      required: true

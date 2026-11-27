@@ -1,0 +1,48 @@
+{
+  "snr_db": 8,
+  "seed": 42,
+  "samples": [
+    {
+      "id": "a02",
+      "transcript": "杨继业在A G P C中才对了。",
+      "asr_ms": 1577.458655461669,
+      "pipeline_ms": 1577.8165329247713,
+      "text": "杨继业在A G P C中才对了。",
+      "decision": "PASSTHROUGH",
+      "calls": 0,
+      "ms": 0.17495639622211456,
+      "tokens": 0,
+      "timeout": false,
+      "route_ms": 0.18292106688022614,
+      "gate_ms": 0.12151896953582764,
+      "model_ms": 0.0,
+      "validation_ms": 0.05173124372959137,
+      "scenario": "General",
+      "rejected": 0,
+      "intent": "noop",
+      "clean_transcript": "让第二个 agent 继续刚才的任务。",
+      "clean_intent": "resume_session"
+    },
+    {
+      "id": "a08",
+      "transcript": "Please do not resume session two.",
+      "asr_ms": 1092.0048095285892,
+      "pipeline_ms": 1092.3607125878334,
+      "text": "Please do not resume session two.",
+      "decision": "PASSTHROUGH",
+      "calls": 0,
+      "ms": 0.1857709139585495,
+      "tokens": 0,
+      "timeout": false,
+      "route_ms": 0.17013214528560638,
+      "gate_ms": 0.12062676250934601,
+      "model_ms": 0.0,
+      "validation_ms": 0.06324425339698792,
+      "scenario": "General",
+      "rejected": 0,
+      "intent": "noop",
+      "clean_transcript": "Please do not resume session two.",
+      "clean_intent": "noop"
+    }
+  ]
+}

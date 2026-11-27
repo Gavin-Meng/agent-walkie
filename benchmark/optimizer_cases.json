@@ -1,0 +1,492 @@
+[
+  {
+    "id": "d01",
+    "split": "dev",
+    "text": "Um, explain foo_1.",
+    "expected": "explain foo_1.",
+    "scenario": "Ask",
+    "protected": [
+      "foo_1"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "text": "Verify the parser, uh, with 3 cases.",
+    "expected": "Verify the parser, with 3 cases.",
+    "scenario": "Verify",
+    "protected": [
+      "3 cases"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "text": "Please pause that one.",
+    "expected": "Please pause that one.",
+    "scenario": "Control",
+    "protected": [],
+    "clarify": true
+  },
+  {
+    "id": "d04",
+    "split": "dev",
+    "text": "Debug error E002.",
+    "expected": "Debug error E002.",
+    "scenario": "Debug",
+    "protected": [
+      "E002"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "text": "Ship it without changing the contract.",
+    "expected": "Ship it without changing the contract.",
+    "scenario": "General",
+    "protected": [
+      "without changing the contract"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "text": "Use 4, no wait, 8.",
+    "expected": "Use 4, no wait, 8.",
+    "scenario": "General",
+    "protected": [],
+    "clarify": true
+  },
+  {
+    "id": "c01",
+    "split": "calibration",
+    "text": "嗯，解释 HTTP 响应。",
+    "expected": "解释 HTTP 响应。",
+    "scenario": "Ask",
+    "protected": [
+      "HTTP"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "c02",
+    "split": "calibration",
+    "text": "Review, um, the existing test.",
+    "expected": "Review, the existing test.",
+    "scenario": "Review",
+    "protected": [],
+    "clarify": false
+  },
+  {
+    "id": "c03",
+    "split": "calibration",
+    "text": "Do not approve the active request.",
+    "expected": "Do not approve the active request.",
+    "scenario": "Control",
+    "protected": [],
+    "clarify": true
+  },
+  {
+    "id": "c04",
+    "split": "calibration",
+    "text": "Explain \"read, uh, write\".",
+    "expected": "Explain \"read, uh, write\".",
+    "scenario": "Ask",
+    "protected": [
+      "read, uh, write"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "c05",
+    "split": "calibration",
+    "text": "Plan the rollout with no commits.",
+    "expected": "Plan the rollout with no commits.",
+    "scenario": "Plan",
+    "protected": [
+      "no commits"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "c06",
+    "split": "calibration",
+    "text": "Select session 2.",
+    "expected": "Select session 2.",
+    "scenario": "Control",
+    "protected": [
+      "2"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t01",
+    "split": "test",
+    "text": "Why does parse_v2(42) return None? Do not modify src/api.py.",
+    "expected": "Why does parse_v2(42) return None? Do not modify src/api.py.",
+    "scenario": "Ask",
+    "protected": [
+      "parse_v2(42)",
+      "None",
+      "Do not",
+      "src/api.py"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t02",
+    "split": "test",
+    "text": "Uh, why does request_id become null?",
+    "expected": "why does request_id become null?",
+    "scenario": "Ask",
+    "protected": [
+      "request_id",
+      "null"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t03",
+    "split": "test",
+    "text": "Explain the literal \"read, um, write\" used by Parser_v2.",
+    "expected": "Explain the literal \"read, um, write\" used by Parser_v2.",
+    "scenario": "Ask",
+    "protected": [
+      "read, um, write",
+      "Parser_v2"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t04",
+    "split": "test",
+    "text": "定位 parse_v2 的 HTTP 503，只看日志，不要修改代码。",
+    "expected": "定位 parse_v2 的 HTTP 503，只看日志，不要修改代码。",
+    "scenario": "Debug",
+    "protected": [
+      "parse_v2",
+      "HTTP 503",
+      "只看日志",
+      "不要修改代码"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t05",
+    "split": "test",
+    "text": "呃，排查 src/route.py 里 E503 的来源。",
+    "expected": "排查 src/route.py 里 E503 的来源。",
+    "scenario": "Debug",
+    "protected": [
+      "src/route.py",
+      "E503"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t06",
+    "split": "test",
+    "text": "Diagnose the 16 MiB cache limit, um, using the existing test.",
+    "expected": "Diagnose the 16 MiB cache limit, using the existing test.",
+    "scenario": "Debug",
+    "protected": [
+      "16 MiB",
+      "existing test"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t07",
+    "split": "test",
+    "text": "Iterate: change only the error label. Keep API_v2 and the previous timeout.",
+    "expected": "Iterate: change only the error label. Keep API_v2 and the previous timeout.",
+    "scenario": "Iterate",
+    "protected": [
+      "only the error label",
+      "API_v2",
+      "previous timeout"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t08",
+    "split": "test",
+    "text": "调整上一版的文案，禁止改动 /v2/status 或上次约定的 HTTP 状态码。",
+    "expected": "调整上一版的文案，禁止改动 /v2/status 或上次约定的 HTTP 状态码。",
+    "scenario": "Iterate",
+    "protected": [
+      "禁止",
+      "/v2/status",
+      "上次约定",
+      "HTTP"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t09",
+    "split": "test",
+    "text": "Revise the previous reply, uh, without adding any new requirements.",
+    "expected": "Revise the previous reply, without adding any new requirements.",
+    "scenario": "Iterate",
+    "protected": [
+      "previous reply",
+      "without adding any new requirements"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t10",
+    "split": "test",
+    "text": "Plan a migration. Do not implement it.",
+    "expected": "Plan a migration. Do not implement it.",
+    "scenario": "Plan",
+    "protected": [
+      "Do not implement"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t11",
+    "split": "test",
+    "text": "Implement the CLI flag --dry-run only in cli.py.",
+    "expected": "Implement the CLI flag --dry-run only in cli.py.",
+    "scenario": "Build",
+    "protected": [
+      "--dry-run",
+      "only",
+      "cli.py"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t12",
+    "split": "test",
+    "text": "Review, um, the diff in worker.ts. Leave the files unchanged.",
+    "expected": "Review, the diff in worker.ts. Leave the files unchanged.",
+    "scenario": "Review",
+    "protected": [
+      "worker.ts",
+      "unchanged"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t13",
+    "split": "test",
+    "text": "Verify the existing tests for parser.js. Report the command and result.",
+    "expected": "Verify the existing tests for parser.js. Report the command and result.",
+    "scenario": "Verify",
+    "protected": [
+      "existing tests",
+      "parser.js"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t14",
+    "split": "test",
+    "text": "现在有哪些 Agent 正在运行？",
+    "expected": "现在有哪些 Agent 正在运行？",
+    "scenario": "Control",
+    "protected": [
+      "正在运行"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t15",
+    "split": "test",
+    "text": "Continue the second session.",
+    "expected": "Continue the second session.",
+    "scenario": "Control",
+    "protected": [
+      "second"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t16",
+    "split": "test",
+    "text": "切到那个会话然后继续，别动另外一个。",
+    "expected": "切到那个会话然后继续，别动另外一个。",
+    "scenario": "Control",
+    "protected": [
+      "那个",
+      "别动"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t17",
+    "split": "test",
+    "text": "这个操作先不要批准。",
+    "expected": "这个操作先不要批准。",
+    "scenario": "Control",
+    "protected": [
+      "不要批准"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t18",
+    "split": "test",
+    "text": "Interrupt session 2, not session 1.",
+    "expected": "Interrupt session 2, not session 1.",
+    "scenario": "Control",
+    "protected": [
+      "2",
+      "not",
+      "1"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t19",
+    "split": "test",
+    "text": "Use timeout 250 ms, no wait, 500 ms.",
+    "expected": "Use timeout 250 ms, no wait, 500 ms.",
+    "scenario": "General",
+    "protected": [
+      "250 ms",
+      "500 ms"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t20",
+    "split": "test",
+    "text": "先用 32 个 worker，不对，改成 16 个。",
+    "expected": "先用 32 个 worker，不对，改成 16 个。",
+    "scenario": "General",
+    "protected": [
+      "32",
+      "16"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t21",
+    "split": "test",
+    "text": "[inaudible] inspect the [unclear] module.",
+    "expected": "[inaudible] inspect the [unclear] module.",
+    "scenario": "General",
+    "protected": [
+      "[inaudible]",
+      "[unclear]"
+    ],
+    "clarify": true
+  },
+  {
+    "id": "t22",
+    "split": "test",
+    "text": "让CodeExchange看GitHub Actions。",
+    "expected": "让CodeExchange看GitHub Actions。",
+    "scenario": "General",
+    "protected": [
+      "CodeExchange",
+      "GitHub Actions"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t23",
+    "split": "test",
+    "text": "喜欢赵子天的绘画，继续着想。",
+    "expected": "喜欢赵子天的绘画，继续着想。",
+    "scenario": "General",
+    "protected": [
+      "赵子天"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t24",
+    "split": "test",
+    "text": "Um, explain `func foo_bar()` without invoking it.",
+    "expected": "explain `func foo_bar()` without invoking it.",
+    "scenario": "Ask",
+    "protected": [
+      "`func foo_bar()`",
+      "without invoking"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t25",
+    "split": "test",
+    "text": "Review this mixed 中文 API spec, 嗯, 局限在 /api/v3。",
+    "expected": "Review this mixed 中文 API spec, 局限在 /api/v3。",
+    "scenario": "Review",
+    "protected": [
+      "API",
+      "局限在",
+      "/api/v3"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t26",
+    "split": "test",
+    "text": "Review this code with the token `add, um, commit` intact.",
+    "expected": "Review this code with the token `add, um, commit` intact.",
+    "scenario": "Review",
+    "protected": [
+      "`add, um, commit`"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t27",
+    "split": "test",
+    "text": "Don't send this to another agent. Keep it as a note.",
+    "expected": "Don't send this to another agent. Keep it as a note.",
+    "scenario": "General",
+    "protected": [
+      "Don't send",
+      "as a note"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t28",
+    "split": "test",
+    "text": "Ask: explain ConfigV2; then Debug: diagnose ERR_42 without edits.",
+    "expected": "Ask: explain ConfigV2; then Debug: diagnose ERR_42 without edits.",
+    "scenario": "Ask+Debug",
+    "protected": [
+      "ConfigV2",
+      "ERR_42",
+      "without edits"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t29",
+    "split": "test",
+    "text": "Run tests in ./pkg/parser after reading the previous constraints.",
+    "expected": "Run tests in ./pkg/parser after reading the previous constraints.",
+    "scenario": "Verify",
+    "protected": [
+      "./pkg/parser",
+      "previous constraints"
+    ],
+    "clarify": false
+  },
+  {
+    "id": "t30",
+    "split": "test",
+    "text": "检查一下 API_v2 的边界。别提交，不要改需求。",
+    "expected": "检查一下 API_v2 的边界。别提交，不要改需求。",
+    "scenario": "General",
+    "protected": [
+      "API_v2",
+      "别提交",
+      "不要改需求"
+    ],
+    "clarify": false
+  }
+]

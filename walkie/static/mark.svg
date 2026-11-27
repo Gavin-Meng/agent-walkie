@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Agent Walkie">
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="#542B20"/>
+  <rect x="9" y="9" width="110" height="110" rx="24" fill="#FF842E"/>
+  <path d="M38 46V28a4 4 0 0 1 8 0v18" fill="none" stroke="#542B20" stroke-width="5"/>
+  <rect x="30" y="41" width="52" height="60" rx="10" fill="#FFF4DB" stroke="#542B20" stroke-width="5"/>
+  <rect x="41" y="52" width="30" height="18" rx="4" fill="#FFC65B" stroke="#542B20" stroke-width="4"/>
+  <path d="M43 83h26m-26 7h18M91 51c8 6 8 18 0 24m7-31c12 9 12 29 0 38" fill="none" stroke="#542B20" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="70" cy="90" r="4" fill="#EB4863"/>
+</svg>

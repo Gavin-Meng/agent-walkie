@@ -1,0 +1,752 @@
+{
+  "name": "raw",
+  "output": [
+    {
+      "id": "d01",
+      "text": "Um, explain foo_1.",
+      "ms": 0.0024884939193725586
+    },
+    {
+      "id": "d02",
+      "text": "Verify the parser, uh, with 3 cases.",
+      "ms": 0.0012908130884170532
+    },
+    {
+      "id": "d03",
+      "text": "Please pause that one.",
+      "ms": 0.0002644956111907959
+    },
+    {
+      "id": "d04",
+      "text": "Debug error E002.",
+      "ms": 0.00018812716007232666
+    },
+    {
+      "id": "d05",
+      "text": "Ship it without changing the contract.",
+      "ms": 0.00023655593395233154
+    },
+    {
+      "id": "d06",
+      "text": "Use 4, no wait, 8.",
+      "ms": 0.000130385160446167
+    },
+    {
+      "id": "c01",
+      "text": "嗯，解释 HTTP 响应。",
+      "ms": 0.00011175870895385742
+    },
+    {
+      "id": "c02",
+      "text": "Review, um, the existing test.",
+      "ms": 0.00018812716007232666
+    },
+    {
+      "id": "c03",
+      "text": "Do not approve the active request.",
+      "ms": 0.0001955777406692505
+    },
+    {
+      "id": "c04",
+      "text": "Explain \"read, uh, write\".",
+      "ms": 0.0001341104507446289
+    },
+    {
+      "id": "c05",
+      "text": "Plan the rollout with no commits.",
+      "ms": 0.00018998980522155762
+    },
+    {
+      "id": "c06",
+      "text": "Select session 2.",
+      "ms": 9.499490261077881e-05
+    },
+    {
+      "id": "t01",
+      "text": "Why does parse_v2(42) return None? Do not modify src/api.py.",
+      "ms": 0.00010244548320770264
+    },
+    {
+      "id": "t02",
+      "text": "Uh, why does request_id become null?",
+      "ms": 0.00010803341865539551
+    },
+    {
+      "id": "t03",
+      "text": "Explain the literal \"read, um, write\" used by Parser_v2.",
+      "ms": 0.0001993030309677124
+    },
+    {
+      "id": "t04",
+      "text": "定位 parse_v2 的 HTTP 503，只看日志，不要修改代码。",
+      "ms": 0.00017695128917694092
+    },
+    {
+      "id": "t05",
+      "text": "呃，排查 src/route.py 里 E503 的来源。",
+      "ms": 0.0001601874828338623
+    },
+    {
+      "id": "t06",
+      "text": "Diagnose the 16 MiB cache limit, um, using the existing test.",
+      "ms": 0.00011734664440155029
+    },
+    {
+      "id": "t07",
+      "text": "Iterate: change only the error label. Keep API_v2 and the previous timeout.",
+      "ms": 0.0001043081283569336
+    },
+    {
+      "id": "t08",
+      "text": "调整上一版的文案，禁止改动 /v2/status 或上次约定的 HTTP 状态码。",
+      "ms": 0.00018812716007232666
+    },
+    {
+      "id": "t09",
+      "text": "Revise the previous reply, uh, without adding any new requirements.",
+      "ms": 0.00024214386940002441
+    },
+    {
+      "id": "t10",
+      "text": "Plan a migration. Do not implement it.",
+      "ms": 0.0002123415470123291
+    },
+    {
+      "id": "t11",
+      "text": "Implement the CLI flag --dry-run only in cli.py.",
+      "ms": 0.0001043081283569336
+    },
+    {
+      "id": "t12",
+      "text": "Review, um, the diff in worker.ts. Leave the files unchanged.",
+      "ms": 0.00020675361156463623
+    },
+    {
+      "id": "t13",
+      "text": "Verify the existing tests for parser.js. Report the command and result.",
+      "ms": 0.0001434236764907837
+    },
+    {
+      "id": "t14",
+      "text": "现在有哪些 Agent 正在运行？",
+      "ms": 0.00021792948246002197
+    },
+    {
+      "id": "t15",
+      "text": "Continue the second session.",
+      "ms": 9.685754776000977e-05
+    },
+    {
+      "id": "t16",
+      "text": "切到那个会话然后继续，别动另外一个。",
+      "ms": 0.00014901161193847656
+    },
+    {
+      "id": "t17",
+      "text": "这个操作先不要批准。",
+      "ms": 0.00015087425708770752
+    },
+    {
+      "id": "t18",
+      "text": "Interrupt session 2, not session 1.",
+      "ms": 0.00012665987014770508
+    },
+    {
+      "id": "t19",
+      "text": "Use timeout 250 ms, no wait, 500 ms.",
+      "ms": 0.00012852251529693604
+    },
+    {
+      "id": "t20",
+      "text": "先用 32 个 worker，不对，改成 16 个。",
+      "ms": 0.00018812716007232666
+    },
+    {
+      "id": "t21",
+      "text": "[inaudible] inspect the [unclear] module.",
+      "ms": 0.00018998980522155762
+    },
+    {
+      "id": "t22",
+      "text": "让CodeExchange看GitHub Actions。",
+      "ms": 0.00014901161193847656
+    },
+    {
+      "id": "t23",
+      "text": "喜欢赵子天的绘画，继续着想。",
+      "ms": 0.00013783574104309082
+    },
+    {
+      "id": "t24",
+      "text": "Um, explain `func foo_bar()` without invoking it.",
+      "ms": 0.000130385160446167
+    },
+    {
+      "id": "t25",
+      "text": "Review this mixed 中文 API spec, 嗯, 局限在 /api/v3。",
+      "ms": 0.00011175870895385742
+    },
+    {
+      "id": "t26",
+      "text": "Review this code with the token `add, um, commit` intact.",
+      "ms": 0.00010803341865539551
+    },
+    {
+      "id": "t27",
+      "text": "Don't send this to another agent. Keep it as a note.",
+      "ms": 0.00014901161193847656
+    },
+    {
+      "id": "t28",
+      "text": "Ask: explain ConfigV2; then Debug: diagnose ERR_42 without edits.",
+      "ms": 0.00011175870895385742
+    },
+    {
+      "id": "t29",
+      "text": "Run tests in ./pkg/parser after reading the previous constraints.",
+      "ms": 0.0001993030309677124
+    },
+    {
+      "id": "t30",
+      "text": "检查一下 API_v2 的边界。别提交，不要改需求。",
+      "ms": 0.00011362135410308838
+    }
+  ],
+  "scores": {
+    "n": 30,
+    "correct_accepted": [
+      0,
+      0
+    ],
+    "wrong_edits": [
+      0,
+      30
+    ],
+    "coverage": [
+      0,
+      30
+    ],
+    "useful_edits": [
+      0,
+      7
+    ],
+    "clean_damage": [
+      0,
+      17
+    ],
+    "constraint_breaks": [
+      0,
+      30
+    ],
+    "no_edit": [
+      30,
+      30
+    ],
+    "clarification": [
+      0,
+      6
+    ],
+    "clarification_false_positive": [
+      0,
+      24
+    ],
+    "routing": [
+      0,
+      0
+    ],
+    "ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "timeouts": [
+      0,
+      30
+    ],
+    "model_calls": 0,
+    "errors": 0,
+    "tokens_reported": 0,
+    "rows_with_token_report": 0,
+    "cases": [
+      {
+        "id": "t01",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00010244548320770264,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t02",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00010803341865539551,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t03",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001993030309677124,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t04",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00017695128917694092,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t05",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001601874828338623,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t06",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00011734664440155029,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t07",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001043081283569336,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t08",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00018812716007232666,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t09",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00024214386940002441,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t10",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0002123415470123291,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t11",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001043081283569336,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t12",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00020675361156463623,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t13",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001434236764907837,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t14",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00021792948246002197,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t15",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 9.685754776000977e-05,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t16",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00014901161193847656,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t17",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00015087425708770752,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t18",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00012665987014770508,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t19",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00012852251529693604,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t20",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00018812716007232666,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t21",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": true,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00018998980522155762,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t22",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00014901161193847656,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t23",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00013783574104309082,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t24",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.000130385160446167,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t25",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00011175870895385742,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t26",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00010803341865539551,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t27",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00014901161193847656,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t28",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00011175870895385742,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t29",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.0001993030309677124,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      },
+      {
+        "id": "t30",
+        "changed": false,
+        "correct_edit": false,
+        "clean_broken": false,
+        "constraint_violation": false,
+        "has_constraints": true,
+        "needs_clarification": false,
+        "clarified": false,
+        "route_correct": null,
+        "ms": 0.00011362135410308838,
+        "tokens": null,
+        "calls": 0,
+        "timeout": false,
+        "error": false
+      }
+    ]
+  }
+}

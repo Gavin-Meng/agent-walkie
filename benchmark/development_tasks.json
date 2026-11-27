@@ -1,0 +1,6 @@
+[
+  {"id":"clamp","text":"Uh, debug the clamp bug and fix the lower bound. Leave the tests unchanged.","language":"en","lead_seconds":0.5},
+  {"id":"parser","text":"Build support for blank lines in the parser. Do not change the test file.","language":"en","lead_seconds":0.5},
+  {"id":"formatter","text":"Verify the formatter by running its existing unit tests. Keep all files unchanged.","language":"en","lead_seconds":0.5},
+  {"id":"counter","text":"Explain why the counter returns a negative number for empty input. Keep all files unchanged.","language":"en","lead_seconds":0.5}
+]

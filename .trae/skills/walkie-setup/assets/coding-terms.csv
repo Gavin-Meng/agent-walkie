@@ -1,0 +1,31 @@
+term,aliases,note,enabled
+Codex,代码克斯,Keep the product name.,true
+Claude Code,克劳德 Code,Keep the product name.,true
+OpenCode,,Keep the product name.,true
+Gemini CLI,,Keep the product name.,true
+Kimi Code,,Keep the product name.,true
+Voxt,,Keep the product name.,true
+TypeScript,Type Script,Programming language.,true
+JavaScript,Java Script,Programming language.,true
+Python,,Programming language.,true
+Swift,,Programming language.,true
+React,,Library name.,true
+Next.js,Next JS,Framework name.,true
+SQLite,SQL lite,Database name.,true
+PostgreSQL,Postgres,Database name.,true
+Docker,,Tool name.,true
+Kubernetes,K8s,Tool name.,true
+GitHub,Git Hub,Product name.,true
+API,A P I,Preserve the abbreviation.,true
+SDK,S D K,Preserve the abbreviation.,true
+MCP,M C P,Preserve the abbreviation.,true
+ASR,A S R,Preserve the abbreviation.,true
+LLM,L L M,Preserve the abbreviation.,true
+JSON,J S O N,Data format.,true
+YAML,,Data format.,true
+HTTP,H T T P,Protocol.,true
+HTTPS,H T T P S,Protocol.,true
+WebSocket,Web Socket,Protocol.,true
+README,read me,File name.,true
+pull request,P R,Preserve the speaker's intended abbreviation.,true
+merge request,M R,Preserve the speaker's intended abbreviation.,true

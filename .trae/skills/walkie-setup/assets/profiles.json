@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "languages": {
+    "chinese": {"name": "Chinese Coding", "speech": ["zh", "en"], "instruction": "Keep Chinese explanations and English technical identifiers in their original languages."},
+    "english": {"name": "English Coding", "speech": ["en"], "instruction": "Keep English development instructions and technical identifiers as spoken."},
+    "mixed": {"name": "Mixed Coding", "speech": ["zh", "en"], "instruction": "Preserve natural Chinese and English code switching. Do not translate identifiers."},
+    "japanese": {"name": "Japanese Coding", "speech": ["ja", "en"], "instruction": "Keep Japanese explanations and English technical identifiers in their original languages."},
+    "other": {"name": "Other Language Coding", "speech": [], "instruction": "Preserve the speaker's original language and technical identifiers. Ask the user for their language before model installation."}
+  },
+  "presets": {
+    "lightweight": {"name": "Lightweight", "recommended_asr": "asr.fast", "reason": "Start by evaluating Voxt's smaller multilingual speech model; latency and accuracy still require measurement."},
+    "privacy-first": {"name": "Privacy First", "processing": "local", "mode": "basic", "reason": "Use local speech recognition and no additional text-enhancement provider. The user's Coding Agent may still use a remote model."}
+  },
+  "models": {
+    "asr.accurate": {"name": "Qwen3-ASR 1.7B (8bit)", "repo": "mlx-community/Qwen3-ASR-1.7B-8bit", "revision": "a8379a2e2f9e313c9292cdf1af4055ab56d50d55"},
+    "asr.fast": {"name": "Qwen3-ASR 0.6B (4bit)", "repo": "mlx-community/Qwen3-ASR-0.6B-4bit", "revision": "313d850181767edf09f00a9c289becca70e58cd0"}
+  },
+  "recommendation": {"small_memory_gib": 16, "note": "This threshold is a setup policy, not a measured performance guarantee. Reuse a working existing model before changing it."},
+  "source_commit": "a6e2fc6d98ab6abbed1c0ea40d0a7d6d038f3d74"
+}

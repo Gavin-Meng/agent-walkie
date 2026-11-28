@@ -15,6 +15,9 @@
 - Read a cleanly stopped WAL database without creating auxiliary files when
   SQLite's normal read-only opening fails; refuse snapshot reads with live
   journals, unknown/running Voxt, or a changing database.
+- Keep voice-task source in a reference file rather than a nested `SKILL.md`,
+  avoiding duplicate native discovery. Older nested sources require transaction
+  rollback before upgrade; recovery still accepts the owned legacy path.
 
 This remains a preview. Model setup uses Voxt's official UI; fully automatic
 model deployment, scoped dictionaries, terminal session matching, clean-Mac

@@ -171,6 +171,8 @@ class SetupTests(unittest.TestCase):
         for relative in (".agents/skills", ".claude/skills", ".opencode/skills"):
             skill = self.project / relative / "walkie-voice-task/SKILL.md"
             self.assertIn("name: walkie-voice-task", skill.read_text())
+            discovered = [p for p in (self.project / relative).rglob("SKILL.md")]
+            self.assertEqual(len(discovered), 2, "Nested source files must not register duplicate skills.")
         self.assertEqual(self.plan(agents=["gemini", "opencode", "kimi", "claude", "codex"])["files"], [])
         self.assertEqual(self.env.owner(self.project)["transaction"], result["transaction"])
 
@@ -204,6 +206,35 @@ class SetupTests(unittest.TestCase):
             self.apply(plan)
         self.assertEqual(collision.read_text(), "user's existing skill")
         self.assertFalse((self.project / ".agents/skills/walkie-setup/SKILL.md").exists())
+
+    def test_legacy_nested_voice_source_blocks_upgrade_without_deletion(self):
+        old = self.project / ".agents/skills/walkie-setup/assets/skills/walkie-voice-task/SKILL.md"
+        old.parent.mkdir(parents=True)
+        old.write_text("user's older nested skill")
+        plan = self.plan(skills_only=True)
+        self.assertIn("older nested voice skill", " ".join(plan["blockers"]))
+        with self.assertRaises(setup.SetupError):
+            self.apply(plan)
+        self.assertEqual(old.read_text(), "user's older nested skill")
+
+    def test_legacy_nested_voice_receipt_can_still_be_rolled_back(self):
+        result = self.apply()
+        journal = Path(result["journal"])
+        record = setup.read_json(journal)
+        item = next(f for f in record["files"] if f["source"] == "walkie-setup/assets/voice-task.md")
+        previous_path = item["path"]
+        old_source = "walkie-setup/assets/skills/walkie-voice-task/SKILL.md"
+        old_path = self.project / ".agents/skills" / old_source
+        old_path.parent.mkdir(parents=True)
+        Path(previous_path).rename(old_path)
+        item["source"], item["path"] = old_source, str(old_path)
+        owner = self.env.owner(self.project)
+        owner["files"][str(old_path)] = owner["files"].pop(previous_path)
+        setup.save_json(journal, record)
+        setup.save_json(self.env.active_path(self.project), owner)
+        setup.rollback(self.env, self.project, result["transaction"])
+        self.assertFalse(old_path.exists())
+        self.assertEqual(self.docs()["settings:app"], self.settings)
 
     def test_multi_client_rollback_preserves_a_later_user_edit(self):
         result = self.apply(self.plan(agents=["codex", "claude", "opencode"], skills_only=True))

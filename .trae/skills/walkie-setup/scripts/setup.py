@@ -41,7 +41,7 @@ NATIVE_AGENTS = {
 BUNDLE_PATHS = (
     "SKILL.md", "scripts/setup.py", "scripts/voxt_install.py", "assets/profiles.json",
     "assets/coding-prompt.txt", "assets/coding-terms.csv",
-    "assets/skills/walkie-voice-task/SKILL.md",
+    "assets/voice-task.md",
     "references/capabilities.md", "references/acceptance.md", "references/clients.md",
 )
 
@@ -544,7 +544,7 @@ def bundle_files():
         if not path.is_file():
             raise SetupError("A required setup bundle file is missing.")
         files["walkie-setup/" + relative] = path.read_bytes()
-    files["walkie-voice-task/SKILL.md"] = (ROOT / "assets/skills/walkie-voice-task/SKILL.md").read_bytes()
+    files["walkie-voice-task/SKILL.md"] = (ROOT / "assets/voice-task.md").read_bytes()
     return files
 
 
@@ -563,6 +563,8 @@ def validate_record(env, project, record):
     if record["database"] != str(database_path(env.home)):
         raise SetupError("Voxt database location changed; review recovery before touching the old database.")
     sources = bundle_files()
+    # Recover older transactions without distributing a nested SKILL.md again.
+    sources["walkie-setup/assets/skills/walkie-voice-task/SKILL.md"] = sources["walkie-setup/assets/voice-task.md"]
     agents = record.get("agents", ["codex"])
     if (not isinstance(agents, list) or not agents or
             any(not isinstance(agent, str) or agent not in NATIVE_AGENTS for agent in agents)):
@@ -730,6 +732,9 @@ def make_plan(env, inputs):
     files_by_path = {}
     for agent in inputs["agents"]:
         target = skill_target(env, project, inputs["skill_scope"], agent)
+        legacy_voice = safe_path(target / "walkie-setup/assets/skills/walkie-voice-task/SKILL.md")
+        if legacy_voice.exists():
+            blockers.append("An older nested voice skill exists; roll back its installation before upgrading.")
         for relative, content in sorted(bundle_files().items()):
             destination = safe_path(target / relative)
             if destination.exists() and not destination.is_file():

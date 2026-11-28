@@ -80,6 +80,10 @@ transaction first with its recorded project. Preview.1 of `0.3.0` used older
 receipts and must be recovered with its original bundle before upgrading.
 This recovery command restores configuration and skills; it does not uninstall
 Voxt or models.
+If an older kit installed a nested voice-task `SKILL.md` inside `walkie-setup`,
+roll back that transaction before upgrading. New kits store the source as
+`assets/voice-task.md` to avoid duplicate native discovery; recovery still accepts
+the older owned path.
 
 ## What is ready
 

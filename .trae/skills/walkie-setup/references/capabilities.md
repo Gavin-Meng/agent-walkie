@@ -45,6 +45,10 @@ lock. Skills remain project- or user-scoped as selected. Roll back the latest
 active transaction first, using the project recorded on that transaction.
 File replacement identities and write progress are saved before replacement;
 recovery does not restore files whose writes were never attempted.
+Voice-task source uses `assets/voice-task.md`, so recursive native discovery
+finds only the two installed skill entry points. Older nested `SKILL.md` sources
+block upgrades until their transaction is rolled back; recovery accepts their
+owned legacy path without redistributing it or deleting unowned files.
 
 `0.3.0-preview.1` receipts use a different ownership scope. If that version has been
 applied, recover or roll it back with the original bundle before upgrading.

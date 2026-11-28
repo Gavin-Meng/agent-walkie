@@ -59,6 +59,10 @@ home. Roll back the latest transaction first, with its recorded project.
 Keep the managed skill files closed in other editors during writes.
 Applied `0.3.0-preview.1` installations must be rolled back with their original bundle
 before upgrading; this version does not migrate old receipts.
+If a previous kit installed `walkie-setup/assets/skills/walkie-voice-task/SKILL.md`,
+roll back that installation before upgrading. The nested source can register a
+duplicate native skill. New kits use a reference file named `assets/voice-task.md`.
+Recovery accepts the older owned source path; do not delete unowned files.
 
 For updates, rerun this workflow from the new, reviewed bundle. Existing owned
 files can be updated only if their hashes still match the receipt. Do not turn

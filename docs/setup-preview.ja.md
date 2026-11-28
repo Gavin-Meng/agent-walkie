@@ -65,6 +65,9 @@ python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
 記録されたプロジェクトを指定して復元します。
 `0.3.0-preview.1` の旧記録は元のセットで復元してから更新してください。
 復元は設定と Skills が対象で、Voxt やモデルは削除しません。
+旧セットが Setup の素材ディレクトリに音声技能の `SKILL.md` を置いた場合、
+そのトランザクションを復元してから更新してください。
+新セットは `assets/voice-task.md` を使い、重複検出を防ぎます。旧管理パスの復元も可能です。
 
 ## 実装と未完了項目
 

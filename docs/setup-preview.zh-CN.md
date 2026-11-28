@@ -61,6 +61,8 @@ python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
 先用最近一次事务记录的项目路径回滚，再处理更早事务。
 `0.3.0-preview.1` 的旧记录需用原套件恢复后再升级。
 回滚只恢复配置与 Skills，不卸载 Voxt 或模型。
+旧套件如果把语音技能的 `SKILL.md` 装在 Setup 的素材目录中，先回滚该事务再升级。
+新版使用 `assets/voice-task.md` 保存素材，避免被重复识别为技能；旧路径仍可按事务恢复。
 
 ## 已实现与待验证
 

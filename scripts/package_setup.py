@@ -12,7 +12,7 @@ SKILL = ROOT / ".trae/skills/walkie-setup"
 SKILL_FILES = (
     "SKILL.md", "scripts/setup.py", "scripts/voxt_install.py", "assets/profiles.json",
     "assets/coding-prompt.txt", "assets/coding-terms.csv",
-    "assets/skills/walkie-voice-task/SKILL.md",
+    "assets/voice-task.md",
     "references/capabilities.md", "references/acceptance.md", "references/clients.md",
 )
 

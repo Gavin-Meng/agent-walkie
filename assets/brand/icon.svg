@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Walkie mark</title>
+  <desc id="desc">Code brackets surround a voice waveform.</desc>
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="#111b2a"/>
+  <path d="M72 81H54v94h18m112-94h18v94h-18" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 109v38m30-60v82m30-54v26" fill="none" stroke="#ff9850" stroke-width="12" stroke-linecap="round"/>
+</svg>

@@ -22,7 +22,7 @@ import time
 import unicodedata
 import uuid
 
-VERSION = "0.3.0-preview.2"
+VERSION = "0.4.0-preview.1"
 RECEIPT_VERSION = 2
 UNCHECKED = object()
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,11 +31,18 @@ VOXT = "dev.hehehai.voxtnew"
 GROUP = "walkie.coding.v1"
 KEYS = ("settings:app", "appctx:rules")
 CLIENTS = ("codex", "claude", "kimi", "opencode", "gemini", "deepseek")
+NATIVE_AGENTS = {
+    "codex": (".agents/skills", ".agents/skills"),
+    "claude": (".claude/skills", ".claude/skills"),
+    "kimi": (".agents/skills", ".agents/skills"),
+    "opencode": (".opencode/skills", ".config/opencode/skills"),
+    "gemini": (".agents/skills", ".agents/skills"),
+}
 BUNDLE_PATHS = (
-    "SKILL.md", "scripts/setup.py", "assets/profiles.json",
+    "SKILL.md", "scripts/setup.py", "scripts/voxt_install.py", "assets/profiles.json",
     "assets/coding-prompt.txt", "assets/coding-terms.csv",
     "assets/skills/walkie-voice-task/SKILL.md",
-    "references/capabilities.md", "references/acceptance.md",
+    "references/capabilities.md", "references/acceptance.md", "references/clients.md",
 )
 
 
@@ -502,10 +509,13 @@ def bundle_files():
     return files
 
 
-def skill_target(env, project, scope):
+def skill_target(env, project, scope, agent="codex"):
     if scope not in ("project", "user"):
         raise SetupError("Unsupported native skill scope.")
-    return (project if scope == "project" else env.home) / ".agents/skills"
+    if agent not in NATIVE_AGENTS:
+        raise SetupError("Unsupported native skill client.")
+    relative = NATIVE_AGENTS[agent][0 if scope == "project" else 1]
+    return (project if scope == "project" else env.home) / relative
 
 
 def validate_record(env, project, record):
@@ -514,8 +524,15 @@ def validate_record(env, project, record):
     if record["database"] != str(database_path(env.home)):
         raise SetupError("Voxt database location changed; review recovery before touching the old database.")
     sources = bundle_files()
-    target = skill_target(env, project, record.get("skill_scope", "project"))
+    agents = record.get("agents", ["codex"])
+    if (not isinstance(agents, list) or not agents or
+            any(not isinstance(agent, str) or agent not in NATIVE_AGENTS for agent in agents)):
+        raise SetupError("Receipt contains an unsupported native skill client.")
     for item in record["files"]:
+        agent = item.get("agent", "codex")
+        if agent not in agents:
+            raise SetupError("Receipt contains a client outside this installation.")
+        target = skill_target(env, project, record.get("skill_scope", "project"), agent)
         if type(item.get("write_attempted")) is not bool:
             raise SetupError("Receipt has no reliable file write progress.")
         identity = item.get("written_identity")
@@ -540,7 +557,8 @@ def validate_record(env, project, record):
             raise SetupError("Receipt contains an unsupported operation.")
 
 
-def normalize_inputs(project, language="mixed", processing="auto", mode="basic", presets=None, skill_scope="project"):
+def normalize_inputs(project, language="mixed", processing="auto", mode="basic", presets=None,
+                     skill_scope="project", agents=None, skills_only=False):
     profiles = read_json(ROOT / "assets/profiles.json")
     project = safe_path(project)
     if not project.is_dir():
@@ -549,6 +567,12 @@ def normalize_inputs(project, language="mixed", processing="auto", mode="basic",
         raise SetupError("Unknown setup preference.")
     if skill_scope not in ("project", "user"):
         raise SetupError("Unknown skill scope.")
+    agents = ["codex"] if agents is None else agents
+    if (not isinstance(agents, list) or not agents or
+            any(not isinstance(agent, str) or agent not in NATIVE_AGENTS for agent in agents)):
+        raise SetupError("Unknown native skill client.")
+    if type(skills_only) is not bool:
+        raise SetupError("Unknown setup scope.")
     presets = sorted(set(presets or []))
     if any(p not in profiles["presets"] for p in presets):
         raise SetupError("Unknown profile preset.")
@@ -557,7 +581,8 @@ def normalize_inputs(project, language="mixed", processing="auto", mode="basic",
             raise SetupError("Privacy First requires local speech processing and basic mode.")
         processing = "local"
     return {"project": str(project), "language": language, "processing": processing,
-            "mode": mode, "presets": presets, "skill_scope": skill_scope}
+            "mode": mode, "presets": presets, "skill_scope": skill_scope,
+            "agents": sorted(set(agents)), "skills_only": skills_only}
 
 
 def make_plan(env, inputs):
@@ -566,15 +591,15 @@ def make_plan(env, inputs):
     snap = env.snapshot()
     docs = snap["docs"]
     owner = env.owner(project)
-    blockers = list(snap["issues"])
+    blockers = [] if inputs["skills_only"] else list(snap["issues"])
     if env.legacy_deployment_exists(project):
         blockers.append("A preview.1 deployment exists; roll it back with its original bundle before upgrading.")
-    if snap["hardware"]["system"] != "Darwin":
+    if not inputs["skills_only"] and snap["hardware"]["system"] != "Darwin":
         blockers.append("This Voxt adapter is macOS-only.")
     voxt = snap["apps"].get(VOXT)
-    if not voxt or voxt["version"] != "2.1.4":
+    if not inputs["skills_only"] and (not voxt or voxt["version"] != "2.1.4"):
         blockers.append("Voxt 2.1.4 is required for the current structural adapter.")
-    if CODEX not in snap["apps"]:
+    if not inputs["skills_only"] and CODEX not in snap["apps"]:
         blockers.append("No dedicated Codex application was found; CLI focus binding is not implemented.")
     pending = []
     journal_root = env.active_path(project).parent
@@ -589,7 +614,7 @@ def make_plan(env, inputs):
     recommendation = "asr.fast" if ("lightweight" in inputs["presets"] or
         (snap["hardware"]["memory_gib"] is not None and snap["hardware"]["memory_gib"] < 16)) else "asr.accurate"
     selected = "automatic"
-    if not snap["issues"]:
+    if not snap["issues"] and not inputs["skills_only"]:
         settings = docs["settings:app"]
         feature = settings["features"]["transcribe"]
         selected = feature.get("asr") or "automatic"
@@ -657,25 +682,31 @@ def make_plan(env, inputs):
             pending.append("Verify local ASR runtime and microphone capture in Voxt.")
         elif inputs["processing"] == "cloud":
             blockers.append("Cloud ASR setup is pending a verified Voxt provider/configuration adapter.")
-    pending.extend(["Voxt model installation/runtime validation; no external model-download command is exposed in the pinned dispatcher.",
+    pending.extend(["Voxt model installation/runtime validation; use the official Speech models page.",
                     "Scoped coding dictionary activation; bundled CSV is not globally imported.",
                     "Physical Fn, correct focused input, non-coding isolation and user-submitted task acceptance.",
-                    "Native skill discovery in the installed Codex client."])
-    target = skill_target(env, project, inputs["skill_scope"])
-    files = []
-    for relative, content in sorted(bundle_files().items()):
-        destination = safe_path(target / relative)
-        if destination.exists() and not destination.is_file():
-            raise SetupError("A skill destination is not a regular file.")
-        current = digest(destination.read_bytes()) if destination.exists() else None
-        owned = owner.get("files", {}).get(str(destination))
-        expected = digest(content)
-        if owned is not None and current != owned:
-            blockers.append(f"An owned skill was changed or removed: {destination.name}.")
-        elif current is not None and current != expected and owned is None:
-            blockers.append(f"An unowned skill file already exists: {destination.name}.")
-        if current != expected:
-            files.append({"path": str(destination), "source": relative, "before_hash": current, "after_hash": expected})
+                    "Native skill discovery in each selected installed client."])
+    if inputs["skills_only"]:
+        pending.append("Only native skills are configured; Voxt shortcuts, models and scenes are unchanged.")
+    files_by_path = {}
+    for agent in inputs["agents"]:
+        target = skill_target(env, project, inputs["skill_scope"], agent)
+        for relative, content in sorted(bundle_files().items()):
+            destination = safe_path(target / relative)
+            if destination.exists() and not destination.is_file():
+                raise SetupError("A skill destination is not a regular file.")
+            current = digest(destination.read_bytes()) if destination.exists() else None
+            owned = owner.get("files", {}).get(str(destination))
+            expected = digest(content)
+            if owned is not None and current != owned:
+                blockers.append(f"An owned skill was changed or removed: {destination.name}.")
+            elif current is not None and current != expected and owned is None:
+                blockers.append(f"An unowned skill file already exists: {destination.name}.")
+            if current != expected:
+                files_by_path.setdefault(str(destination), {
+                    "path": str(destination), "source": relative, "agent": agent,
+                    "before_hash": current, "after_hash": expected})
+    files = [files_by_path[path] for path in sorted(files_by_path)]
     plan = {"version": VERSION, "inputs": inputs, "home": str(env.home), "database": str(snap["db_path"]),
             "base_hashes": {key: digest(docs[key]) for key in KEYS},
             "owner_hash": digest(owner), "changes": changes, "files": files,
@@ -783,6 +814,7 @@ def apply_plan(env, supplied, approval):
                   "id": identity, "status": "prepared", "plan_id": plan["id"],
                   "project": str(project), "database": str(db_path), "changes": plan["changes"],
                   "skill_scope": plan["inputs"]["skill_scope"],
+                  "agents": plan["inputs"]["agents"],
                   "files": [{**item, "before": file_before(Path(item["path"])), "write_attempted": False,
                              "written_identity": None}
                             for item in plan["files"]],
@@ -819,6 +851,7 @@ def apply_plan(env, supplied, approval):
                 db.commit()
             next_owner = copy.deepcopy(owner)
             next_owner["transaction"] = identity
+            next_owner["agents"] = sorted(set(owner.get("agents", [])) | set(plan["inputs"]["agents"]))
             for item in record["files"]:
                 next_owner["files"][item["path"]] = item["after_hash"]
             for change in plan["changes"]:
@@ -856,7 +889,8 @@ def apply_plan(env, supplied, approval):
         finally:
             if db:
                 db.close()
-        return {"status": "configuration_applied_not_physically_accepted", "transaction": identity,
+        return {"status": ("native_skills_applied_discovery_pending" if plan["inputs"]["skills_only"]
+                           else "configuration_applied_not_physically_accepted"), "transaction": identity,
                 "plan_id": plan["id"], "journal": str(journal), "pending": plan["pending"]}
 
 
@@ -955,6 +989,8 @@ def doctor(env, project):
                 "no_scene_auto_submit": bool(active) and active.get("autoKey", "") == "",
                 "owned_skills_intact": bool(checks) and all(checks.values())},
             "skills": checks, "issues": snap["issues"],
+            "native_skill_clients": owner.get("agents", ["codex"] if checks else []),
+            "native_skill_discovery": "requires_client_confirmation",
             "physical_acceptance": "not_observed_by_setup",
             "asr_runtime": "not_observed_by_setup",
             "dictionary_activation": "deferred", "cli_focus_binding": "deferred"}
@@ -974,6 +1010,8 @@ def main(argv=None):
     p.add_argument("--mode", default="basic", choices=("basic", "smart"))
     p.add_argument("--preset", action="append", default=[], choices=("lightweight", "privacy-first"))
     p.add_argument("--skill-scope", default="project", choices=("project", "user"))
+    p.add_argument("--agent", action="append", choices=tuple(NATIVE_AGENTS))
+    p.add_argument("--skills-only", action="store_true")
     p.add_argument("--output")
     p = sub.add_parser("apply")
     p.add_argument("--plan", required=True)
@@ -989,7 +1027,8 @@ def main(argv=None):
         if args.command == "inspect":
             result = inspect_environment(env)
         elif args.command == "plan":
-            inputs = normalize_inputs(args.project, args.language, args.processing, args.mode, args.preset, args.skill_scope)
+            inputs = normalize_inputs(args.project, args.language, args.processing, args.mode, args.preset,
+                                      args.skill_scope, args.agent, args.skills_only)
             result = make_plan(env, inputs)
             if args.output:
                 save_json(safe_path(args.output), result)

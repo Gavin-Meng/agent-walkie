@@ -1,28 +1,30 @@
 # Contributing
 
-Agent Walkie is in the Linux MVP stage. Reproduce issues in a disposable project
-and describe the Codex CLI version, transport, browser, OS and input type.
-A synthetic WAV or a typed transcript is usually enough.
+Agent Walkie is Voxt's setup and scenario kit for Vibe Coding.
+Start with [setup and boundaries](docs/setup-preview.md). Use Voxt's supported
+capabilities before proposing a new subsystem. Keep changes small and independently
+reviewable; do not add another recorder, ASR runtime, app or daily agent loop.
 
-~~~bash
-python -m pip install -e '.[test]'
-python -m unittest discover -s tests -v
-python -m playwright install chromium
-~~~
+Run setup regressions in temporary homes:
 
-Run [the live check](docs/validation.md) for changes to Codex session lookup,
-confirmation, microphone capture or event handling. It uses a scratch Codex
-home and real, read-only test turns. Fixtures and scoring are in
-[the benchmark](benchmark/README.md).
+```bash
+python3 -m unittest discover -s tests/setup -v
+python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip
+python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip --verify-only
+```
 
-Session work should keep these properties.
+Include the OS, Voxt version, client version, reproduced behavior and relevant
+test results. Do not include accounts, private configuration, audio or history.
+Tests must preserve existing settings and refuse unsafe writes. Report
+configuration checks, actual client discovery and human speech acceptance
+separately. Fixes to native directories should cite the client's official docs.
 
-- Ground the operation on a session ID returned by the backend.
-- Ask for an explicit confirmation before sending a task.
-- Surface actual backend status and preserve the provider's approval flow.
-- Leave a disconnected submission in an unknown state until someone verifies the outcome.
+Keep [English](README.md), [Chinese](README.zh-CN.md) and [Japanese](README.ja.md)
+claims and version prompts aligned. Detailed docs also have three language
+versions. Branding is original; see [brand notice](assets/brand/NOTICE.md).
+For general capabilities missing from Voxt, inspect existing upstream issues
+and PRs before proposing the smallest change to its current implementation.
 
-Use the hardware compatibility issue template after the repository is published.
-Share device and SDK versions, reproduction steps, and observations you can
-disclose. Keep recordings, authentication data, and private session history in
-your own environment.
+Historical recording/browser code remains for reproducibility, outside the
+setup package. Its tests and old dependencies apply only when changing that
+code; they are not installation requirements for the current product.

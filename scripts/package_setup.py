@@ -10,18 +10,22 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".trae/skills/walkie-setup"
 SKILL_FILES = (
-    "SKILL.md", "scripts/setup.py", "assets/profiles.json",
+    "SKILL.md", "scripts/setup.py", "scripts/voxt_install.py", "assets/profiles.json",
     "assets/coding-prompt.txt", "assets/coding-terms.csv",
     "assets/skills/walkie-voice-task/SKILL.md",
-    "references/capabilities.md", "references/acceptance.md",
+    "references/capabilities.md", "references/acceptance.md", "references/clients.md",
 )
 
 
 def payload():
     selected = [ROOT / p for p in (
-        "README.md", "README.zh-CN.md", "INSTALL_PROMPT.txt", "LICENSE",
-        "docs/setup-preview.md", "docs/voxt-setup-gaps.md",
-        "tests/setup/test_setup.py", "scripts/package_setup.py")]
+        "README.md", "README.zh-CN.md", "README.ja.md", "INSTALL_PROMPT.txt", "LICENSE",
+        "CONTRIBUTING.md", "CHANGELOG.md", "LOGO.png", "assets/brand/NOTICE.md",
+        "assets/brand/icon.svg", "assets/brand/wordmark-light.svg",
+        "assets/brand/wordmark-dark.svg", "assets/brand/social-preview.png",
+        "docs/setup-preview.md", "docs/setup-preview.zh-CN.md", "docs/setup-preview.ja.md",
+        "docs/voxt-setup-gaps.md", "tests/setup/test_setup.py",
+        "tests/setup/test_voxt_install.py", "tests/setup/test_distribution.py", "scripts/package_setup.py")]
     selected.extend(SKILL / relative for relative in SKILL_FILES)
     out = {}
     for path in selected:
@@ -58,7 +62,7 @@ def main():
     args = parser.parse_args()
     if not args.verify_only:
         files = payload()
-        manifest = {"version": "0.3.0-preview.2", "scope": "public_preview_setup_only",
+        manifest = {"version": "0.4.0-preview.1", "scope": "public_preview_setup_only",
                     "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                               for name, data in sorted(files.items())}}
         files["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()

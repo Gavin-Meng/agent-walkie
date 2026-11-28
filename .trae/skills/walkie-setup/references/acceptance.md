@@ -4,8 +4,12 @@ Run only after the user approves the concrete configuration and normal macOS
 permissions are granted. Do not replace physical speech with synthetic WAVs,
 scripted text insertion or a clipboard observer.
 
-1. Open Codex's native draft input in the selected project. Confirm native skills
-   appear in its skill selector. Do not change account, model or harness settings.
+1. Confirm installed native skills appear in each selected client's own skill
+   list. Then open the dedicated Codex app's draft input in the selected project
+   for its automatic coding scene test. Other clients use Voxt's ordinary input
+   path, without claiming terminal session matching. Do not change accounts,
+   providers or harness approvals. First install also needs normal app launch,
+   permissions and a working Voxt-selected speech model.
 2. Hold Fn, speak “Explain what an HTTP server does. Do not modify any file.”
    and release Fn. Observe recording starts after holding and ends after release.
    Check the first syllable, exact negation, draft destination and absence of

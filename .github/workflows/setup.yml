@@ -10,7 +10,12 @@ on:
       - "README*"
       - "INSTALL_PROMPT.txt"
       - "docs/setup-preview.md"
+      - "docs/setup-preview.*.md"
       - "docs/voxt-setup-gaps.md"
+      - "assets/brand/**"
+      - "LOGO.png"
+      - "CONTRIBUTING.md"
+      - "CHANGELOG.md"
       - "LICENSE"
   pull_request:
     paths:
@@ -21,7 +26,12 @@ on:
       - "README*"
       - "INSTALL_PROMPT.txt"
       - "docs/setup-preview.md"
+      - "docs/setup-preview.*.md"
       - "docs/voxt-setup-gaps.md"
+      - "assets/brand/**"
+      - "LOGO.png"
+      - "CONTRIBUTING.md"
+      - "CHANGELOG.md"
       - "LICENSE"
   workflow_dispatch:
 

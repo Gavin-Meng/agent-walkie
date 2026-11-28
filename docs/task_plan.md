@@ -2,6 +2,10 @@
 
 当前目标是验证轻量语音开发工作流，把任务交给正确的既有 Codex 会话，并显示真实结果。
 
+MacBook Pro 是主要产品研发和验收环境。历史 Linux 结果继续作为基线。需用
+Linux 算力时，通过 SSH 检出相同 SHA 并单独运行实验。
+[Apple Silicon 部署与平台边界](macos-apple-silicon.md) · [远程计算](remote-experiments.md)
+
 ## 最终验收与本地技术审查
 
 - [x] 复用 Linux 0.2.1 实测，锁定遗留的三个编辑问题与本轮独立试验输入。

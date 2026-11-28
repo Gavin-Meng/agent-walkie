@@ -15,6 +15,28 @@ credentials and resource scheduling.
 3. Implement only what the gap requires. Preserve the verified Codex, browser
    and ASR paths. Keep hardware, additional clients and training behind evidence.
 
+## Development environment and portability
+
+- MacBook Pro is the primary environment for product development, deployment,
+  UX, and device acceptance. Keep Linux compute runs separate from the product.
+  Daily use must work without SSH, a lab server, or a GPU.
+- Share Optimizer, scenario routing, Skills, agent contracts and adapters,
+  confirmation and safety logic, and evaluation scoring. Keep audio, global
+  shortcuts, permissions, window interaction, native paths and process or
+  socket details at the platform boundaries. Add a thin adapter when concrete
+  platform evidence requires it.
+- Evaluate Voxt as an optional macOS input and Handy as a cross-platform input.
+  Keep the existing browser and sherpa-onnx path available. Check licenses,
+  integration contracts and device results before adopting a backend.
+- Prioritize the Mac acceptance path. Add a macOS, Windows and Linux CI matrix
+  as those paths become runnable. Track dependency resolution, automated tests
+  and physical-device acceptance separately for each platform.
+- Pin a Git commit, inputs, environment and device allocation for remote
+  experiments. Run jobs with the approved scheduler and a durable log. Keep
+  weights, private recordings, raw logs and experiment environments off Git.
+  See [Mac setup](docs/macos-apple-silicon.md) and
+  [remote experiments](docs/remote-experiments.md).
+
 ## Product invariants
 
 - Keep the exact ASR transcript. Display it before suggestions. Default to

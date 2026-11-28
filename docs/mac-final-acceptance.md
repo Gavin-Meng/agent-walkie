@@ -1,7 +1,7 @@
 # Mac 本机最终验收
 
-当前交付来自 Linux。本页是进入 Mac 本机后的验收单。安装、自动化及回合证据由
-Codex 执行，真实说话和体验结论由用户记录。将录屏或私人音频留在本机。
+Linux 已有基线回执，本页用于 Mac 本机验收。Codex 执行安装、自动化、回合
+验证，用户亲自记录真实语音和体感。录屏或私人音频保存在本机。
 
 ## 1. 在 Warp 运行自动化准备
 
@@ -9,20 +9,16 @@ Codex 执行，真实说话和体验结论由用户记录。将录屏或私人�
 设备类别。`uname -s` 必须返回 `Darwin`，这样可以排除 Warp 内的远程 Linux shell。
 终端负责启动，麦克风由浏览器获得授权。 [Warp 安装文档](https://docs.warp.dev/getting-started/readme-1/installation-and-setup)
 
-从本地审核 bundle 取得代码，在 Python 3.13 venv 安装。下列命令由本机 Codex
-执行。已有浏览器和 Codex 登录沿用本机配置，自动化依赖只安装到测试 venv。
+按 [Apple Silicon 部署指南](macos-apple-silicon.md) 克隆 GitHub 私有仓库，
+安装 Python 3.13 环境和模型。已有审核 bundle 也可用于冻结版离线源码检出。
+以下在仓库根目录激活的 venv 中运行，沿用 Mac 本机浏览器和 Codex 登录。
 
 ~~~bash
 uname -s
 uname -m
 sw_vers
-git clone --branch review/final-acceptance /path/to/agent-walkie-technical-review.bundle agent-walkie-review
-cd agent-walkie-review
 git rev-parse HEAD
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -e '.[test]'
-python scripts/fetch_asr.py
 python -m playwright install chromium
 python -m unittest discover -s tests -v
 PYTHONPATH=. python tests/browser_optimizer.py

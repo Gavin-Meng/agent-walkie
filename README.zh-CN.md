@@ -16,6 +16,9 @@ Agent Walkie 是面向 Vibe Coding 的轻量语音原生 Agent Harness 控制层
 
 ## 快速启动
 
+当前产品研发、部署与设备验收以 Apple Silicon Mac 为主。
+[macOS 安装与兼容性](docs/macos-apple-silicon.md) · [Linux 按需实验](docs/remote-experiments.md)
+
 需要 Python 3.11–3.14、已登录的 Codex CLI 和 Chromium 系浏览器。
 协议验收使用 Codex CLI 0.172.0。
 

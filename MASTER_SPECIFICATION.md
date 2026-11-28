@@ -36,13 +36,16 @@ your intent, and control your agents without changing your existing development 
 
 ## 4. 项目资源与环境
 
-MacBook Pro 用于真实语音、客户端开发和实机验收。Linux 用于控制核心、自动化、
-公开音频测试和可复现实验。GitHub 项目所有者为 Gavin-Meng。已有 Claude Scholar
-开源实践可作为工作流参考。
+MacBook Pro 是当前唯一主要产品研发、部署和验收环境，承担语音后端和客户端适配、
+ASR 与 Optimizer、Skills、Hooks、Harness、UI、Logo、中英日国际化、本地测试
+和产品发布。GitHub 项目所有者为 Gavin-Meng。已有 Claude Scholar 开源实践可
+作为工作流参考。
 
-实验室 GPU 可选用于 ASR 对照、Optimizer 推理、批量评测、置信度校准及有证据
-支持的后训练。使用前检查资源、调度规范和任务边界。日常运行无需 GPU。Linux
-音频文件结果与 macOS 物理麦克风验收分别记录。
+Linux 集群按需承担大规模 ASR 与 Optimizer 评测、DSPy GEPA 或 MIPROv2
+等离线优化、GPU 推理及有证据支持的后训练。使用前检查资源、调度规范和任务
+边界。日常运行在本机完成。Linux 音频文件结果与 macOS 物理麦克风验收分别
+记录。[Apple Silicon 部署](docs/macos-apple-silicon.md) ·
+[SSH 实验流程](docs/remote-experiments.md)
 
 ## 5. 竞品调研与开源复用
 
@@ -79,6 +82,11 @@ Agent Adapter → Native Agent Harness → Execution Feedback。
 
 Optimizer 负责保真编辑，Router 负责场景与 Skills，控制层负责真实会话操作。
 原生 Agent 继续负责工具调用、推理、上下文管理和代码执行。
+
+长期目标为 macOS、Windows、Linux 共用一份核心和评分逻辑。音频采集、系统热键、
+窗口交互、路径、权限和原生传输由薄适配层承担。Voxt 是 macOS 候选输入，Handy
+是跨平台候选，保留浏览器及 sherpa-onnx 路径。后续建立三平台 CI，分别记录
+理论兼容、自动化通过及实机通过。当前优先完成 Mac 产品体验。
 
 ## 7. Conservative Optimizer
 

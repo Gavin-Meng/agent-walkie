@@ -20,6 +20,10 @@ an existing Codex session and verified the source file stayed unchanged.
 
 ## Quick start
 
+Apple Silicon is the primary product development and device acceptance target.
+[macOS setup and compatibility](docs/macos-apple-silicon.md) ·
+[Optional Linux experiment jobs](docs/remote-experiments.md)
+
 Use Python 3.11–3.14, Codex CLI and a Chromium-based browser. The protocol tests
 use Codex CLI 0.172.0. Codex must be signed in to run model turns.
 

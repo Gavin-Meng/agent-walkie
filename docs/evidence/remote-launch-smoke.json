@@ -1,0 +1,25 @@
+{
+  "environment": "Linux x86_64, tmux 3.2a",
+  "python": "3.13.13",
+  "commit": "27de736540e6f320d84f19db19cb947ac25cc754",
+  "verified_utc": "2026-11-28T09:30:49+00:00",
+  "entrypoint": "Server-side SSH heredoc from docs/remote-experiments.md, executed locally on Linux",
+  "verified_steps": [
+    "git fetch from origin",
+    "remote-ref containment",
+    "detached worktree",
+    "tmux dispatch",
+    "durable exit-code and JSON output"
+  ],
+  "input": "benchmark/optimizer_final_holdout.jsonl",
+  "input_sha256": "ea34dac2052aebea1f443bc0bb9d201c3481b3c9dc18b2f25774b3524557c8cd",
+  "exit_code": 0,
+  "device": "CPU",
+  "cases": 60,
+  "model_calls": 0,
+  "wrong_edits": [
+    0,
+    60
+  ],
+  "limitation": "Mac-origin SSH connection, GPU inference and training were not exercised."
+}

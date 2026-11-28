@@ -4,15 +4,17 @@
 
 **Speak naturally. Code precisely.**
 
+**Early Development / Alpha（早期开发）**
+
 Agent Walkie 是面向 Vibe Coding 的轻量语音原生 Agent Harness 控制层。
 先显示原始转录，按需提供小范围修改，再把任务交给用户正在使用的 Codex
 会话。已有工具、模型和权限配置沿用原生客户端。
 
-[English](README.md) · [Linux Demo](docs/demo.mp4) · [评测](benchmark/README.md)
+[English](README.md) · [Linux 合成音频演示](docs/demo.mp4) · [评测](benchmark/README.md)
 
-在较早的 30 条冻结转录初测中，默认路径接受 7 条修改，均匹配预先标注的最小修改，
-未发现所标注的关键约束丢失。真实 Codex 语音 Ask 验收命中已有会话，并核对源文件未变。
-[初测与原生回执](docs/optimizer-validation.md)
+Linux 原型已验证本地转录、合成音频注入的录音流程，以及对真实 Codex 会话的确认
+执行。Mac 真机和系统全局快捷键待验收，Windows 与更多语音和 Agent 后端属于
+研发目标。[已验收范围及证据](docs/product-acceptance.md)
 
 ## 快速启动
 
@@ -80,11 +82,13 @@ ASR 模型下载约 838 MiB。第一次转录会加载模型。如果浏览器�
 ## 当前兼容性
 
 - **Linux** 已通过两条已有 Codex CLI 会话的 Linux 浏览器续作测试。麦克风路径使用公开合成音频注入。
-- **macOS** 的物理麦克风、权限提示和快捷键等待 MacBook 验收。
+- **macOS Apple Silicon** 已解析依赖 wheels，本机安装、物理麦克风、权限和快捷键等待验收。
+- **Windows** 为计划目标，本机安装和运行待验证。
 - **USB Audio / Bluetooth Audio** 通过操作系统默认输入使用，真实样机待测。
 - **实体按键、电量、屏显、指示灯** 需设备协议或 SDK，并完成真机验证。
 - **Claude Code** 已调查 SDK，实际运行返回登录错误。
 - **Kimi Code / OpenCode** 已核对接口与 Skills 目录，适配待验证。
+- **Voxt、Handy、DSPy** 为开源复用候选，处于验证阶段。
 
 [产品体验与 Mac 验收](docs/product-acceptance.md) · [复用决策](REUSE.md) · [场景与客户端](docs/scenarios.md) · [架构与边界](docs/architecture.md) · [技术审计](docs/technical-dossier.md) · [路线图](docs/roadmap.md) · [贡献](CONTRIBUTING.md) · [厂商合作](docs/hardware-partnership.md)
 

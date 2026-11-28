@@ -1,8 +1,9 @@
 # Third-party notices
 
 The repository contains Agent Walkie source, synthetic test clips, and a screen
-capture using public fixture material and disposable test sessions. Runtime code,
-model weights and provider binaries are installed separately.
+capture using `benchmark/audio/a01.wav` and disposable test sessions.
+Upstream runtime packages, model weights and provider binaries are installed
+separately.
 
 | Component | License or rights |
 | --- | --- |
@@ -20,6 +21,11 @@ model weights and provider binaries are installed separately.
 The upstream Cantonese speech sample stays in the separately downloaded
 Qwen3-ASR archive. The original benchmark transcripts, labels and generated
 audio are available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The [Voxt benchmark driver](benchmark/voxt_cleanup.go) calls the upstream
+[Apache-2.0 Voxt implementation](https://github.com/sgl-project/sglang-omni/blob/voxt-v2.1.4/Voxt/LICENSE)
+in a separate source checkout. Handy and DSPy are referenced in the
+[reuse evaluation](REUSE.md#alpha-integration-checks).
 
 Product and vendor names identify integrations and reference projects.
 

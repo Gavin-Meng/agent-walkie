@@ -7,7 +7,7 @@
 ## 1. 准备 Linux 计算账户
 
 用已获准的 SSH 别名连接。Linux 端需要 Git、Bash、tmux、Python 3.11–3.14
-及私有仓库访问权限。已有服务器 checkout 可复用，只需将第 2 节的
+及可访问 GitHub 的网络。已有服务器 checkout 可复用，只需将第 2 节的
 `repo` 指向现有路径。新账户可在自己的目录克隆。
 
 ~~~bash

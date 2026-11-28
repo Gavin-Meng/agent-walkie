@@ -19,16 +19,12 @@ sw_vers
 git --version
 ~~~
 
-准备已有的 Chromium 系浏览器和 Codex CLI。下方 Homebrew 命令仅用于缺少
-`gh` 或 Python 3.13 的机器。以可读私有仓库的账号登录 GitHub，
-Codex 则使用 Mac 自己的登录与配置。
+准备已有的 Chromium 系浏览器和 Codex CLI。下方 Homebrew 命令用于缺少
+Python 3.13 的机器。可直接克隆公开源码。向 GitHub 写入时使用本机已有的
+授权身份，Codex 继续使用 Mac 自己的登录与配置。
 
 ~~~bash
-brew install gh python@3.13
-gh auth status --hostname github.com ||
-  gh auth login --hostname github.com --git-protocol https --web
-gh api user --jq .login
-gh auth setup-git --hostname github.com
+brew install python@3.13
 
 git clone --branch main https://github.com/Gavin-Meng/agent-walkie.git
 cd agent-walkie

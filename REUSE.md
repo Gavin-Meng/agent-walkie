@@ -50,6 +50,34 @@ dropped some quiet speech. Both stay available as benchmark treatments.
 [FFmpeg filter](https://ffmpeg.org/ffmpeg-filters.html#afftdn) ·
 [Silero implementation](https://github.com/snakers4/silero-vad)
 
+### Alpha integration checks
+
+- **Voxt 2.1.4, Apache-2.0.** The stable file CLI calls macOS
+  `afconvert`, passes audio to a running Voxt App over its file socket,
+  and exposes SRT or text output. Use the documented file path to compare
+  transcriptions on Mac. On-device capture, shortcut behaviour and
+  original-transcript handoff remain device checks.
+  [Release](https://github.com/sgl-project/sglang-omni/releases/tag/voxt-v2.1.4) ·
+  [File CLI source](https://github.com/sgl-project/sglang-omni/blob/voxt-v2.1.4/Voxt/transcribe_cli.go)
+- **Handy 0.10.2, MIT.** Its source declares running-instance toggle and
+  cancel commands, plus headless `--transcribe-file WAV --json` for an
+  installed model. The optional transcription hook receives the text
+  about to be pasted and can replace it. Verify where that text comes from
+  and how cancellation and capture identity survive the handoff before
+  using it for Agent Walkie.
+  [Release](https://github.com/cjpais/Handy/releases/tag/v0.10.2) ·
+  [CLI](https://github.com/cjpais/Handy/blob/v0.10.2/src-tauri/src/cli.rs) ·
+  [Hook](https://github.com/cjpais/Handy/blob/v0.10.2/src-tauri/src/transcription_hook.rs)
+- **DSPy 3.5.0, MIT.** Source parsing verified that GEPA supports a
+  metric-call budget and a reflection model, and MIPROv2 takes separate
+  prompt and task models and a trial count. Both accept training and
+  validation sets. Evaluate them offline with fixed budgets, the protected
+  span checks and an untouched holdout before considering runtime adoption.
+  This check covered the source interfaces. Model optimisation remains an
+  experiment.
+  [GEPA source](https://github.com/stanfordnlp/dspy/blob/3.5.0/dspy/teleprompt/gepa/gepa.py) ·
+  [MIPROv2 source](https://github.com/stanfordnlp/dspy/blob/3.5.0/dspy/teleprompt/mipro_optimizer_v2.py)
+
 ## Scenario skills
 
 - Claude Scholar MIT, audited local commit 9037873. Reuse scenario-oriented

@@ -14,7 +14,7 @@ Linux 算力时，通过 SSH 检出相同 SHA 并单独运行实验。
 - [x] 在本地固定可审查的 Git 版本，交付技术档案与复跑说明。
 - [ ] Mac 本机自动化与 Gavin 的低声语音、Warp 和开发体验验收。
 - [ ] 技术审查通过后，完善包装并生成最终 Release Candidate。
-- [ ] 最终授权后，由用户批准正式 GitHub 发布。
+- [ ] 在技术选型、实机验收和产品包装完成后，由用户批准正式 GitHub Release。
 
 [技术档案](technical-dossier.md) · [八张图](../figures/README.md) ·
 [Mac 本机验收单](mac-final-acceptance.md)

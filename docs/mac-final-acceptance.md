@@ -9,7 +9,7 @@ Linux 已有基线回执，本页用于 Mac 本机验收。Codex 执行安装、
 设备类别。`uname -s` 必须返回 `Darwin`，这样可以排除 Warp 内的远程 Linux shell。
 终端负责启动，麦克风由浏览器获得授权。 [Warp 安装文档](https://docs.warp.dev/getting-started/readme-1/installation-and-setup)
 
-按 [Apple Silicon 部署指南](macos-apple-silicon.md) 克隆 GitHub 私有仓库，
+按 [Apple Silicon 部署指南](macos-apple-silicon.md) 克隆 GitHub 仓库，
 安装 Python 3.13 环境和模型。已有审核 bundle 也可用于冻结版离线源码检出。
 以下在仓库根目录激活的 venv 中运行，沿用 Mac 本机浏览器和 Codex 登录。
 

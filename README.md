@@ -4,19 +4,21 @@
 
 **Speak naturally. Code precisely.**
 
+**Early Development / Alpha**
+
 A lightweight, precision-first voice workflow for coding agents. Speak naturally, preserve your intent, and control your agents without changing your existing development workflow.
 
-[简体中文](README.zh-CN.md) · [Linux demo](docs/demo.mp4) · [Evaluation](benchmark/README.md)
+[简体中文](README.zh-CN.md) · [Linux demo with synthetic audio](docs/demo.mp4) · [Evaluation](benchmark/README.md)
 
 Agent Walkie shows your raw transcript first. Conservative edits are optional,
 and the selected coding workflow uses the existing Codex session. The panel
 shows native events as Codex runs.
 
-In an earlier 30-case transcript pilot, the default path accepted 7 minimal edits.
-All 7 matched the frozen references, and no annotated constraint was lost.
-An independent Chromium run used a complete speech clip to ask a question in
-an existing Codex session and verified the source file stayed unchanged.
-[Pilot and live acceptance evidence](docs/optimizer-validation.md)
+The Linux prototype has exercised local transcription, the browser recording
+path with synthetic audio, and confirmed actions on real Codex sessions.
+Mac device acceptance and native global shortcuts remain pending. Windows
+support and additional agent or voice backends are development targets.
+[Acceptance evidence](docs/product-acceptance.md)
 
 ## Quick start
 
@@ -95,11 +97,13 @@ requests appear in the activity panel for handling in Codex.
 | Codex CLI persisted threads | Two existing CLI threads verified on Linux. |
 | Codex Unix App Server and stdio | Unix end-to-end and stdio session discovery verified. |
 | Linux Chromium microphone code path | Verified with synthetic test audio. |
-| macOS microphone permission and keyboard | Awaiting validation on a Mac. |
+| macOS Apple Silicon | Dependency wheels resolved. Local installation, microphone permissions and shortcuts await device validation. |
+| Windows | Planned. Native installation and runtime validation are pending. |
 | USB Audio / Bluetooth Audio microphones | Use the browser's OS input. Physical devices await testing. |
 | Consumer mic buttons, LEDs and battery | Require a verified SDK or documented device protocol. |
 | Claude Code | SDK interfaces checked. Native live verification awaits working sign-in. |
 | Kimi Code and OpenCode | Portable Skills layouts checked. Session adapters planned. |
+| Voxt, Handy and DSPy | Reuse candidates under evaluation. |
 
 ## Development
 

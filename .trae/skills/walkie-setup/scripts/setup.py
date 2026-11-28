@@ -217,7 +217,7 @@ def connect(path, writable=False):
         raise SetupError("Voxt database is missing; launch and initialize Voxt first.")
     for suffix in ("-wal", "-shm"):
         safe_path(Path(str(path) + suffix))
-    db = sqlite3.connect(path.as_uri() + ("?mode=rw" if writable else "?mode=ro"), timeout=2)
+    db = sqlite3.connect(path.as_uri() + ("?mode=rw" if writable else "?mode=ro"), timeout=2, uri=True)
     db.execute("PRAGMA busy_timeout=2000")
     columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
     if not {"key", "doc", "updated_at"}.issubset(columns):

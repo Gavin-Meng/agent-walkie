@@ -214,6 +214,23 @@ class SetupTests(unittest.TestCase):
             db.execute("UPDATE documents SET doc=? WHERE key='settings:app'", ('{"version":6,"version":7}',))
         self.assertTrue(self.plan()["blockers"])
 
+    def test_readonly_database_connection_reads_the_fixture_and_refuses_writes(self):
+        db = setup.connect(self.db_path)
+        try:
+            self.assertEqual(setup.read_docs(db)["settings:app"], self.settings)
+            with self.assertRaises(sqlite3.OperationalError):
+                db.execute("DELETE FROM documents WHERE key='settings:app'")
+        finally:
+            db.close()
+        self.assertEqual(self.docs()["settings:app"], self.settings)
+        db = setup.connect(self.db_path, writable=True)
+        try:
+            db.execute("UPDATE documents SET updated_at=7 WHERE key='settings:app'")
+            db.commit()
+            self.assertEqual(db.execute("SELECT updated_at FROM documents WHERE key='settings:app'").fetchone()[0], 7)
+        finally:
+            db.close()
+
     def test_omitted_effective_shortcuts_are_not_guessed(self):
         del self.settings["features"]["transcribe"]["hotkeys"]
         self.write("settings:app", self.settings)

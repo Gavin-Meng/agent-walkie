@@ -37,15 +37,15 @@ export class Capture {
     const clip = { blocks: [], samples: 0, stream: null, context: null };
     this.current = clip;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-      });
-      clip.stream = stream;
-      if (signal.aborted) throw new DOMException("Recording cancelled", "AbortError");
       const context = new AudioContext({ sampleRate: RATE });
       clip.context = context;
       if (context.sampleRate !== RATE) throw new Error("This browser could not open 16 kHz audio.");
       await context.audioWorklet.addModule("/worklet.js");
+      if (signal.aborted) throw new DOMException("Recording cancelled", "AbortError");
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+      clip.stream = stream;
       if (signal.aborted) throw new DOMException("Recording cancelled", "AbortError");
       const source = context.createMediaStreamSource(stream);
       const input = new AudioWorkletNode(context, "walkie-capture", { channelCount: 1 });

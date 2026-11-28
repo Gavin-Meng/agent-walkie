@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Walkie</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="top">
-    <div><h1>Agent Walkie</h1><p class="tagline">Talk. Command. Ship.</p></div>
+    <div class="brand"><img alt="" src="/mark.svg" width="48" height="48"><div><h1>Agent Walkie</h1><p class="tagline">Speak naturally. Code precisely.</p></div></div>
     <span id="connection" role="status" class="connection">Connecting to Codex…</span>
   </header>
   <main>
@@ -32,12 +33,29 @@
       </div>
       <label class="label" for="transcript">Transcript or command</label>
       <textarea id="transcript" rows="3" maxlength="4000" placeholder="Continue the second session / 让第二个 Agent 继续刚才的任务"></textarea>
-      <button id="preview" type="button">Review command</button>
+      <div class="draft-tools">
+        <button id="preview" type="button">Review command</button>
+        <label for="optimizer-mode">Editing</label>
+        <select id="optimizer-mode">
+          <option value="Minimal">Minimal</option><option value="Raw">Raw</option>
+          <option value="Structured">Structured</option>
+        </select>
+      </div>
+      <details id="original" hidden>
+        <summary>Original transcript</summary>
+        <div id="original-text"></div>
+      </details>
+      <section id="suggestion" class="proposal" hidden>
+        <p id="suggestion-note"></p>
+        <blockquote id="suggestion-text"></blockquote>
+        <button id="apply-edit" type="button">Use verified edit</button>
+      </section>
       <p id="notice" class="muted" role="status" aria-live="polite"></p>
       <section id="proposal" aria-labelledby="action-title" class="proposal" hidden>
         <h3 id="action-title"></h3>
         <p id="target"></p>
         <code id="thread-id"></code>
+        <p id="workflow" class="muted" hidden></p>
         <blockquote id="payload"></blockquote>
         <button id="confirm" type="button" class="primary">Confirm and send</button>
       </section>

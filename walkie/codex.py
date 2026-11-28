@@ -177,6 +177,9 @@ def _session(value: dict) -> Session:
 
 
 class CodexBackend:
+    id = "codex"
+    name = "Codex"
+
     def __init__(self, argv: list[str], project: str, *, env: dict | None = None,
                  account_only: bool = False, socket: Path | None = None):
         self.argv = argv
@@ -206,7 +209,7 @@ class CodexBackend:
             new = Rpc(transport, self._on_event)
             try:
                 new.request("initialize", {"clientInfo": {
-                    "name": "agent_walkie", "title": "Agent Walkie", "version": "0.1.0",
+                    "name": "agent_walkie", "title": "Agent Walkie", "version": "0.2.0",
                 }})
                 new.notify("initialized")
             except UserError:
@@ -279,6 +282,32 @@ class CodexBackend:
             raise UncertainDispatch("Unknown dispatch outcome. Check this thread in Codex before retrying.") from error
         return {"id": turn["id"], "status": turn["status"]}
 
+    def active_turn(self, session: Session) -> str | None:
+        rpc = self._require_rpc()
+        thread = _session(rpc.request("thread/read", {
+            "threadId": session.id, "includeTurns": False,
+        }).get("thread", {}))
+        if thread.id != session.id or thread.cwd != self.project or thread.status != "active":
+            return None
+        history = rpc.request("thread/turns/list", {"threadId": session.id, "limit": 1})
+        for turn in history.get("data", []):
+            if turn.get("status") == "inProgress" and isinstance(turn.get("id"), str):
+                return turn["id"]
+        for event in reversed(self.events({session.id}, 0)):
+            if event["type"] == "turn/completed":
+                return None
+            if event["type"] == "turn/started":
+                return event["turn_id"]
+        return None
+
+    def interrupt(self, session: Session, turn_id: str) -> dict:
+        rpc = self._require_rpc()
+        try:
+            rpc.request("turn/interrupt", {"threadId": session.id, "turnId": turn_id})
+        except TransportError as error:
+            raise UncertainDispatch("The interrupt result is unknown. Check Codex before retrying.") from error
+        return {"id": turn_id, "status": "interruptRequested"}
+
     def _on_event(self, message: dict) -> None:
         method = message["method"]
         params = message.get("params")
@@ -299,6 +328,13 @@ class CodexBackend:
         elif method == "item/completed" and (params.get("item") or {}).get("type") == "agentMessage":
             item = params["item"]
             value = {"item_id": item.get("id"), "text": (item.get("text") or "")[:2000]}
+        elif method == "item/completed" and (params.get("item") or {}).get("type") == "commandExecution":
+            item = params["item"]
+            method = "command/completed"
+            value = {"item_id": item.get("id"), "status": item.get("status"), "exit_code": item.get("exitCode")}
+        elif method == "item/agentMessage/delta":
+            method = "item/agentMessage/firstDelta"
+            value = {"item_id": params.get("itemId")}
         elif method == "error":
             value = {"will_retry": bool(params.get("willRetry"))}
         else:

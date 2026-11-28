@@ -91,3 +91,74 @@ See [validation](../docs/validation.md) for the different test boundaries.
 [1.5B per-case results](../docs/evidence/benchmark-1_5b.json) ·
 [0.5B per-case results](../docs/evidence/benchmark-0_5b.json) ·
 [Live voice trace](../docs/evidence/browser-native.json)
+
+## Optimizer study
+
+The new frozen transcript corpus has 6 development, 6 calibration and 30
+held-out test cases. Its reference strings, expected clarification, exact
+protected spans and routes are in [optimizer_cases.json](optimizer_cases.json).
+The corpus SHA256 is
+3e5f6b5ca0396ab58d975c03f356094c75cf3c432323967fe176c05d25e2e271.
+
+The benchmark distinguishes original text, Voxt native cleanup, a plain LLM
+rewrite, Voxt with conservative custom rules, and Walkie patches. B, C and D
+use the same Qwen2.5-1.5B Q4_K_M and llama.cpp build linked above. The Voxt
+rows execute Go compose, output parsing and the OpenAI adapter from upstream
+on Linux. The macOS audio capture and Apple optimization backend are outside
+this measurement.
+
+- Case-level edit accuracy requires that a changed output exactly matches the
+  frozen minimal reference. The protected-span score checks exact substrings.
+  A difference can include capitalization or spacing as well as a semantic
+  change. Raw text has zero accepted changes, so edit accuracy is undefined.
+- Per-case wall times cover the optimizer only. The optional model results
+  distinguish the model-gated subset from the overall cohort. A timed-out
+  request may lack a token count.
+- The held-out set used explicit boundaries and annotations. There was no fit
+  or calibration on it. The later timeout fix reserves response overhead
+  without changing the rules for accepting an edit.
+- The 12 WAV clips in the original benchmark were also replayed through
+  Qwen3-ASR with the deterministic fast path. ASR and routing times appear
+  per sample in the JSON. The existing low-volume clip remains included.
+- The optional noise probe sets the white-noise level to an 8 dB signal-to-noise
+  ratio and uses a fixed seed. It records the clean and noisy outcomes for two
+  clips separately from the main benchmark. [Noise results](../docs/evidence/optimizer-noise-probe.json)
+
+Reproduce the local path and the plain rewrite using the same model server
+documented above. Give the server model alias **walkie-optimizer**.
+
+~~~bash
+mkdir -p benchmark/results
+python benchmark/optimizer_eval.py score --name raw --output benchmark/results/optimizer-raw.json
+python benchmark/optimizer_eval.py local \
+  --asr-dir ~/.cache/agent-walkie/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25 \
+  --output benchmark/results/optimizer-fast.json
+python benchmark/optimizer_eval.py local --url http://127.0.0.1:8091 \
+  --output benchmark/results/optimizer-selective.json
+python benchmark/optimizer_eval.py rewrite --url http://127.0.0.1:8091 \
+  --output benchmark/results/rewrite.jsonl
+python benchmark/optimizer_eval.py score --input benchmark/results/rewrite.jsonl \
+  --name rewrite --output benchmark/results/rewrite.json
+~~~
+
+Add **--noise-check** to the ASR command to repeat the separate noise probe.
+
+For Voxt, check out SGLang-Omni commit
+0f70d9c7c41c3e239dc129cb7b2c321e815c92e4, and build the driver inside its Voxt
+module with Go 1.27.1. Each stdin line is a JSON object with **id** and **text**
+from the corpus. Run the driver once as-is and once with **-custom**.
+
+~~~bash
+mkdir -p "$VOXT/walkie_benchmark"
+cp benchmark/voxt_cleanup.go "$VOXT/walkie_benchmark/main.go"
+(cd "$VOXT" && go build -o /tmp/walkie-voxt-cleanup ./walkie_benchmark/main.go)
+python -c 'import json; [print(json.dumps({"id": r["id"], "text": r["text"]}, ensure_ascii=False)) for r in json.load(open("benchmark/optimizer_cases.json"))]' > /tmp/walkie-transcripts.jsonl
+/tmp/walkie-voxt-cleanup -url http://127.0.0.1:8091/v1 < /tmp/walkie-transcripts.jsonl > benchmark/results/voxt-native.jsonl
+/tmp/walkie-voxt-cleanup -custom -url http://127.0.0.1:8091/v1 < /tmp/walkie-transcripts.jsonl > benchmark/results/voxt-custom.jsonl
+python benchmark/optimizer_eval.py score --input benchmark/results/voxt-native.jsonl \
+  --name voxt-native --output benchmark/results/optimizer-voxt-native.json
+python benchmark/optimizer_eval.py score --input benchmark/results/voxt-custom.jsonl \
+  --name voxt-custom --output benchmark/results/optimizer-voxt-custom.json
+~~~
+
+[Full result and pilot caveats](../docs/optimizer-validation.md)

@@ -1,25 +1,25 @@
 :root {
   color-scheme: light dark;
   font: 16px/1.45 system-ui, sans-serif;
-  --bg: #eef2ef;
-  --panel: #ffffff;
-  --ink: #1b2f28;
-  --muted: #445c51;
-  --line: #c4d1c9;
-  --brand: #236747;
+  --bg: #fff4db;
+  --panel: #fffaf1;
+  --ink: #542b20;
+  --muted: #754435;
+  --line: #d9b79a;
+  --brand: #b94b0c;
   --on-brand: #ffffff;
-  --highlight: #e3f1e8;
+  --highlight: #ffe5bf;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121c17;
-    --panel: #1e2c24;
-    --ink: #eef8f0;
-    --muted: #b4cdbc;
-    --line: #455c4c;
-    --brand: #97d2ad;
-    --on-brand: #0b2918;
-    --highlight: #293e30;
+    --bg: #231510;
+    --panel: #302019;
+    --ink: #fff4db;
+    --muted: #e1bb9c;
+    --line: #794e3a;
+    --brand: #ff9a51;
+    --on-brand: #321a10;
+    --highlight: #4f2d1e;
   }
 }
 * { box-sizing: border-box; }
@@ -28,6 +28,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); }
 .top, main { max-width: 1130px; margin: auto; padding: 1.4rem 1.2rem; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
 h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2rem); letter-spacing: -.04em; }
+.brand { display: flex; align-items: center; gap: .7rem; }
 .tagline, .muted { color: var(--muted); }
 .tagline { margin: .12rem 0 0; }
 .connection { padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 5px; font-size: .86rem; }
@@ -42,6 +43,10 @@ button, .file-label {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
   padding: .47rem .7rem; border-radius: 5px; font: inherit; cursor: pointer; white-space: nowrap;
 }
+.draft-tools { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+select { font: inherit; color: var(--ink); background: var(--panel); padding: .36rem; border: 1px solid var(--line); border-radius: 4px; }
+details { margin-top: .75rem; font-size: .86rem; }
+#original-text { white-space: pre-wrap; overflow-wrap: anywhere; padding: .4rem 0; }
 button:hover, .file-label:hover { border-color: var(--brand); }
 button:disabled { opacity: .55; cursor: default; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

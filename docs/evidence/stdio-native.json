@@ -1,0 +1,1 @@
+{"kind": "send_task", "transport": "stdio", "same_existing_thread": true, "completion": "completed", "expected_reply": "BLUE-442", "confirm_to_completion_ms": 4869}

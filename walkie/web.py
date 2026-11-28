@@ -1,13 +1,16 @@
 """Loopback-only HTTP access for the desktop browser."""
 
+from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from hmac import compare_digest
 from importlib.resources import files
 import json
 import secrets
+from time import perf_counter
 from urllib.parse import parse_qs, urlsplit
 
 from .core import Controller, UserError
+from .optimizer import Optimizer, Patch
 from .voice import MAX_WAV_BYTES
 
 
@@ -17,12 +20,14 @@ ASSETS = {
     "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
     "/worklet.js": ("worklet.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/mark.svg": ("mark.svg", "image/svg+xml"),
 }
 
 
-def make_server(control: Controller, transcribe, port: int, project: str):
+def make_server(control: Controller, transcribe, port: int, project: str, optimizer: Optimizer | None = None):
     token = secrets.token_urlsafe(32)
     static = files("walkie").joinpath("static")
+    optimizer = optimizer or Optimizer()
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -108,7 +113,10 @@ def make_server(control: Controller, transcribe, port: int, project: str):
                 if self.path == "/api/transcribe":
                     if self.headers.get_content_type() != "audio/wav":
                         raise UserError("Select a PCM WAV recording.")
-                    self.reply(200, {"text": transcribe(self.read_body(MAX_WAV_BYTES))})
+                    audio = self.read_body(MAX_WAV_BYTES)
+                    started = perf_counter()
+                    text = transcribe(audio)
+                    self.reply(200, {"text": text, "asr_ms": (perf_counter() - started) * 1000})
                     return
                 if self.headers.get_content_type() != "application/json":
                     raise UserError("JSON input is required.")
@@ -127,13 +135,34 @@ def make_server(control: Controller, transcribe, port: int, project: str):
 
                 match self.path:
                     case "/api/preview":
-                        result = control.preview(field("text"), field("view"))
+                        edits = data.get("patches", [])
+                        if not isinstance(edits, list) or len(edits) > 8:
+                            raise UserError("Invalid edits.")
+                        patches = []
+                        for edit in edits:
+                            if not isinstance(edit, dict):
+                                raise UserError("Invalid edit.")
+                            if (any(type(edit.get(key)) is not int for key in ("start", "end")) or
+                                any(not isinstance(edit.get(key), str) for key in ("before", "after", "kind", "evidence"))):
+                                raise UserError("Invalid edit fields.")
+                            try:
+                                patches.append(Patch(**edit))
+                            except TypeError as error:
+                                raise UserError("Invalid edit fields.") from error
+                        result = control.preview(field("text"), field("view"),
+                                                 patches=tuple(patches),
+                                                 optimization_mode=data.get("mode", "Minimal"))
+                    case "/api/optimize":
+                        try:
+                            result = asdict(optimizer.run(field("text"), field("mode")))
+                        except ValueError as error:
+                            raise UserError(str(error)) from error
                     case "/api/confirm":
                         result = control.confirm(field("token"))
                     case "/api/select":
                         result = control.select(field("view"), field("thread_id"))
                     case "/api/discard":
-                        control.discard()
+                        control.discard(field("token") if "token" in data else None)
                         result = {}
                     case "/api/reconnect":
                         control.discard()

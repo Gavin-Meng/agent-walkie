@@ -1,0 +1,17 @@
+{
+  "transcript": "Continue the second session.",
+  "same_thread": true,
+  "native_completion": "completed",
+  "restored_context_marker": "ORBIT-431",
+  "cancel_no_transcription": true,
+  "confirmed_actions": 1,
+  "successful_actions": 1,
+  "mode": "Chromium microphone path with synthetic WAV input",
+  "capture_to_preview_ms": 19330,
+  "stop_to_preview_ms": 16778,
+  "confirm_to_ack_ms": 2412,
+  "confirm_to_completion_ms": 5776,
+  "demo_audio_start_seconds": 2.6,
+  "other_thread_unchanged": true,
+  "codex_version": "codex-cli 0.172.0"
+}

@@ -30,6 +30,7 @@ def write_wav(path, samples, rate, gain=1.0):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--fixtures", type=Path, default=BASE / "fixtures.json")
     parser.add_argument("--output", type=Path, default=BASE / "audio")
     args = parser.parse_args()
     path = args.model_dir
@@ -47,7 +48,7 @@ def main():
             max_num_sentences=1,
         ))
         args.output.mkdir(parents=True, exist_ok=True)
-        for row in json.loads((BASE / "fixtures.json").read_text()):
+        for row in json.loads(args.fixtures.read_text()):
             synth = sherpa_onnx.GenerationConfig()
             synth.sid = 0 if row["language"] == "en" else 18
             synth.speed = 1.0
@@ -55,7 +56,8 @@ def main():
             if not audio.samples:
                 raise SystemExit(f"Kokoro failed for {row['id']}")
             dest = args.output / f"{row['id']}.wav"
-            write_wav(dest, audio.samples, audio.sample_rate, row.get("gain", 1.0))
+            lead = np.zeros(round(row.get("lead_seconds", 0) * audio.sample_rate), dtype=np.float32)
+            write_wav(dest, np.concatenate((lead, audio.samples)), audio.sample_rate, row.get("gain", 1.0))
             print(f"{row['id']} {len(audio.samples) / audio.sample_rate:.2f}s", flush=True)
 
 

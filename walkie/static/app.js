@@ -19,6 +19,13 @@ let processing = null;
 let clipTimer = null;
 let cursor = 0;
 let connected = false;
+let sending = false;
+let draftVersion = 0;
+let previewVersion = 0;
+let captured = null;
+let applied = null;
+let suggestion = null;
+let optimizing = null;
 const runtime = new Map();
 
 async function api(path, data, signal) {
@@ -43,10 +50,11 @@ function controls() {
   $("record").firstChild.nodeValue = mode === "recording" ? "Stop " : "Record ";
   $("refresh").disabled = !idle || Boolean(proposal);
   $("preview").disabled = !idle || !connected || !view;
-  $("confirm").disabled = !idle || !connected || !proposal;
+  $("confirm").disabled = !idle || !connected || !proposal || sending;
   $("audio-file").disabled = !idle;
   $("transcript").disabled = !idle;
-  $("cancel").disabled = mode === "sending";
+  $("optimizer-mode").disabled = !idle;
+  $("apply-edit").disabled = !idle;
   for (const button of $("sessions").querySelectorAll("button")) button.disabled = !idle;
 }
 
@@ -144,6 +152,52 @@ function clearProposal() {
   controls();
 }
 
+function invalidateProposal() {
+  const stale = proposal;
+  previewVersion += 1;
+  clearProposal();
+  if (stale) void api("/api/discard", { token: stale.token }).catch(() => {});
+}
+
+function stopSuggestions() {
+  optimizing?.abort();
+  optimizing = null;
+  suggestion = null;
+  hidden("suggestion", true);
+}
+
+function resetDraft() {
+  draftVersion += 1;
+  captured = null;
+  applied = null;
+  $("transcript").value = "";
+  $("original-text").textContent = "";
+  hidden("original", true);
+  stopSuggestions();
+  invalidateProposal();
+}
+
+async function offerEdits(original, editing, revision) {
+  stopSuggestions();
+  if (editing === "Raw") return;
+  const job = new AbortController();
+  optimizing = job;
+  try {
+    const result = await api("/api/optimize", { text: original, mode: editing }, job.signal);
+    if (optimizing !== job || job.signal.aborted || draftVersion !== revision) return;
+    if (result.patches.length) {
+      suggestion = result;
+      $("suggestion-text").textContent = result.text;
+      $("suggestion-note").textContent = result.patches.map((edit) => edit.evidence).join(" · ");
+      hidden("suggestion", false);
+    }
+  } catch {
+    // The editable transcript is already available.
+  } finally {
+    if (optimizing === job) optimizing = null;
+  }
+}
+
 function renderPreview(result) {
   if (result.sessions) {
     newView(result);
@@ -159,10 +213,17 @@ function renderPreview(result) {
     setNotice(`Selected ${result.target.name}.`);
   } else if (result.token) {
     proposal = result;
-    $("action-title").textContent = result.kind === "resume_session" ? "Continue existing session" : "Send task";
+    $("action-title").textContent = {
+      "resume_session": "Continue existing session",
+      "interrupt_turn": "Interrupt active turn",
+    }[result.kind] || "Send task";
     $("target").textContent = result.target.name;
-    $("thread-id").textContent = result.target.id;
+    $("thread-id").textContent = result.turn_id ? `${result.target.id} / ${result.turn_id}` : result.target.id;
+    $("workflow").textContent = [...(result.scenarios || []), ...(result.skills || [])].join(" · ");
+    hidden("workflow", !$("workflow").textContent);
     $("payload").textContent = result.prompt;
+    $("confirm").textContent = result.kind === "send_task" ? "Send" :
+      result.kind === "interrupt_turn" ? "Confirm interrupt" : "Confirm and send";
     hidden("proposal", false);
     setNotice("Check the session and task before sending.");
   } else {
@@ -171,9 +232,18 @@ function renderPreview(result) {
 }
 
 async function prepare(signal) {
+  const version = ++previewVersion;
+  const revision = draftVersion;
+  const sessionView = view;
   clearProposal();
-  const result = await api("/api/preview", { text: $("transcript").value, view }, signal);
-  if (!signal?.aborted) renderPreview(result);
+  const data = { text: $("transcript").value, view };
+  if (applied && applied.text === data.text) {
+    data.text = applied.original;
+    data.mode = applied.mode;
+    data.patches = applied.patches;
+  }
+  const result = await api("/api/preview", data, signal);
+  if (!signal?.aborted && draftVersion === revision && version === previewVersion && view === sessionView) renderPreview(result);
 }
 
 async function manualPreview() {
@@ -198,9 +268,20 @@ async function transcribe(bytes, job) {
   try {
     const result = await api("/api/transcribe", bytes, job.signal);
     if (job.signal.aborted) return;
-    $("transcript").value = result.text;
-    if (view && connected) await prepare(job.signal);
-    else setNotice("Transcript ready. Connect to Codex to review a command.");
+    captured = result.text;
+    $("transcript").value = captured;
+    $("original-text").textContent = captured;
+    hidden("original", false);
+    const revision = draftVersion;
+    processing = null;
+    setMode("idle");
+    setNotice("Transcript ready.");
+    void offerEdits(captured, $("optimizer-mode").value, revision);
+    if (view && connected) {
+      void prepare(job.signal).catch((error) => {
+        if (draftVersion === revision) setNotice(error.message);
+      });
+    }
   } catch (error) {
     if (!job.signal.aborted) setNotice(error.message);
   } finally {
@@ -220,8 +301,7 @@ async function toggleRecord() {
   if (mode !== "idle") return;
   const job = new AbortController();
   processing = job;
-  clearProposal();
-  $("transcript").value = "";
+  resetDraft();
   setMode("requesting");
   setNotice("Opening microphone…");
   try {
@@ -241,32 +321,38 @@ async function toggleRecord() {
 }
 
 function cancel() {
-  if (mode === "sending" || (mode === "querying" && !processing)) return;
+  if (mode === "querying" && !processing) return;
   clearTimeout(clipTimer);
   processing?.abort();
   processing = null;
   capture.cancel();
-  $("transcript").value = "";
-  clearProposal();
+  resetDraft();
   void api("/api/discard", {}).catch(() => {});
   setMode("idle");
   setNotice("Input discarded.");
 }
 
 async function confirm() {
-  if (!proposal || mode !== "idle") return;
+  if (!proposal || mode !== "idle" || sending) return;
   const request = proposal;
-  setMode("sending");
+  const revision = ++draftVersion;
+  const sessionView = view;
+  sending = true;
+  stopSuggestions();
   clearProposal();
   try {
     const result = await api("/api/confirm", { token: request.token });
-    selected = result.thread_id;
-    drawRows();
-    setNotice(`Codex acknowledged turn ${result.turn.id}.`);
+    if (revision === draftVersion && sessionView === view) {
+      selected = result.selected;
+      drawRows();
+      setNotice(result.kind === "interrupt_turn" ? `Codex accepted interrupt for ${result.turn.id}.` :
+        `Codex acknowledged turn ${result.turn.id}.`);
+    }
   } catch (error) {
-    setNotice(error.message);
+    if (revision === draftVersion) setNotice(error.message);
   } finally {
-    setMode("idle");
+    sending = false;
+    controls();
   }
 }
 
@@ -320,11 +406,32 @@ $("reconnect").addEventListener("click", () => { if (mode === "idle") void refre
 $("preview").addEventListener("click", manualPreview);
 $("confirm").addEventListener("click", confirm);
 $("transcript").addEventListener("input", () => {
-  if (proposal) {
-    clearProposal();
-    void api("/api/discard", {}).catch(() => {});
-    setNotice("Command changed. Review it again before sending.");
+  draftVersion += 1;
+  applied = null;
+  stopSuggestions();
+  invalidateProposal();
+  setNotice("Command changed. Review it before sending.");
+});
+$("optimizer-mode").addEventListener("change", () => {
+  draftVersion += 1;
+  stopSuggestions();
+  if (applied) {
+    $("transcript").value = applied.original;
+    applied = null;
+    invalidateProposal();
   }
+  if (captured && $("transcript").value === captured) {
+    void offerEdits(captured, $("optimizer-mode").value, draftVersion);
+  }
+});
+$("apply-edit").addEventListener("click", () => {
+  if (!suggestion || mode !== "idle" || suggestion.original !== $("transcript").value) return;
+  applied = suggestion;
+  draftVersion += 1;
+  $("transcript").value = applied.text;
+  stopSuggestions();
+  invalidateProposal();
+  if (view && connected) void manualPreview();
 });
 $("audio-file").addEventListener("change", async (event) => {
   if (!event.target.files.length || mode !== "idle") return;
@@ -336,8 +443,7 @@ $("audio-file").addEventListener("change", async (event) => {
   }
   const job = new AbortController();
   processing = job;
-  clearProposal();
-  $("transcript").value = "";
+  resetDraft();
   setMode("transcribing");
   try {
     await api("/api/discard", {}, job.signal);
@@ -358,7 +464,7 @@ window.addEventListener("keydown", (event) => {
     else cancel();
   }
 });
-window.addEventListener("pagehide", () => { processing?.abort(); capture.cancel(); });
+window.addEventListener("pagehide", () => { processing?.abort(); capture.cancel(); stopSuggestions(); });
 
 if (token) {
   await refresh();

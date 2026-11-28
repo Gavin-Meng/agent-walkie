@@ -1,0 +1,12 @@
+{
+  "transcript": "Explain what the parser does with empty input. Keep the file unchanged.",
+  "scenario": "Ask",
+  "skill": "walkie-ask",
+  "same_persisted_thread": true,
+  "native_completed": true,
+  "read_correct_fixture": true,
+  "source_unchanged": true,
+  "audio_source": "Open WAV, public synthetic speech",
+  "upload_to_raw_visible_ms": 14579,
+  "confirm_to_completion_ms": 21581
+}

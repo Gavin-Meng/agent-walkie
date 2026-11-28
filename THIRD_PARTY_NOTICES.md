@@ -5,6 +5,11 @@ capture using `benchmark/audio/a01.wav` and disposable test sessions.
 Upstream runtime packages, model weights and provider binaries are installed
 separately.
 
+The preserved `archive/v0.1.0` source snapshot declares Apache-2.0 in its
+`pyproject.toml`. Its benchmark README declares CC0 1.0 for the original
+prompts, labels and synthesized clips. The full project license is in
+[LICENSE](LICENSE). The historical snapshot predates that file.
+
 | Component | License or rights |
 | --- | --- |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE) | Apache-2.0. |

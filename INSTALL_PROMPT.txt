@@ -1,1 +1,8 @@
-读取本地 Agent Walkie 套件中的 .trae/skills/walkie-setup/SKILL.md，按其中的部署流程，为我已有的 Coding Agent 配置 Voxt 语音编程。检测电脑、Voxt、已有模型、麦克风和开发环境，只询问尚未提供的语言、本地或云端偏好、基础或智能模式。默认使用基础忠实转录，复用现有 Agent 账号和模型入口。先生成实际配置预览，保存备份，在已有授权范围内执行。遇到尚未支持的模型部署、词典作用域或 CLI 会话识别，明确报告待办，不绕过限制。完成后带我用真实语音验证 Fn 按住开始、松开结束、文字进入原生草稿框，由我检查并提交。
+English
+Read .trae/skills/walkie-setup/SKILL.md from this local Agent Walkie kit and set up Voxt voice coding for my existing Coding Agent. Detect the environment and ask only missing language, local/cloud and basic/smart preferences. Default to faithful basic transcription and reuse my Agent account and provider. Show concrete plans and apply within my authorization, keeping backups. If Voxt is absent, use the verified official installer; use Voxt's Models UI for model selection. Deploy only the native skills I use. Report automatic model deployment, scoped dictionaries and CLI session matching as pending. Then guide me through real Fn hold/release speech, draft review and manual submission.
+
+简体中文
+读取本地套件中的 .trae/skills/walkie-setup/SKILL.md，为我已有的 Coding Agent 配置 Voxt 语音编程。检测环境，只询问尚未提供的语言、本地或云端偏好、基础或智能模式。默认忠实转录，复用现有 Agent 账号与模型入口。展示实际计划、保存备份，在授权范围内执行；没有 Voxt 时使用已验证的官方安装器，模型通过 Voxt 官方 Models 页面选择。只部署我使用的原生 Skills。模型自动部署、词典场景隔离和 CLI 会话识别仍待支持。完成后带我用真实语音验证 Fn 按住开始、松开结束，检查草稿并手动提交。
+
+日本語
+このローカルセットの .trae/skills/walkie-setup/SKILL.md を読み、既存の Coding Agent に Voxt の音声コーディングを設定してください。環境を検出し、言語、ローカルかクラウドか、基本かスマートかの希望が未指定の場合だけ確認してください。基本の忠実な文字起こしを既定とし、既存のアカウントとモデル設定を維持してください。具体的な計画を示し、バックアップを保存し、許可の範囲内で適用してください。Voxt がなければ検証済みの公式インストーラーを使い、モデルは公式 Models 画面で選びます。使うクライアントの Skills だけを導入し、自動モデル導入、場面別辞書と CLI セッション識別は未対応として報告してください。その後、実際の音声で Fn の押下と解放、下書きの確認と手動送信を案内してください。

@@ -1,101 +1,123 @@
-# Agent Walkie 公开预览版
+# Agent Walkie setup
 
-这版把安装流程做成了用户现有 Coding Agent 能读取的 Setup Skill。
-普通语音仍由 Voxt 处理，Walkie 不启动额外服务。
+[English](setup-preview.md) · [简体中文](setup-preview.zh-CN.md) · [日本語](setup-preview.ja.md)
 
-## 已有交付
+Version `0.4.0-preview.1` is a macOS setup kit read by your existing Coding Agent.
+Voxt handles recording, ASR, optional text enhancement, model management, hotkeys
+and insertion. Walkie has no daily service or separate app. The setup scripts
+use Python 3.10+ standard library; do not install this repository's legacy ASR
+dependencies.
 
-- 安装 Prompt、Setup Skill，以及中文、英文、混合、日文、其他语言配置。
-- Lightweight 与 Privacy First 组合预设；基础模式默认关闭编程场景的文本增强。
-- 环境检测、实际配置预览、计划编号校验、重复安装、用户改动冲突检查。
-- Voxt 配置事务、数据库及 WAL／SHM 私有备份、失败恢复和按事务回滚。
-- Codex 应用场景规则，保留已有快捷键，不配置自动提交。
-- Codex 原生 Setup 与语音任务 Skills，支持项目或用户作用域部署。
-- 编程词典 CSV 和保守 Prompt；词典暂不全局导入。
+## Install through your Agent
 
-## 本地使用
+Copy the [README prompt](../README.md) into Codex, Claude Code or another
+Coding Agent. It detects your environment, asks only missing preferences, shows
+the actual changes, then applies within your authorization.
 
-将套件解压后，把 [安装 Prompt](../INSTALL_PROMPT.txt) 交给自己的 Coding Agent。
-Setup 直接使用 Python 3 标准库，不需要安装旧版录音项目的依赖。
+If Voxt is missing, the kit can install official release `2.1.4` to
+`~/Applications/Voxt.app`. It checks the pinned archive size and SHA-256, app
+identity/version, Developer ID team, code signature and Gatekeeper. It preserves
+normal first-launch quarantine and never replaces an existing application.
+Existing Voxt is reused; unsupported settings or versions block configuration.
+For a manual installation:
+
+```bash
+python3 .trae/skills/walkie-setup/scripts/voxt_install.py plan \
+  --output /absolute/path/voxt-install-plan.json
+python3 .trae/skills/walkie-setup/scripts/voxt_install.py apply \
+  --plan /absolute/path/voxt-install-plan.json --approve REVIEWED_PLAN_ID
+```
+
+Launch Voxt normally and complete its permissions and initial setup. Model
+selection/download uses its official Models page:
+
+```bash
+python3 .trae/skills/walkie-setup/scripts/voxt_install.py models
+```
+
+This command requests `voxtnew://models`; it does not verify a download or
+working ASR. Reuse your selected model first. Language presets tune prompts and
+recommendations; multilingual ASR does not require a separate model per language.
+Smart mode is optional and needs an explicitly selected text model. Privacy
+First requires a selected local ASR. Your Coding Agent's account and provider
+remain its own.
+
+## Configure and recover
 
 ```bash
 python3 .trae/skills/walkie-setup/scripts/setup.py inspect
 python3 .trae/skills/walkie-setup/scripts/setup.py plan \
-  --project /absolute/path/to/project --language mixed \
-  --processing auto --mode basic --output /absolute/path/to/plan.json
+  --project /absolute/project --language mixed --processing auto --mode basic \
+  --agent codex --agent claude --agent kimi --agent opencode --agent gemini \
+  --output /absolute/path/setup-plan.json
 ```
 
-检查计划中的变更和待办。获准修改配置后，正常退出 Voxt，重新生成计划，
-再将计划中的 `id` 用于执行。
+Choose only the clients you use. [Native directories and invocation](../.trae/skills/walkie-setup/references/clients.md)
+cover Codex, Claude Code, Kimi Code, OpenCode and Gemini CLI. Shared native
+directories are deduplicated. If no dedicated Codex app is present, use
+`--skills-only`; this also works without Voxt and while Voxt is running.
+Native skill installation does not establish terminal session recognition.
+CLI clients use Voxt's normal dictation path.
+
+Review blockers and pending items. Before Voxt configuration writes, quit Voxt
+normally and regenerate the plan. Then apply the new plan ID:
 
 ```bash
 python3 .trae/skills/walkie-setup/scripts/setup.py apply \
-  --plan /absolute/path/to/plan.json --approve REVIEWED_PLAN_ID
-python3 .trae/skills/walkie-setup/scripts/setup.py doctor \
-  --project /absolute/path/to/project
+  --plan /absolute/path/setup-plan.json --approve REVIEWED_PLAN_ID
+python3 .trae/skills/walkie-setup/scripts/setup.py doctor --project /absolute/project
 python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
-  --project /absolute/path/to/project --transaction TRANSACTION_ID
+  --project /absolute/project --transaction TRANSACTION_ID
 ```
 
-脚本不会自动关闭 Voxt、授予麦克风权限或操作账号。备份保存在用户目录的
-`Library/Application Support/AgentWalkieSetup`，不放入项目或分发包。
-出现后续用户修改时，回滚会拒绝覆盖，保留变更供检查。
+Private receipts and backups live under
+`~/Library/Application Support/AgentWalkieSetup/`, outside your repository.
+Update by rerunning the new kit; modified owned files or fields block overwrite.
+Rollback preserves unrelated settings and refuses subsequent edits to owned
+data. Keep managed skill files closed in other editors during writes. All
+projects in one home share Voxt ownership and locking; roll back the latest
+transaction first with its recorded project. Preview.1 of `0.3.0` used older
+receipts and must be recovered with its original bundle before upgrading.
+This recovery command restores configuration and skills; it does not uninstall
+Voxt or models.
+If an older kit installed a nested voice-task `SKILL.md` inside `walkie-setup`,
+roll back that transaction before upgrading. New kits store the source as
+`assets/voice-task.md` to avoid duplicate native discovery; recovery still accepts
+the older owned path.
 
-同一用户的所有项目共用 Voxt 场景、部署记录和操作锁。原生 Skills 仍按选择
-安装到项目或用户目录。多个项目有连续部署时，先回滚最近一次事务，使用该事务
-记录的项目路径，再回滚更早的事务。
+## What is ready
 
-本版为 `0.3.0-preview.2`。如果已经用 preview.1 写入过配置，先用原套件回滚
-或恢复，再升级；新版本不自动迁移旧记录。恢复前会再次检查文件内容和文件身份，
-仅恢复本事务写入过的文件。文件系统没有与其他编辑器共享的原子比较写入接口，
-执行安装或回滚期间请先关闭这些 Skills 的编辑窗口。
+| Area | Implemented | Still requires validation or upstream support |
+|---|---|---|
+| Official Voxt installation | Pinned release, signature/Gatekeeper checks, fresh destination, existing app reuse | Clean-machine launch, permissions and actual speech |
+| Native skills | Five documented adapters, project/user scope, deduplication, update and rollback | Skill discovery in each installed client |
+| Coding scene | Dedicated Codex app, conservative basic/smart prompt, no auto-send | Real focused input, Fn hold/release and non-coding behavior |
+| Presets | Chinese, English, Mixed, Japanese, Other; Lightweight and Privacy First | Recognition quality on the user's speech |
+| Models | Existing selection, hardware-aware recommendation, official Models page | Fully automatic model deployment API and runtime acceptance |
+| Dictionary | Coding terms in official CSV format | Per-scene activation; do not import globally |
 
-## 当前边界
+Scene configuration adapts Voxt `2.1.4`, settings schema `6`, app rules `1`.
+Only the dedicated Codex bundle ID `com.openai.codex` is automatically bound.
+Cursor, VS Code, Warp, DeepSeek and generic terminals have no automatic coding
+scene adapter. Existing non-coding rules, dictionaries and provider settings are
+preserved. [Capability contract](../.trae/skills/walkie-setup/references/capabilities.md)
+and [upstream gaps](voxt-setup-gaps.md) give the exact boundaries.
 
-首版配置适配固定为 macOS、Voxt `2.1.4`、settings `6`、appctx rules `1`。
-这说明字段和类型已核对，安装包的行为仍要真人检查。
-当前配置脚本要求已有 Voxt 安装；全新 Mac 从零安装 Voxt 和模型的流程尚未验收。
+Follow the [physical acceptance checklist](../.trae/skills/walkie-setup/references/acceptance.md)
+with actual speech. Configuration checks, synthetic audio and scripted input do
+not establish human acceptance or measured end-to-end latency.
 
-Codex 使用真实 bundle ID `com.openai.codex`。有的安装包文件名和显示名仍是
-ChatGPT，检测以 bundle ID 为准。匹配应用也不能证明具体控件正拥有输入焦点，
-因此正确输入位置必须验收。通用终端、VS Code、Cursor 和其他 CLI 只检测，
-暂不自动绑定。
-
-模型分为语音识别、可选文本增强和 Coding Agent 三类。语音识别先复用已有选择，
-否则按内存和偏好推荐 Voxt 目录中的多语言模型。模型下载、共享资源管理和
-运行时校验仍由 Voxt 完成；本版没有经过验证的自动部署入口。Privacy First
-要求先在 Voxt 中选定并验证本地语音模型；智能模式要求已有明确文本模型。
-Coding Agent 继续使用用户自己的账号。
-
-Voxt 当前活动词典是全局状态，尚未证明可以按编程录音隔离。因此本版交付词典
-资源，暂不激活。普通场景的词典、Prompt 和模型配置保持原状。
-
-## 后续验收
-
-按 [真人验收清单](../.trae/skills/walkie-setup/references/acceptance.md) 检查 Fn、
-首个音节、取消、输入位置、用户提交和非编程场景。自动化配置测试不能代替这些结果。
-本版不承诺所有客户端已适配，也不把源码阈值当作实测延迟。
-
-需要贡献给 Voxt 的候选能力记录在 [上游缺口](voxt-setup-gaps.md)。
-先完成这个闭环，再决定是否扩大适配范围。
-
-## 验证与分发
-
-47 项临时用户目录回归覆盖配置保留、跨项目部署、路径别名、SQLite 只读连接、冲突拒绝、私有备份、
-安装和回滚中断恢复，以及并发用户修改保护。测试不写真实 Voxt 配置。
+## Verify the distribution
 
 ```bash
 python3 -m unittest discover -s tests/setup -v
-python3 scripts/package_setup.py /absolute/path/to/Agent-Walkie-Setup.zip
-python3 scripts/package_setup.py /absolute/path/to/Agent-Walkie-Setup.zip --verify-only
+python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip
+python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip --verify-only
 ```
 
-分发包只包含列明的 Setup、文档、资源、测试和 Apache-2.0 许可，并带文件校验清单。
-仓库里的旧版录音和浏览器路径仅保留历史代码，未纳入套件，也不作为安装依赖。
-CI 在 Linux 和 macOS 上检查临时目录配置逻辑；真人录音验收单独记录。
-
-## 文本核对
-
-保留用户确定的产品定位和交互边界。已实现、源码已核对、待真人验证分别说明；
-模型 ID、命令、版本号和目录均来自代码或已核对资料。中文交付前执行扫描，
-不把未实现的目标写成已有功能。
+The deterministic archive includes the three language pages, original branding,
+setup scripts, resources, regression tests, content manifest and Apache-2.0
+license. It excludes private receipts, audio, downloaded apps/models and the
+historical recording/browser runtime. Linux and macOS CI test configuration and
+failure handling in temporary homes. Real signed-app installation is separately
+tested on macOS; human speech and a fresh Mac remain untested.

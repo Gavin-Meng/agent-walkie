@@ -97,6 +97,62 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(after["settings:app"]["dictionary"], self.settings["dictionary"])
         self.assertEqual(result["status"], "configuration_applied_not_physically_accepted")
 
+    def test_closed_wal_snapshot_fallback_is_readonly_and_detects_later_journals(self):
+        real_connect = sqlite3.connect
+        def without_auxiliary_files(database_uri, **kwargs):
+            if "immutable=1" not in database_uri:
+                raise sqlite3.OperationalError("unable to open database file")
+            return real_connect(database_uri, **kwargs)
+        before = self.db_path.read_bytes()
+        with patch.object(setup.sqlite3, "connect", side_effect=without_auxiliary_files):
+            db = setup.connect(self.db_path)
+            try:
+                self.assertEqual(setup.read_docs(db)["settings:app"], self.settings)
+                with self.assertRaises(sqlite3.OperationalError):
+                    db.execute("CREATE TABLE forbidden (x)")
+                wal = Path(str(self.db_path) + "-wal")
+                wal.touch()
+                with self.assertRaises(setup.SetupError):
+                    setup.read_docs(db)
+            finally:
+                db.close()
+                wal.unlink()
+        self.assertEqual(self.db_path.read_bytes(), before)
+
+    def test_snapshot_fallback_refuses_running_unknown_and_existing_journals(self):
+        for running in (True, None):
+            with self.subTest(running=running), \
+                    patch.object(setup.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")), \
+                    patch.object(setup, "voxt_running", return_value=running), self.assertRaises(setup.SetupError):
+                setup.connect(self.db_path)
+        for suffix in ("-wal", "-shm", "-journal"):
+            journal = Path(str(self.db_path) + suffix)
+            journal.touch()
+            try:
+                with self.subTest(suffix=suffix), \
+                        patch.object(setup.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")), \
+                        self.assertRaises(setup.SetupError):
+                    setup.connect(self.db_path)
+            finally:
+                journal.unlink()
+
+    def test_snapshot_fallback_detects_database_replacement(self):
+        real_connect = sqlite3.connect
+        def unavailable_ro(database_uri, **kwargs):
+            if "immutable=1" not in database_uri:
+                raise sqlite3.OperationalError("unable to open database file")
+            return real_connect(database_uri, **kwargs)
+        with patch.object(setup.sqlite3, "connect", side_effect=unavailable_ro):
+            db = setup.connect(self.db_path)
+            try:
+                replacement = self.db_path.with_suffix(".replacement")
+                replacement.write_bytes(self.db_path.read_bytes())
+                replacement.replace(self.db_path)
+                with self.assertRaises(setup.SetupError):
+                    setup.read_docs(db)
+            finally:
+                db.close()
+
     def test_repeat_install_is_noop_and_not_duplicate(self):
         self.apply()
         plan = self.plan()
@@ -105,6 +161,130 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(plan["files"], [])
         self.assertEqual(self.apply(plan)["status"], "unchanged")
         self.assertEqual(len(self.docs()["appctx:rules"]["groups"]), 1)
+
+    def test_native_clients_share_alias_files_and_reinstall_without_duplicates(self):
+        plan = self.plan(agents=["codex", "claude", "kimi", "opencode", "gemini"])
+        paths = [item["path"] for item in plan["files"]]
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertEqual(len(paths), 3 * (len(setup.BUNDLE_PATHS) + 1))
+        result = self.apply(plan)
+        for relative in (".agents/skills", ".claude/skills", ".opencode/skills"):
+            skill = self.project / relative / "walkie-voice-task/SKILL.md"
+            self.assertIn("name: walkie-voice-task", skill.read_text())
+            discovered = [p for p in (self.project / relative).rglob("SKILL.md")]
+            self.assertEqual(len(discovered), 2, "Nested source files must not register duplicate skills.")
+        self.assertEqual(self.plan(agents=["gemini", "opencode", "kimi", "claude", "codex"])["files"], [])
+        self.assertEqual(self.env.owner(self.project)["transaction"], result["transaction"])
+
+    def test_skills_only_works_without_voxt_and_preserves_client_configuration(self):
+        self.db_path.unlink()
+        protected = {}
+        for relative in (".claude/settings.json", ".codex/config.toml", ".config/opencode/opencode.json"):
+            path = self.home / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"original account, provider, permissions and hooks")
+            protected[path] = path.read_bytes()
+        with patch.object(setup, "discover_apps", return_value={}), \
+                patch.object(setup, "voxt_running", return_value=True):
+            plan = self.plan(agents=["claude", "opencode"], skill_scope="user", skills_only=True)
+            self.assertEqual(plan["blockers"], [])
+            self.assertEqual(plan["changes"], [])
+            result = self.apply(plan)
+        self.assertFalse(self.db_path.exists())
+        self.assertEqual({p: p.read_bytes() for p in protected}, protected)
+        self.assertTrue((self.home / ".claude/skills/walkie-setup/SKILL.md").is_file())
+        self.assertTrue((self.home / ".config/opencode/skills/walkie-setup/SKILL.md").is_file())
+        self.assertEqual(result["status"], "native_skills_applied_discovery_pending")
+        self.assertIn("Only native skills", " ".join(result["pending"]))
+
+    def test_native_client_collision_refuses_the_entire_plan(self):
+        collision = self.project / ".claude/skills/walkie-voice-task/SKILL.md"
+        collision.parent.mkdir(parents=True)
+        collision.write_text("user's existing skill")
+        plan = self.plan(agents=["codex", "claude"], skills_only=True)
+        with self.assertRaises(setup.SetupError):
+            self.apply(plan)
+        self.assertEqual(collision.read_text(), "user's existing skill")
+        self.assertFalse((self.project / ".agents/skills/walkie-setup/SKILL.md").exists())
+
+    def test_legacy_nested_voice_source_blocks_upgrade_without_deletion(self):
+        old = self.project / ".agents/skills/walkie-setup/assets/skills/walkie-voice-task/SKILL.md"
+        old.parent.mkdir(parents=True)
+        old.write_text("user's older nested skill")
+        plan = self.plan(skills_only=True)
+        self.assertIn("older nested voice skill", " ".join(plan["blockers"]))
+        with self.assertRaises(setup.SetupError):
+            self.apply(plan)
+        self.assertEqual(old.read_text(), "user's older nested skill")
+
+    def test_legacy_nested_voice_receipt_can_still_be_rolled_back(self):
+        result = self.apply()
+        journal = Path(result["journal"])
+        record = setup.read_json(journal)
+        item = next(f for f in record["files"] if f["source"] == "walkie-setup/assets/voice-task.md")
+        previous_path = item["path"]
+        old_source = "walkie-setup/assets/skills/walkie-voice-task/SKILL.md"
+        old_path = self.project / ".agents/skills" / old_source
+        old_path.parent.mkdir(parents=True)
+        Path(previous_path).rename(old_path)
+        item["source"], item["path"] = old_source, str(old_path)
+        owner = self.env.owner(self.project)
+        owner["files"][str(old_path)] = owner["files"].pop(previous_path)
+        setup.save_json(journal, record)
+        setup.save_json(self.env.active_path(self.project), owner)
+        setup.rollback(self.env, self.project, result["transaction"])
+        self.assertFalse(old_path.exists())
+        self.assertEqual(self.docs()["settings:app"], self.settings)
+
+    def test_multi_client_rollback_preserves_a_later_user_edit(self):
+        result = self.apply(self.plan(agents=["codex", "claude", "opencode"], skills_only=True))
+        edited = self.project / ".claude/skills/walkie-voice-task/SKILL.md"
+        original = edited.read_bytes()
+        edited.write_bytes(b"user's later instructions")
+        codex_skill = self.project / ".agents/skills/walkie-setup/SKILL.md"
+        before = codex_skill.read_bytes()
+        with self.assertRaises(setup.SetupError):
+            setup.rollback(self.env, self.project, result["transaction"])
+        self.assertEqual(edited.read_bytes(), b"user's later instructions")
+        self.assertEqual(codex_skill.read_bytes(), before)
+        edited.write_bytes(original)
+        setup.rollback(self.env, self.project, result["transaction"])
+        self.assertFalse(edited.exists())
+        self.assertFalse(codex_skill.exists())
+        self.assertFalse((self.project / ".opencode/skills/walkie-setup/SKILL.md").exists())
+
+    def test_receipt_cannot_redirect_files_to_an_unselected_client(self):
+        result = self.apply(self.plan(agents=["claude"], skills_only=True))
+        journal = Path(result["journal"])
+        record = setup.read_json(journal)
+        victim = self.project / ".opencode/skills/walkie-setup/SKILL.md"
+        victim.parent.mkdir(parents=True)
+        victim.write_text("unselected client's original skill")
+        record["files"][0]["agent"] = "opencode"
+        record["files"][0]["path"] = str(victim)
+        setup.save_json(journal, record)
+        with self.assertRaises(setup.SetupError):
+            setup.rollback(self.env, self.project, result["transaction"])
+        self.assertEqual(victim.read_text(), "unselected client's original skill")
+
+    def test_unknown_native_clients_and_invalid_setup_scope_are_rejected(self):
+        for agents in ([], "claude", ["unverified-client"], [None]):
+            with self.subTest(agents=agents), self.assertRaises(setup.SetupError):
+                self.plan(agents=agents)
+        with self.assertRaises(setup.SetupError):
+            self.plan(skills_only="false")
+
+    def test_existing_v2_receipt_without_client_fields_is_recoverable(self):
+        result = self.apply()
+        journal = Path(result["journal"])
+        record = setup.read_json(journal)
+        record.pop("agents")
+        for item in record["files"]:
+            item.pop("agent")
+        setup.save_json(journal, record)
+        setup.rollback(self.env, self.project, result["transaction"])
+        self.assertEqual(self.docs()["settings:app"], self.settings)
+        self.assertFalse((self.project / ".agents/skills/walkie-setup/SKILL.md").exists())
 
     def test_update_profile_and_rollback_restores_previous_profile(self):
         first = self.apply()

@@ -1,0 +1,6 @@
+{"calls":1,"id":"d01","ms":8188.163,"text":"Explain foo_1.","tokens":658}
+{"calls":1,"id":"d02","ms":3143.176,"text":"Verify the parser with 3 cases.","tokens":664}
+{"calls":1,"id":"d03","ms":1019.796,"text":"Please pause that one.","tokens":655}
+{"calls":1,"id":"d04","ms":3128.158,"text":"Debug error E002.","tokens":659}
+{"calls":1,"id":"d05","ms":1836.266,"text":"Ship it without changing the contract.","tokens":659}
+{"calls":1,"id":"d06","ms":1948.393,"text":"Use 4, no wait, 8.","tokens":665}

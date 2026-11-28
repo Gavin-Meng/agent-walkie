@@ -1,0 +1,216 @@
+{
+  "frozen_audit_commit": "b953db8e189081eaf4c7ef43a5bad712bcb14e7d",
+  "source_snapshots": {
+    "archive/v0.1.0": "2a36bbeb0691b4472b20fecb1a964ba677daf1cc",
+    "archive/v0.2.0": "383fe43efac0b2068f11197240d56abe4aa8ab5a",
+    "archive/v0.2.1-linux": "56c96bc772d52aebaf3b9c5a2b6050163ca0b191"
+  },
+  "scope": "Existing sample-level outputs of archived experiments and sanitized browser run summaries.",
+  "excluded_from_import": [
+    "Raw process logs",
+    "Device recordings",
+    "Credentials",
+    "Weights",
+    "Cached or installed artifacts"
+  ],
+  "records": [
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-qwen-afftdn.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-qwen-afftdn.json",
+      "sha256": "12a2df682eabd1afa9ec81d448e09d747db1b3f979f21e74a97e76d8240beafb",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-qwen-vad.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-qwen-vad.json",
+      "sha256": "095f08d6ed406c06578e77b7a4153a03230b428ca9926a5e5c01fa924a66b0eb",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-qwen.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-qwen.json",
+      "sha256": "8102f0bf3cc7649feab8207f5c873a7dcad6606cf1be8b3134176a23437d4bff",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-sensevoice.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-sensevoice.json",
+      "sha256": "06cbb3b37d784694da325c8e97eb15d8bf4e56a0515042f3bee2b3a0bdbd459e",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-smoke-qwen-afftdn.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-smoke-qwen-afftdn.json",
+      "sha256": "129ee6f5fb74c43bd70361ac4e424b275c8cee9f24c85f3c73ee0e6d5a373ade",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-smoke-qwen-vad.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-smoke-qwen-vad.json",
+      "sha256": "b5830c7daf5ab91a23d6bcb274b4d34bbf30f66900ca3e4330c8ec200ca11420",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-smoke-qwen.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-smoke-qwen.json",
+      "sha256": "89969064626fa0c74548053e132611dc9d90a2bf2ed72b080422c1e5bc79f289",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-smoke-sensevoice.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-smoke-sensevoice.json",
+      "sha256": "a0736292f4cdc32e4c399cb0d71a7bb9c795e250aabaa47dc366bf51c03ed97d",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-smoke-whisper.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-smoke-whisper.json",
+      "sha256": "2a432c34254324a082778b556f898e7b4e7d1b411baa2cc90a94788185f02824",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/asr-whisper.json",
+      "repository_path": "docs/evidence/portable/experiment-results/asr-whisper.json",
+      "sha256": "ec333721b9a9940d8ca6429e98ab776d263eda66e4ca0645425aa21bdf8435c3",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/browser-latency.json",
+      "repository_path": "docs/evidence/experience-browser-latency.json",
+      "sha256": "4b29d8a1396a7db7f04074785bee0657e73c5bbff735ea4171ee1e214219d9b7",
+      "already_present_by_hash": true
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/evaluation-1_5b.json",
+      "repository_path": "docs/evidence/portable/experiment-results/evaluation-1_5b.json",
+      "sha256": "9eea556a6112bfc0f64afea4638b0d75bc7e758207d16f8bedb56db643a57635",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/evaluation.json",
+      "repository_path": "docs/evidence/portable/experiment-results/evaluation.json",
+      "sha256": "ddda49babc9c48aaad385825afcb231ed37b69fe9d0540ad33c00d9ba9d331e0",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/experience-browser-f8/summary.json",
+      "repository_path": "docs/evidence/experience-browser-f8.json",
+      "sha256": "80067f50b036c5d8f846d7e0e49959fad44ef9e61889baa4270f9aa3de4b43a2",
+      "already_present_by_hash": true
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/live-v2/summary.json",
+      "repository_path": "docs/evidence/browser-native.json",
+      "sha256": "619c46ff756aa3a2a1d5e580ea26f8bd6c9ffa318de59c1ade3ff50599f8a768",
+      "already_present_by_hash": true
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/optimizer-noise-full.json",
+      "repository_path": "docs/evidence/portable/experiment-results/optimizer-noise-full.json",
+      "sha256": "77baae33c26b29b27a97606f7734471d6af69e1716e749cc68ba239a733b7979",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/optimizer-noise-reproduced.json",
+      "repository_path": "docs/evidence/portable/experiment-results/optimizer-noise-reproduced.json",
+      "sha256": "4dc661de9c1ea252b04e28059cc76fc8fcb02a866a9c1a0d2cd5d43a9f214483",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/optimizer-v1-regression.json",
+      "repository_path": "docs/evidence/portable/experiment-results/optimizer-v1-regression.json",
+      "sha256": "5ff7eedb0ea48806ff3fa7d36d6b30d1c50719a50d6420bae4b2ee436cdef79c",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/optimizer-v2-raw.json",
+      "repository_path": "docs/evidence/portable/experiment-results/optimizer-v2-raw.json",
+      "sha256": "fe8a493c72de9de712e419bb84147d4204a176d10637619a244b41a7f4c81201",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/product-linux-replay.json",
+      "repository_path": "docs/evidence/portable/experiment-results/product-linux-replay.json",
+      "sha256": "b9e2d28ba7c7a311f29343d7017a56d307d735db526935a6a6ed65b502ccaa87",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/product-smoke.json",
+      "repository_path": "docs/evidence/portable/experiment-results/product-smoke.json",
+      "sha256": "5ee4b31bd4309ed15f1bc833273ef0f79c18276f4e02f10339fd5bde6a4627fc",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/scenarios-browser/summary.json",
+      "repository_path": "docs/evidence/browser-scenarios.json",
+      "sha256": "2ac602aa2588792786342bd05a83c507aff178dc65acb1c977e48415964dad64",
+      "already_present_by_hash": true
+    },
+    {
+      "audit_archive_entry": "evidence/experiment-results/scenarios-final/summary.json",
+      "repository_path": "docs/evidence/browser-recording-regression.json",
+      "sha256": "7e34c8f0677e640547183e1c92c67a46392a685ea025195750c13d1ac73bbd8d",
+      "already_present_by_hash": true
+    },
+    {
+      "audit_archive_entry": "evidence/local/final-review/bundle-replay-baseline.json",
+      "repository_path": "docs/evidence/portable/local/final-review/bundle-replay-baseline.json",
+      "sha256": "d26ee33993b7a03afa6dab04d835c485cbe0e7ec59f573f9686e2b7c36104a57",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/final-review/bundle-replay-frozen.json",
+      "repository_path": "docs/evidence/portable/local/final-review/bundle-replay-frozen.json",
+      "sha256": "e1ae2654daa218a0b9dd77810a1677acf65ac5e7f7d41b855125bf2fde19090c",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/final-review/optimizer-baseline.json",
+      "repository_path": "docs/evidence/portable/local/final-review/optimizer-baseline.json",
+      "sha256": "12993fa9d9b10a8be7180b4cd33328e8f06a1c325be7af7d8ec589ff11bf0038",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/final-review/optimizer-final.json",
+      "repository_path": "docs/evidence/portable/local/final-review/optimizer-final.json",
+      "sha256": "3ba0555f1ac727ffea5b3db653fd287fdcc0368ea858c2679192cf82c66133a8",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/optimizer-input.jsonl",
+      "repository_path": "docs/evidence/portable/local/scenarios/optimizer-input.jsonl",
+      "sha256": "907b8f43bffe60164eca3cb02ee3fce0ad325e1d077b3fea717116179e5618e2",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/rewrite.jsonl",
+      "repository_path": "docs/evidence/portable/local/scenarios/rewrite.jsonl",
+      "sha256": "505513167044c59d1f767f224eaab65a268cef6d3f69f1a656850ed268ad6e13",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/selective-before-deadline-reserve.json",
+      "repository_path": "docs/evidence/portable/local/scenarios/selective-before-deadline-reserve.json",
+      "sha256": "66fd5db13ac9698e74223673b2dafdb86ed1d1b20dc9386b273a789f40e98832",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/voxt-custom-dev.jsonl",
+      "repository_path": "docs/evidence/portable/local/scenarios/voxt-custom-dev.jsonl",
+      "sha256": "c28835685402fb1bbb30888b57a7cbfdceafe1a5437ea8a6785f7e2c56e8f24b",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/voxt-custom.jsonl",
+      "repository_path": "docs/evidence/portable/local/scenarios/voxt-custom.jsonl",
+      "sha256": "582c4e2bd21634b29a4874f1eeff74ffc53b47f6f5670b3504be78b27f321f4c",
+      "already_present_by_hash": false
+    },
+    {
+      "audit_archive_entry": "evidence/local/scenarios/voxt-native.jsonl",
+      "repository_path": "docs/evidence/portable/local/scenarios/voxt-native.jsonl",
+      "sha256": "a15799c8f96417fe4bb7b6207748d687f3f48c2ad9dac41ffc356a9866856b6c",
+      "already_present_by_hash": false
+    }
+  ]
+}

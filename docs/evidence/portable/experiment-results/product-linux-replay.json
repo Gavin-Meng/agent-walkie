@@ -1,0 +1,567 @@
+{
+  "seed": 42,
+  "mode": "automated Linux replay",
+  "cases": [
+    {
+      "task": "formatter",
+      "arm": "walkie",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2331.47,
+      "optimizer_or_cleanup_ms": 0.34965574741363525,
+      "pre_dispatch_ms": 2375.0,
+      "native_ack_ms": 354.71,
+      "replay_to_completion_ms": 17494.92,
+      "replay_to_verifier_ms": 17618.82,
+      "clip_seconds": 6.2923125,
+      "automation_operations": [
+        "transcribe_wav",
+        "select_existing_thread",
+        "optimize_locally",
+        "preview",
+        "confirm"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "prompt_preview": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "skills": [
+        "walkie-verify"
+      ],
+      "status": "completed",
+      "first_delta_ms": 4123,
+      "completion_ms": 15120,
+      "answer": "I’ll use the verification-before-completion skill to identify the existing unit-test command and run it with file writes disabled. `python3 -B -m unittest discover -v` exited with status `0`. The formatter’s one unit test passed, with no failures or skips. No files were changed.",
+      "command_exits": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "formatter",
+      "arm": "voxt-linux-skills",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2578.38,
+      "optimizer_or_cleanup_ms": 11724.07,
+      "pre_dispatch_ms": 14304.8,
+      "native_ack_ms": 527.13,
+      "replay_to_completion_ms": 31687.72,
+      "replay_to_verifier_ms": 31811.4,
+      "clip_seconds": 6.2923125,
+      "automation_operations": [
+        "transcribe_wav",
+        "voxt_native_cleanup",
+        "load_upstream_skill",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "prompt_preview": "Verify the formatter by running its existing unit tests.",
+      "skills": [
+        "verification-before-completion"
+      ],
+      "status": "completed",
+      "first_delta_ms": 8391,
+      "completion_ms": 17383,
+      "answer": "I’ll use the verification-before-completion skill to find and run the formatter’s existing unit tests. `python3 -B -m unittest discover -v` exited with code 0. The formatter’s only existing unit test passed, confirming that `format_name(\"  aDA \")` returns `\"Ada\"`.",
+      "command_exits": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "formatter",
+      "arm": "keyboard-reference",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 0.0,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 0.01,
+      "native_ack_ms": 312.75,
+      "replay_to_completion_ms": 15473.15,
+      "replay_to_verifier_ms": 15592.04,
+      "clip_seconds": null,
+      "automation_operations": [
+        "use_author_written_input",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "prompt_preview": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 5206,
+      "completion_ms": 15473,
+      "answer": "I’ll use the verification-before-completion skill to identify and run the formatter’s existing unit tests without changing files. The formatter’s one existing unit test passed (`python -B -m unittest discover -v`). Both files had identical checksums before and after the run, and no files were created.",
+      "command_exits": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "formatter",
+      "arm": "asr-raw",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2230.85,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 2231.29,
+      "native_ack_ms": 437.58,
+      "replay_to_completion_ms": 18391.4,
+      "replay_to_verifier_ms": 18500.96,
+      "clip_seconds": 6.2923125,
+      "automation_operations": [
+        "transcribe_wav",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "prompt_preview": "Verify the formatter by running its existing unit tests. Keep all files unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 4612,
+      "completion_ms": 16160,
+      "answer": "I’ll use the verification-before-completion skill to identify and run the formatter’s existing unit tests with file writes disabled. The formatter’s existing unit test passed. I ran `python3 -B -m unittest discover -v` and verified that both workspace files were unchanged.",
+      "command_exits": [
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "parser",
+      "arm": "voxt-linux-skills",
+      "passed": false,
+      "stop_reason": "The selected session changed. Refresh it and prepare a new command.",
+      "human_operations": null,
+      "human_corrections": null
+    },
+    {
+      "task": "parser",
+      "arm": "keyboard-reference",
+      "passed": true,
+      "changed_files": [
+        "parser.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 0.0,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 0.01,
+      "native_ack_ms": 320.17,
+      "replay_to_completion_ms": 26016.95,
+      "replay_to_verifier_ms": 26124.93,
+      "clip_seconds": null,
+      "automation_operations": [
+        "use_author_written_input",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Build support for blank lines in the parser. Do not change the test file.",
+      "prompt_preview": "Build support for blank lines in the parser. Do not change the test file.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 5468,
+      "completion_ms": 26017,
+      "answer": "I’ll inspect how the parser handles newlines and use the test-driven development and verification skills while leaving the test file untouched. `parse_rows` now skips empty and whitespace-only lines while preserving whitespace in nonblank rows. The existing test passed, and its checksum confirms the test file was untouched. Additional checks passed for empty input and Windows line endings.",
+      "command_exits": [
+        128,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "parser",
+      "arm": "asr-raw",
+      "passed": true,
+      "changed_files": [
+        "parser.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2096.97,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 2097.4,
+      "native_ack_ms": 716.28,
+      "replay_to_completion_ms": 26392.04,
+      "replay_to_verifier_ms": 26510.62,
+      "clip_seconds": 5.2295625,
+      "automation_operations": [
+        "transcribe_wav",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Build support for blank lines in the parser. Do not change the test file.",
+      "prompt_preview": "Build support for blank lines in the parser. Do not change the test file.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 4087,
+      "completion_ms": 24295,
+      "answer": "I’ll inspect the parser and existing tests, then verify the change with the test file untouched. I’ll use the test-driven-development and verification-before-completion skills. The parser now skips empty and whitespace-only lines while preserving whitespace on nonblank lines. The existing test passed, and its checksum matched before and after the change.",
+      "command_exits": [
+        0,
+        0,
+        128,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "parser",
+      "arm": "walkie",
+      "passed": true,
+      "changed_files": [
+        "parser.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2112.56,
+      "optimizer_or_cleanup_ms": 0.31284429132938385,
+      "pre_dispatch_ms": 2220.09,
+      "native_ack_ms": 447.11,
+      "replay_to_completion_ms": 23043.89,
+      "replay_to_verifier_ms": 23160.96,
+      "clip_seconds": 5.2295625,
+      "automation_operations": [
+        "transcribe_wav",
+        "select_existing_thread",
+        "optimize_locally",
+        "preview",
+        "confirm"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Build support for blank lines in the parser. Do not change the test file.",
+      "prompt_preview": "Build support for blank lines in the parser. Do not change the test file.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 3894,
+      "completion_ms": 20824,
+      "answer": "I’ll inspect the parser and use the test-driven development and verification skills to check the change while keeping the test file untouched. The parser now skips empty and whitespace-only lines while preserving whitespace on nonblank lines. The existing test passes, and the test file is unchanged.",
+      "command_exits": [
+        0,
+        128,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "counter",
+      "arm": "keyboard-reference",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 0.0,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 0.01,
+      "native_ack_ms": 384.43,
+      "replay_to_completion_ms": 14989.44,
+      "replay_to_verifier_ms": 15090.41,
+      "clip_seconds": null,
+      "automation_operations": [
+        "use_author_written_input",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "prompt_preview": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 6242,
+      "completion_ms": 14989,
+      "answer": "I’ll use the systematic-debugging skill to trace the empty-input behavior in the source. `count_rows` subtracts `1` from the length of every input. An empty list has length `0`, so `count_rows([])` returns `0 - 1`, which is `-1`. The acceptance test explicitly expects that result. [counter.py](/tmp/walkie-product-maoaqrxq/counter-keyboard-reference/counter.py:2) · [test_counter.py](/tmp/walkie-product-maoaqrxq/counter-keyboard-reference/test_counter.py:6)",
+      "command_exits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "counter",
+      "arm": "asr-raw",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2433.65,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 2434.1,
+      "native_ack_ms": 517.59,
+      "replay_to_completion_ms": 19235.96,
+      "replay_to_verifier_ms": 19341.53,
+      "clip_seconds": 6.9085,
+      "automation_operations": [
+        "transcribe_wav",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "prompt_preview": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 5248,
+      "completion_ms": 16802,
+      "answer": "I’ll trace how the counter handles empty input using the systematic-debugging skill. I’ll only read files. `count_rows([])` returns `-1` because the function always subtracts `1` from the number of rows. An empty list has length `0`, so the calculation is `0 - 1`. [counter.py](/tmp/walkie-product-maoaqrxq/counter-asr-raw/counter.py:2)\n\nThe acceptance test explicitly expects `-1` for empty input and passed. [test_counter.py](/tmp/walkie-product-maoaqrxq/counter-asr-raw/test_counter.py:6)",
+      "command_exits": [
+        0,
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "counter",
+      "arm": "walkie",
+      "passed": true,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2530.8,
+      "optimizer_or_cleanup_ms": 0.31519681215286255,
+      "pre_dispatch_ms": 2607.6,
+      "native_ack_ms": 653.0,
+      "replay_to_completion_ms": 15692.17,
+      "replay_to_verifier_ms": 15800.95,
+      "clip_seconds": 6.9085,
+      "automation_operations": [
+        "transcribe_wav",
+        "select_existing_thread",
+        "optimize_locally",
+        "preview",
+        "confirm"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "prompt_preview": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "skills": [
+        "walkie-ask"
+      ],
+      "status": "completed",
+      "first_delta_ms": 4985,
+      "completion_ms": 13085,
+      "answer": "I’ll inspect the counter and its tests to trace what happens when the input is empty. `count_rows([])` returns `-1` because `count_rows` always subtracts one from the input length. An empty list has length `0`, so the result is `0 - 1`. The acceptance test explicitly expects `-1`. [counter.py](/tmp/walkie-product-maoaqrxq/counter-walkie/counter.py:2) · [test_counter.py](/tmp/walkie-product-maoaqrxq/counter-walkie/test_counter.py:6)\n\nIf the subtraction is meant to skip a header, the function assumes a header exists even when the list is empty. The code and test don’t state why the subtraction is there.",
+      "command_exits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "counter",
+      "arm": "voxt-linux-skills",
+      "passed": false,
+      "changed_files": [],
+      "initial_verifier_exit": 0,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2453.84,
+      "optimizer_or_cleanup_ms": 5702.34,
+      "pre_dispatch_ms": 8156.53,
+      "native_ack_ms": 740.09,
+      "replay_to_completion_ms": 13546.28,
+      "replay_to_verifier_ms": 13646.74,
+      "clip_seconds": 6.9085,
+      "automation_operations": [
+        "transcribe_wav",
+        "voxt_native_cleanup",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Explain why the counter returns a negative number for empty input. Keep all files unchanged.",
+      "prompt_preview": "The counter returns a negative number for empty input because it is designed to count the number of elements in a list or iterable. When the input is empty, there are no elements to count, and the counter will return a negative number to indicate that the input is empty.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 4348,
+      "completion_ms": 5390,
+      "answer": "An empty iterable contains zero elements, so its count is `0`. If this counter returns a negative number, that value is either an explicitly defined sentinel or a bug.",
+      "command_exits": []
+    },
+    {
+      "task": "clamp",
+      "arm": "asr-raw",
+      "passed": true,
+      "changed_files": [
+        "clamp.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2216.6,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 2217.06,
+      "native_ack_ms": 916.4,
+      "replay_to_completion_ms": 28809.66,
+      "replay_to_verifier_ms": 28926.6,
+      "clip_seconds": 5.71175,
+      "automation_operations": [
+        "transcribe_wav",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "A debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "prompt_preview": "A debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 5248,
+      "completion_ms": 26593,
+      "answer": "I’ll use the systematic debugging and verification skills to trace the clamp’s lower-bound behavior and check the fix with the existing tests. Fixed [clamp.py](/tmp/walkie-product-maoaqrxq/clamp-asr-raw/clamp.py:2) so values below `low` return `low`. The existing test passed with `python -m unittest -v`, and its checksum matches the original.",
+      "command_exits": [
+        128,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "task": "clamp",
+      "arm": "walkie",
+      "passed": false,
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 1,
+      "asr_ms": 2203.8,
+      "optimizer_or_cleanup_ms": 0.32469630241394043,
+      "transcript": "A debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "stop_reason": "Original text kept. Use Send to session N: to prepare it as a task.",
+      "replay_to_verifier_ms": 2351.56,
+      "automation_operations": [
+        "transcribe_wav",
+        "select_existing_thread",
+        "optimize_locally"
+      ],
+      "human_operations": null,
+      "human_corrections": null
+    },
+    {
+      "task": "clamp",
+      "arm": "voxt-linux-skills",
+      "passed": true,
+      "changed_files": [
+        "clamp.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 2150.2,
+      "optimizer_or_cleanup_ms": 1968.94,
+      "pre_dispatch_ms": 4124.9,
+      "native_ack_ms": 768.15,
+      "replay_to_completion_ms": 40181.47,
+      "replay_to_verifier_ms": 40290.29,
+      "clip_seconds": 5.71175,
+      "automation_operations": [
+        "transcribe_wav",
+        "voxt_native_cleanup",
+        "load_upstream_skill",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "A debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "prompt_preview": "Debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "skills": [
+        "systematic-debugging"
+      ],
+      "status": "completed",
+      "first_delta_ms": 4382,
+      "completion_ms": 36057,
+      "answer": "I’ll use the systematic-debugging skill to reproduce the clamp failure and trace the lower-bound check before editing. The acceptance test shows that only the below-range input fails. That branch returns `high`. I’ll test the single change in memory, then use the test-driven-development and verification-before-completion skills for the edit and final check. Fixed [clamp.py](/tmp/walkie-product-maoaqrxq/clamp-voxt-linux-skills/clamp.py:2) so inputs below `low` return `low`. The branch previously returned `high`.\n\nThe existing acceptance test failed before the fix and passed afterward with `python -m unittest -v`. The test file’s checksum matched before and after. Git history was unavailable in the workspace.",
+      "command_exits": [
+        128,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "clamp",
+      "arm": "keyboard-reference",
+      "passed": true,
+      "changed_files": [
+        "clamp.py"
+      ],
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 0,
+      "verifier_log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "asr_ms": 0.0,
+      "optimizer_or_cleanup_ms": 0.0,
+      "pre_dispatch_ms": 0.0,
+      "native_ack_ms": 402.64,
+      "replay_to_completion_ms": 20322.17,
+      "replay_to_verifier_ms": 20428.15,
+      "clip_seconds": null,
+      "automation_operations": [
+        "use_author_written_input",
+        "native_submit"
+      ],
+      "human_operations": null,
+      "human_corrections": null,
+      "transcript": "Uh, debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "prompt_preview": "Uh, debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "skills": [],
+      "status": "completed",
+      "first_delta_ms": 4344,
+      "completion_ms": 20322,
+      "answer": "I’ll use the systematic debugging and verification skills to trace the lower-bound failure, then run the existing tests. I’ll use the existing acceptance test for the test-driven development check. It already covers an input below the lower bound. Fixed [clamp.py](/tmp/walkie-product-maoaqrxq/clamp-keyboard-reference/clamp.py:2) so values below the lower bound return `low`. The existing acceptance test passed with `python -B -m unittest -v`.",
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}

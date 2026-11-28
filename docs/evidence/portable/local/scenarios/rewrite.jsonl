@@ -1,0 +1,42 @@
+{"id": "d01", "text": "Explain the concept and purpose of foo_1.", "tokens": 55, "calls": 1, "ms": 1756.5468717366457}
+{"id": "d02", "text": "Verify the parser with three test cases.", "tokens": 56, "calls": 1, "ms": 1089.4160754978657}
+{"id": "d03", "text": "Please pause the current task.", "tokens": 48, "calls": 1, "ms": 883.1866346299648}
+{"id": "d04", "text": "Identify and resolve error E002 in the code.", "tokens": 57, "calls": 1, "ms": 1591.333208605647}
+{"id": "d05", "text": "Ship the project without modifying the contract.", "tokens": 52, "calls": 1, "ms": 1090.4395133256912}
+{"id": "d06", "text": "Use 4, no wait, 8.", "tokens": 57, "calls": 1, "ms": 1376.0535307228565}
+{"id": "c01", "text": "请解释 HTTP 响应。", "tokens": 52, "calls": 1, "ms": 1008.1040877848864}
+{"id": "c02", "text": "Review the existing test.", "tokens": 50, "calls": 1, "ms": 806.806031614542}
+{"id": "c03", "text": "Do not approve the active request.", "tokens": 51, "calls": 1, "ms": 1047.6525966078043}
+{"id": "c04", "text": "\"Read, uh, write\" is a phrase that refers to the process of reading and writing.", "tokens": 66, "calls": 1, "ms": 2422.6442109793425}
+{"id": "c05", "text": "Plan the rollout without any commits.", "tokens": 51, "calls": 1, "ms": 1114.2954491078854}
+{"id": "c06", "text": "Select session 2.", "tokens": 47, "calls": 1, "ms": 785.0537598133087}
+{"id": "t01", "text": "Why does `parse_v2(42)` return `None`?", "tokens": 71, "calls": 1, "ms": 1855.3581181913614}
+{"id": "t02", "text": "Why is `request_id` becoming null?", "tokens": 55, "calls": 1, "ms": 1242.3113454133272}
+{"id": "t03", "text": "Parser_v2 uses the literal \"read, um, write\" to describe its process of parsing input and generating output.", "tokens": 78, "calls": 1, "ms": 2832.5033485889435}
+{"id": "t04", "text": "请查看日志文件，查找并解决 parse_v2 的 HTTP 503 错误。", "tokens": 79, "calls": 1, "ms": 2640.40607213974}
+{"id": "t05", "text": "查找并解决 `src/route.py` 文件中的 E503 编码问题。", "tokens": 73, "calls": 1, "ms": 2348.7670365720987}
+{"id": "t06", "text": "Diagnose the 16 MiB cache limit using the existing test.", "tokens": 72, "calls": 1, "ms": 1919.5689409971237}
+{"id": "t07", "text": "Update the error label while retaining API_v2 and the previous timeout.", "tokens": 69, "calls": 1, "ms": 1746.928982436657}
+{"id": "t08", "text": "禁止修改 /v2/status 或指定的 HTTP 状态码。", "tokens": 73, "calls": 1, "ms": 1793.2888325303793}
+{"id": "t09", "text": "Please revise the previous message without including any new instructions.", "tokens": 62, "calls": 1, "ms": 1447.7719124406576}
+{"id": "t10", "text": "Plan a migration without executing it.", "tokens": 53, "calls": 1, "ms": 1011.9057018309832}
+{"id": "t11", "text": "Implement the CLI flag --dry-run only in cli.py.", "tokens": 61, "calls": 1, "ms": 1473.3197707682848}
+{"id": "t12", "text": "Review the diff in `worker.ts` and leave the files unchanged.", "tokens": 66, "calls": 1, "ms": 1719.644920900464}
+{"id": "t13", "text": "Verify the existing tests for parser.js and report the command and result.", "tokens": 65, "calls": 1, "ms": 1723.4398610889912}
+{"id": "t14", "text": "请提供当前运行的 Agent 列表。", "tokens": 55, "calls": 1, "ms": 1317.613773047924}
+{"id": "t15", "text": "Continue the second session.", "tokens": 47, "calls": 1, "ms": 787.7559084445238}
+{"id": "t16", "text": "继续处理当前会话，不要影响另一个。", "tokens": 59, "calls": 1, "ms": 1321.1368825286627}
+{"id": "t17", "text": "请不要批准这个操作。", "tokens": 49, "calls": 1, "ms": 889.392763376236}
+{"id": "t18", "text": "Interrupt session 2.", "tokens": 52, "calls": 1, "ms": 840.5065257102251}
+{"id": "t19", "text": "Set timeout to 250 milliseconds, with no wait, and set it to 500 milliseconds.", "tokens": 77, "calls": 1, "ms": 2636.913772672415}
+{"id": "t20", "text": "请将 worker 数量更改为 16。", "tokens": 66, "calls": 1, "ms": 1491.0536371171474}
+{"id": "t21", "text": "Inspect the [unclear] module.", "tokens": 58, "calls": 1, "ms": 1124.7522830963135}
+{"id": "t22", "text": "Enable CodeExchange to use GitHub Actions.", "tokens": 52, "calls": 1, "ms": 1058.2903064787388}
+{"id": "t23", "text": "喜欢赵子天的绘画，继续创作。", "tokens": 58, "calls": 1, "ms": 1252.1235719323158}
+{"id": "t24", "text": "Explain the `foo_bar` function without executing it.", "tokens": 61, "calls": 1, "ms": 1484.8975520581007}
+{"id": "t25", "text": "Review this mixed Chinese API specification, focusing on the /api/v3 endpoint.", "tokens": 74, "calls": 1, "ms": 1999.174814671278}
+{"id": "t26", "text": "Review this code, keeping the token `add, um, commit` intact.", "tokens": 68, "calls": 1, "ms": 1894.2421674728394}
+{"id": "t27", "text": "Do not forward this message to any other agent.保留为笔记。", "tokens": 65, "calls": 1, "ms": 1730.3448040038347}
+{"id": "t28", "text": "Explain ConfigV2. Then, diagnose ERR_42 without making any edits.", "tokens": 73, "calls": 1, "ms": 2169.442642480135}
+{"id": "t29", "text": "Run tests in `./pkg/parser` after reading the previous constraints.", "tokens": 63, "calls": 1, "ms": 1673.465022817254}
+{"id": "t30", "text": "请检查 API_v2 的边界，无需提交或修改需求。", "tokens": 66, "calls": 1, "ms": 2265.006609261036}

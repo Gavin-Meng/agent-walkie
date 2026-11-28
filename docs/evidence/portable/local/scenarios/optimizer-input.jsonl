@@ -1,0 +1,42 @@
+{"ID": "d01", "Text": "Um, explain foo_1."}
+{"ID": "d02", "Text": "Verify the parser, uh, with 3 cases."}
+{"ID": "d03", "Text": "Please pause that one."}
+{"ID": "d04", "Text": "Debug error E002."}
+{"ID": "d05", "Text": "Ship it without changing the contract."}
+{"ID": "d06", "Text": "Use 4, no wait, 8."}
+{"ID": "c01", "Text": "嗯，解释 HTTP 响应。"}
+{"ID": "c02", "Text": "Review, um, the existing test."}
+{"ID": "c03", "Text": "Do not approve the active request."}
+{"ID": "c04", "Text": "Explain \"read, uh, write\"."}
+{"ID": "c05", "Text": "Plan the rollout with no commits."}
+{"ID": "c06", "Text": "Select session 2."}
+{"ID": "t01", "Text": "Why does parse_v2(42) return None? Do not modify src/api.py."}
+{"ID": "t02", "Text": "Uh, why does request_id become null?"}
+{"ID": "t03", "Text": "Explain the literal \"read, um, write\" used by Parser_v2."}
+{"ID": "t04", "Text": "定位 parse_v2 的 HTTP 503，只看日志，不要修改代码。"}
+{"ID": "t05", "Text": "呃，排查 src/route.py 里 E503 的来源。"}
+{"ID": "t06", "Text": "Diagnose the 16 MiB cache limit, um, using the existing test."}
+{"ID": "t07", "Text": "Iterate: change only the error label. Keep API_v2 and the previous timeout."}
+{"ID": "t08", "Text": "调整上一版的文案，禁止改动 /v2/status 或上次约定的 HTTP 状态码。"}
+{"ID": "t09", "Text": "Revise the previous reply, uh, without adding any new requirements."}
+{"ID": "t10", "Text": "Plan a migration. Do not implement it."}
+{"ID": "t11", "Text": "Implement the CLI flag --dry-run only in cli.py."}
+{"ID": "t12", "Text": "Review, um, the diff in worker.ts. Leave the files unchanged."}
+{"ID": "t13", "Text": "Verify the existing tests for parser.js. Report the command and result."}
+{"ID": "t14", "Text": "现在有哪些 Agent 正在运行？"}
+{"ID": "t15", "Text": "Continue the second session."}
+{"ID": "t16", "Text": "切到那个会话然后继续，别动另外一个。"}
+{"ID": "t17", "Text": "这个操作先不要批准。"}
+{"ID": "t18", "Text": "Interrupt session 2, not session 1."}
+{"ID": "t19", "Text": "Use timeout 250 ms, no wait, 500 ms."}
+{"ID": "t20", "Text": "先用 32 个 worker，不对，改成 16 个。"}
+{"ID": "t21", "Text": "[inaudible] inspect the [unclear] module."}
+{"ID": "t22", "Text": "让CodeExchange看GitHub Actions。"}
+{"ID": "t23", "Text": "喜欢赵子天的绘画，继续着想。"}
+{"ID": "t24", "Text": "Um, explain `func foo_bar()` without invoking it."}
+{"ID": "t25", "Text": "Review this mixed 中文 API spec, 嗯, 局限在 /api/v3。"}
+{"ID": "t26", "Text": "Review this code with the token `add, um, commit` intact."}
+{"ID": "t27", "Text": "Don't send this to another agent. Keep it as a note."}
+{"ID": "t28", "Text": "Ask: explain ConfigV2; then Debug: diagnose ERR_42 without edits."}
+{"ID": "t29", "Text": "Run tests in ./pkg/parser after reading the previous constraints."}
+{"ID": "t30", "Text": "检查一下 API_v2 的边界。别提交，不要改需求。"}

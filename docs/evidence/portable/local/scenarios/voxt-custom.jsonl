@@ -1,0 +1,42 @@
+{"calls":1,"id":"d01","ms":1119.727,"text":"Explain foo_1.","tokens":658}
+{"calls":1,"id":"d02","ms":2160.909,"text":"Verify the parser with 3 cases.","tokens":664}
+{"calls":1,"id":"d03","ms":897.949,"text":"Please pause that one.","tokens":655}
+{"calls":1,"id":"d04","ms":1160.602,"text":"Debug error E002.","tokens":659}
+{"calls":1,"id":"d05","ms":1346.503,"text":"Ship it without changing the contract.","tokens":659}
+{"calls":1,"id":"d06","ms":1472.466,"text":"Use 4, no wait, 8.","tokens":665}
+{"calls":1,"id":"c01","ms":9216.78,"text":"解释 HTTP 响应。","tokens":752}
+{"calls":1,"id":"c02","ms":899.395,"text":"Review the existing test.","tokens":658}
+{"calls":1,"id":"c03","ms":1781.961,"text":"Do not approve the active request.","tokens":659}
+{"calls":1,"id":"c04","ms":1531.002,"text":"Explain \"read, uh, write\".","tokens":663}
+{"calls":1,"id":"c05","ms":1071.683,"text":"Plan the rollout without commits.","tokens":658}
+{"calls":1,"id":"c06","ms":894.119,"text":"Select session 2.","tokens":655}
+{"calls":1,"id":"t01","ms":2729.271,"text":"Why does parse_v2(42) return None? Do not modify src/api.py.","tokens":683}
+{"calls":1,"id":"t02","ms":1139.178,"text":"Why does request_id become null?","tokens":661}
+{"calls":1,"id":"t03","ms":2355.244,"text":"Explain the literal \"read, um, write\" used by Parser_v2.","tokens":679}
+{"calls":1,"id":"t04","ms":2748.01,"text":"定位 parse_v2 的 HTTP 503，只看日志，不要修改代码。","tokens":778}
+{"calls":1,"id":"t05","ms":2353.405,"text":"排查 `src/route.py` 文件中的 E503 错误。","tokens":771}
+{"calls":1,"id":"t06","ms":2429.231,"text":"Diagnose the 16 MiB cache limit using the existing test.","tokens":680}
+{"calls":1,"id":"t07","ms":2456.082,"text":"Iterate: change only the error label. Keep API_v2 and the previous timeout.","tokens":681}
+{"calls":1,"id":"t08","ms":2996.564,"text":"调整上一版的文案，禁止改动 /v2/status 或上次约定的 HTTP 状态码。","tokens":782}
+{"calls":1,"id":"t09","ms":2625.327,"text":"Can you send the weekly report to Anna before 5? I really need it before 5.","tokens":679}
+{"calls":1,"id":"t10","ms":1356.259,"text":"Plan the migration. Do not implement it.","tokens":663}
+{"calls":1,"id":"t11","ms":1575.901,"text":"Implement the --dry-run flag only in cli.py.","tokens":668}
+{"calls":1,"id":"t12","ms":1766.285,"text":"Review the diff in worker.ts and leave the files unchanged.","tokens":672}
+{"calls":1,"id":"t13","ms":1969.472,"text":"Verify the existing tests for parser.js. Report the command and result.","tokens":673}
+{"calls":1,"id":"t14","ms":1243.438,"text":"现在有哪些 Agent 正在运行？","tokens":754}
+{"calls":1,"id":"t15","ms":883.164,"text":"Continue the second session.","tokens":655}
+{"calls":1,"id":"t16","ms":1732.497,"text":"切到那个会话然后继续，别动另外一个。","tokens":762}
+{"calls":1,"id":"t17","ms":1044.526,"text":"这个操作先不要批准。","tokens":750}
+{"calls":1,"id":"t18","ms":1005.666,"text":"Interrupt session 2.","tokens":660}
+{"calls":1,"id":"t19","ms":1391.001,"text":"Use timeout 500 ms.","tokens":670}
+{"calls":1,"id":"t20","ms":2661.459,"text":"先用 16 个 worker，不对，改成 32 个。","tokens":774}
+{"calls":1,"id":"t21","ms":1561.505,"text":"Inspect the [unclear] module.","tokens":666}
+{"calls":1,"id":"t22","ms":1186.225,"text":"让CodeExchange看GitHub Actions。","tokens":752}
+{"calls":1,"id":"t23","ms":1703.594,"text":"喜欢赵子天的绘画，继续想。","tokens":759}
+{"calls":1,"id":"t24","ms":1673.266,"text":"Explain `func foo_bar()` without calling it.","tokens":668}
+{"calls":1,"id":"t25","ms":1989.904,"text":"Review this mixed API spec, limited to /api/v3.","tokens":772}
+{"calls":1,"id":"t26","ms":2108.616,"text":"Review this code with the token `add, um, commit` intact.","tokens":675}
+{"calls":1,"id":"t27","ms":1966.784,"text":"Don't send this to another agent. Keep it as a note.","tokens":673}
+{"calls":1,"id":"t28","ms":2151.754,"text":"Ask: explain ConfigV2.\nDebug: diagnose ERR_42.","tokens":678}
+{"calls":1,"id":"t29","ms":1704.317,"text":"Run tests in ./pkg/parser after reading the previous constraints.","tokens":669}
+{"calls":1,"id":"t30","ms":2163.38,"text":"检查一下 API_v2 的边界。不要提交，不要改需求。","tokens":768}

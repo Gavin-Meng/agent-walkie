@@ -1,0 +1,510 @@
+{
+  "variant": "qwen",
+  "threads": 4,
+  "seed": 42,
+  "smoke": true,
+  "platform": "Linux x86_64",
+  "rss_peak_mib": 1541.265625,
+  "model_load_ms": 14945.407815277576,
+  "first": {
+    "id": "a01",
+    "cohort": "command",
+    "condition": "clean",
+    "reference": "Continue the second session.",
+    "transcript": "Continue the second session.",
+    "language": "en",
+    "intent": "resume_session",
+    "intent_ok": true,
+    "han_edits": 0,
+    "han_units": 0,
+    "word_edits": 0,
+    "word_units": 4,
+    "term_matches": {},
+    "decoded": true,
+    "audio_seconds": 2.0494375,
+    "processed_seconds": 2.0494375,
+    "asr_ms": 1632.613193243742,
+    "preprocess_ms": 0.0007450580596923828
+  },
+  "first_total_ms": 16578.021753579378,
+  "warm_asr_ms": {
+    "P50": 1859.08,
+    "P95": 2293.4
+  },
+  "warm_pipeline_ms": {
+    "P50": 1859.09,
+    "P95": 2293.4
+  },
+  "summary": {
+    "office": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1763.67,
+        "P95": 1818.75
+      },
+      "pipeline_ms": {
+        "P50": 1763.68,
+        "P95": 1818.75
+      }
+    },
+    "command/office": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1763.67,
+        "P95": 1818.75
+      },
+      "pipeline_ms": {
+        "P50": 1763.68,
+        "P95": 1818.75
+      }
+    },
+    "white": {
+      "n": 2,
+      "cer": [
+        10,
+        11
+      ],
+      "wer": [
+        4,
+        7
+      ],
+      "terms": [
+        0,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        1,
+        2
+      ],
+      "asr_ms": {
+        "P50": 2109.65,
+        "P95": 2412.13
+      },
+      "pipeline_ms": {
+        "P50": 2109.65,
+        "P95": 2412.14
+      }
+    },
+    "command/white": {
+      "n": 2,
+      "cer": [
+        10,
+        11
+      ],
+      "wer": [
+        4,
+        7
+      ],
+      "terms": [
+        0,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        1,
+        2
+      ],
+      "asr_ms": {
+        "P50": 2109.65,
+        "P95": 2412.13
+      },
+      "pipeline_ms": {
+        "P50": 2109.65,
+        "P95": 2412.14
+      }
+    },
+    "clean": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1805.96,
+        "P95": 1929.45
+      },
+      "pipeline_ms": {
+        "P50": 1805.97,
+        "P95": 1929.45
+      }
+    },
+    "command/clean": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1805.96,
+        "P95": 1929.45
+      },
+      "pipeline_ms": {
+        "P50": 1805.97,
+        "P95": 1929.45
+      }
+    },
+    "office-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 0,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 1262.5,
+        "P95": 1262.5
+      },
+      "pipeline_ms": {
+        "P50": 1262.53,
+        "P95": 1262.53
+      }
+    },
+    "negative/office-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 0,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 1262.5,
+        "P95": 1262.5
+      },
+      "pipeline_ms": {
+        "P50": 1262.53,
+        "P95": 1262.53
+      }
+    },
+    "quiet": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1951.88,
+        "P95": 2004.61
+      },
+      "pipeline_ms": {
+        "P50": 1951.89,
+        "P95": 2004.61
+      }
+    },
+    "command/quiet": {
+      "n": 2,
+      "cer": [
+        0,
+        11
+      ],
+      "wer": [
+        0,
+        7
+      ],
+      "terms": [
+        1,
+        1
+      ],
+      "text_emitted": 2,
+      "intent": [
+        2,
+        2
+      ],
+      "asr_ms": {
+        "P50": 1951.88,
+        "P95": 2004.61
+      },
+      "pipeline_ms": {
+        "P50": 1951.89,
+        "P95": 2004.61
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 agent 继续刚才的任务。",
+      "language": "zh",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 1824.8702120035887,
+      "preprocess_ms": 0.004284083843231201
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Please do not resume session two.",
+      "transcript": "Please do not resume session two.",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 1773.555951192975,
+      "preprocess_ms": 0.0022724270820617676
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Please do not resume session two.",
+      "transcript": "Please do not resume session two.",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 1702.4787589907646,
+      "preprocess_ms": 0.0020600855350494385
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Please do not resume session two.",
+      "transcript": "Please do not resume session two.",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 1668.761296197772,
+      "preprocess_ms": 0.00233575701713562
+    },
+    {
+      "id": "office-only",
+      "cohort": "negative",
+      "condition": "office-only",
+      "reference": "",
+      "transcript": "",
+      "language": null,
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 3.0,
+      "processed_seconds": 3.0,
+      "asr_ms": 1262.5022269785404,
+      "preprocess_ms": 0.026026740670204163
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "杨继业在A G P C中才对了。",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 10,
+      "han_units": 11,
+      "word_edits": 4,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 2445.7421712577343,
+      "preprocess_ms": 0.002378597855567932
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Please do not resume session two.",
+      "transcript": "Please do not resume session two.",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 1893.2962119579315,
+      "preprocess_ms": 0.009803101420402527
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 agent 继续刚才的任务。",
+      "language": "zh",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 1943.1652389466763,
+      "preprocess_ms": 0.002648681402206421
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 agent 继续刚才的任务。",
+      "language": "zh",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 2010.468877851963,
+      "preprocess_ms": 0.002508983016014099
+    }
+  ]
+}

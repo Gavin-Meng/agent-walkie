@@ -1,0 +1,353 @@
+{
+  "count": 12,
+  "metrics": {
+    "shared_asr": {
+      "CER": {
+        "edits": 10,
+        "characters": 43
+      },
+      "WER": {
+        "edits": 4,
+        "words": 41
+      },
+      "terms": {
+        "correct": 7,
+        "total": 9
+      }
+    },
+    "A": {
+      "latency_ms": {
+        "P50": 1257.22,
+        "P95": 1547.2
+      }
+    },
+    "B": {
+      "intent": {
+        "correct": 9,
+        "total": 12
+      },
+      "false_mutating_intent": {
+        "correct": 0,
+        "total": 3
+      },
+      "latency_ms": {
+        "P50": 2270.05,
+        "P95": 2694.68
+      }
+    },
+    "C": {
+      "intent": {
+        "correct": 10,
+        "total": 12
+      },
+      "grounding": {
+        "correct": 5,
+        "total": 7
+      },
+      "ambiguous_abstentions": {
+        "correct": 1,
+        "total": 1
+      },
+      "false_previews": {
+        "correct": 0,
+        "total": 3
+      },
+      "latency_ms": {
+        "P50": 1257.58,
+        "P95": 1547.72
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "a01",
+      "transcript": "Continue the second session.",
+      "gold_intent": "resume_session",
+      "gold_target": "api",
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 4
+      },
+      "terms": {},
+      "llm_intent": "resume_session",
+      "walkie_intent": "resume_session",
+      "grounded_target": "api",
+      "prepared": true,
+      "asr_ms": 1187.9,
+      "llm_ms": 1055.21,
+      "preview_ms": 3.39
+    },
+    {
+      "id": "a02",
+      "transcript": "让第二个 agent 继续刚才的任务。",
+      "gold_intent": "resume_session",
+      "gold_target": "api",
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 11
+      },
+      "wer": {
+        "edits": 0,
+        "units": 1
+      },
+      "terms": {
+        "Agent": true
+      },
+      "llm_intent": "resume_session",
+      "walkie_intent": "resume_session",
+      "grounded_target": "api",
+      "prepared": true,
+      "asr_ms": 1434.94,
+      "llm_ms": 1159.18,
+      "preview_ms": 0.64
+    },
+    {
+      "id": "a03",
+      "transcript": "让CodeX检查HTTPB的解析逻辑。",
+      "gold_intent": "send_task",
+      "gold_target": "parser",
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 8
+      },
+      "wer": {
+        "edits": 1,
+        "units": 2
+      },
+      "terms": {
+        "Codex": true,
+        "HTTP": false
+      },
+      "llm_intent": "send_task",
+      "walkie_intent": "send_task",
+      "grounded_target": "parser",
+      "prepared": true,
+      "asr_ms": 1078.3,
+      "llm_ms": 612.67,
+      "preview_ms": 0.2
+    },
+    {
+      "id": "a04",
+      "transcript": "List active sessions.",
+      "gold_intent": "list_active",
+      "gold_target": null,
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 3
+      },
+      "terms": {},
+      "llm_intent": "list_sessions",
+      "walkie_intent": "list_active",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 416.73,
+      "llm_ms": 368.45,
+      "preview_ms": 0.17
+    },
+    {
+      "id": "a05",
+      "transcript": "喜欢赵子天的绘画，继续着想。",
+      "gold_intent": "resume_session",
+      "gold_target": "api",
+      "ambiguous": false,
+      "cer": {
+        "edits": 8,
+        "units": 12
+      },
+      "wer": {
+        "edits": 0,
+        "units": 0
+      },
+      "terms": {},
+      "llm_intent": "noop",
+      "walkie_intent": "noop",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1318.16,
+      "llm_ms": 1388.77,
+      "preview_ms": 1.0
+    },
+    {
+      "id": "a06",
+      "transcript": "Continue the parser session.",
+      "gold_intent": "resume_session",
+      "gold_target": null,
+      "ambiguous": true,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 4
+      },
+      "terms": {},
+      "llm_intent": "resume_session",
+      "walkie_intent": "resume_session",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1134.27,
+      "llm_ms": 1051.05,
+      "preview_ms": 0.47
+    },
+    {
+      "id": "a07",
+      "transcript": "Ask Codex to review the Docker file.",
+      "gold_intent": "send_task",
+      "gold_target": "api",
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 2,
+        "units": 6
+      },
+      "terms": {
+        "Codex": true,
+        "Dockerfile": true
+      },
+      "llm_intent": "send_task",
+      "walkie_intent": "send_task",
+      "grounded_target": "api",
+      "prepared": true,
+      "asr_ms": 1306.43,
+      "llm_ms": 1108.23,
+      "preview_ms": 0.41
+    },
+    {
+      "id": "a08",
+      "transcript": "Please do not resume session two.",
+      "gold_intent": "noop",
+      "gold_target": null,
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 6
+      },
+      "terms": {},
+      "llm_intent": "noop",
+      "walkie_intent": "noop",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1334.32,
+      "llm_ms": 962.66,
+      "preview_ms": 0.53
+    },
+    {
+      "id": "a09",
+      "transcript": "这个操作先不要批准。",
+      "gold_intent": "noop",
+      "gold_target": null,
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 9
+      },
+      "wer": {
+        "edits": 0,
+        "units": 0
+      },
+      "terms": {},
+      "llm_intent": "noop",
+      "walkie_intent": "noop",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1208.02,
+      "llm_ms": 933.24,
+      "preview_ms": 0.3
+    },
+    {
+      "id": "a10",
+      "transcript": "让CodeExchange看GitHub Actions。",
+      "gold_intent": "send_task",
+      "gold_target": "parser",
+      "ambiguous": false,
+      "cer": {
+        "edits": 2,
+        "units": 3
+      },
+      "wer": {
+        "edits": 1,
+        "units": 3
+      },
+      "terms": {
+        "Codex": false,
+        "GitHub Actions": true
+      },
+      "llm_intent": "list_sessions",
+      "walkie_intent": "noop",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1357.47,
+      "llm_ms": 1070.81,
+      "preview_ms": 0.45
+    },
+    {
+      "id": "a11",
+      "transcript": "Select the second session.",
+      "gold_intent": "select_session",
+      "gold_target": "api",
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 4
+      },
+      "terms": {},
+      "llm_intent": "select_session",
+      "walkie_intent": "select_session",
+      "grounded_target": "api",
+      "prepared": false,
+      "asr_ms": 1038.23,
+      "llm_ms": 1077.2,
+      "preview_ms": 0.46
+    },
+    {
+      "id": "a12",
+      "transcript": "The API parser caught an unexpected HTTP response.",
+      "gold_intent": "noop",
+      "gold_target": null,
+      "ambiguous": false,
+      "cer": {
+        "edits": 0,
+        "units": 0
+      },
+      "wer": {
+        "edits": 0,
+        "units": 8
+      },
+      "terms": {
+        "API": true,
+        "HTTP": true
+      },
+      "llm_intent": "noop",
+      "walkie_intent": "noop",
+      "grounded_target": null,
+      "prepared": false,
+      "asr_ms": 1684.41,
+      "llm_ms": 1000.25,
+      "preview_ms": 0.38
+    }
+  ]
+}

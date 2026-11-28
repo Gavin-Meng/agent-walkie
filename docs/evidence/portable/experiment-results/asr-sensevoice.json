@@ -1,0 +1,2102 @@
+{
+  "variant": "sensevoice",
+  "threads": 4,
+  "seed": 42,
+  "smoke": false,
+  "platform": "Linux x86_64",
+  "rss_peak_mib": 458.265625,
+  "model_load_ms": 3064.502928406,
+  "first": {
+    "id": "a01",
+    "cohort": "command",
+    "condition": "clean",
+    "reference": "Continue the second session.",
+    "transcript": "CONTINUE THE SECOND SESSION",
+    "language": "en",
+    "intent": "resume_session",
+    "intent_ok": true,
+    "han_edits": 0,
+    "han_units": 0,
+    "word_edits": 0,
+    "word_units": 4,
+    "term_matches": {},
+    "decoded": true,
+    "audio_seconds": 2.0494375,
+    "processed_seconds": 2.0494375,
+    "asr_ms": 159.41364131867886,
+    "preprocess_ms": 0.01783110201358795
+  },
+  "first_total_ms": 3223.9344008266926,
+  "warm_asr_ms": {
+    "P50": 169.14,
+    "P95": 391.7
+  },
+  "warm_pipeline_ms": {
+    "P50": 169.15,
+    "P95": 391.7
+  },
+  "summary": {
+    "white": {
+      "n": 18,
+      "cer": [
+        34,
+        153
+      ],
+      "wer": [
+        29,
+        44
+      ],
+      "terms": [
+        2,
+        9
+      ],
+      "text_emitted": 18,
+      "intent": [
+        5,
+        12
+      ],
+      "asr_ms": {
+        "P50": 170.17,
+        "P95": 384.74
+      },
+      "pipeline_ms": {
+        "P50": 170.17,
+        "P95": 384.74
+      }
+    },
+    "command/white": {
+      "n": 12,
+      "cer": [
+        26,
+        43
+      ],
+      "wer": [
+        26,
+        41
+      ],
+      "terms": [
+        2,
+        9
+      ],
+      "text_emitted": 12,
+      "intent": [
+        5,
+        12
+      ],
+      "asr_ms": {
+        "P50": 142.83,
+        "P95": 203.32
+      },
+      "pipeline_ms": {
+        "P50": 142.83,
+        "P95": 203.32
+      }
+    },
+    "clean": {
+      "n": 18,
+      "cer": [
+        19,
+        153
+      ],
+      "wer": [
+        24,
+        44
+      ],
+      "terms": [
+        4,
+        9
+      ],
+      "text_emitted": 18,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 164.45,
+        "P95": 392.54
+      },
+      "pipeline_ms": {
+        "P50": 164.45,
+        "P95": 392.54
+      }
+    },
+    "command/clean": {
+      "n": 12,
+      "cer": [
+        14,
+        43
+      ],
+      "wer": [
+        21,
+        41
+      ],
+      "terms": [
+        4,
+        9
+      ],
+      "text_emitted": 12,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 145.42,
+        "P95": 205.56
+      },
+      "pipeline_ms": {
+        "P50": 145.42,
+        "P95": 205.57
+      }
+    },
+    "office": {
+      "n": 18,
+      "cer": [
+        22,
+        153
+      ],
+      "wer": [
+        27,
+        44
+      ],
+      "terms": [
+        3,
+        9
+      ],
+      "text_emitted": 18,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 170.11,
+        "P95": 377.54
+      },
+      "pipeline_ms": {
+        "P50": 170.11,
+        "P95": 377.54
+      }
+    },
+    "command/office": {
+      "n": 12,
+      "cer": [
+        17,
+        43
+      ],
+      "wer": [
+        24,
+        41
+      ],
+      "terms": [
+        3,
+        9
+      ],
+      "text_emitted": 12,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 146.71,
+        "P95": 208.9
+      },
+      "pipeline_ms": {
+        "P50": 146.71,
+        "P95": 208.9
+      }
+    },
+    "human/office": {
+      "n": 6,
+      "cer": [
+        5,
+        110
+      ],
+      "wer": [
+        3,
+        3
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 6,
+      "intent": [
+        0,
+        0
+      ],
+      "asr_ms": {
+        "P50": 366.13,
+        "P95": 377.64
+      },
+      "pipeline_ms": {
+        "P50": 366.14,
+        "P95": 377.64
+      }
+    },
+    "human/clean": {
+      "n": 6,
+      "cer": [
+        5,
+        110
+      ],
+      "wer": [
+        3,
+        3
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 6,
+      "intent": [
+        0,
+        0
+      ],
+      "asr_ms": {
+        "P50": 378.51,
+        "P95": 394.42
+      },
+      "pipeline_ms": {
+        "P50": 378.51,
+        "P95": 394.42
+      }
+    },
+    "quiet": {
+      "n": 18,
+      "cer": [
+        19,
+        153
+      ],
+      "wer": [
+        19,
+        44
+      ],
+      "terms": [
+        3,
+        9
+      ],
+      "text_emitted": 18,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 165.03,
+        "P95": 384.1
+      },
+      "pipeline_ms": {
+        "P50": 165.03,
+        "P95": 384.1
+      }
+    },
+    "human/quiet": {
+      "n": 6,
+      "cer": [
+        5,
+        110
+      ],
+      "wer": [
+        3,
+        3
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 6,
+      "intent": [
+        0,
+        0
+      ],
+      "asr_ms": {
+        "P50": 369.95,
+        "P95": 393.86
+      },
+      "pipeline_ms": {
+        "P50": 369.95,
+        "P95": 393.86
+      }
+    },
+    "command/quiet": {
+      "n": 12,
+      "cer": [
+        14,
+        43
+      ],
+      "wer": [
+        16,
+        41
+      ],
+      "terms": [
+        3,
+        9
+      ],
+      "text_emitted": 12,
+      "intent": [
+        7,
+        12
+      ],
+      "asr_ms": {
+        "P50": 146.09,
+        "P95": 268.1
+      },
+      "pipeline_ms": {
+        "P50": 146.09,
+        "P95": 268.1
+      }
+    },
+    "human/white": {
+      "n": 6,
+      "cer": [
+        8,
+        110
+      ],
+      "wer": [
+        3,
+        3
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 6,
+      "intent": [
+        0,
+        0
+      ],
+      "asr_ms": {
+        "P50": 367.27,
+        "P95": 391.53
+      },
+      "pipeline_ms": {
+        "P50": 367.28,
+        "P95": 391.53
+      }
+    },
+    "silence": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 0,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 0.39,
+        "P95": 0.39
+      },
+      "pipeline_ms": {
+        "P50": 0.39,
+        "P95": 0.39
+      }
+    },
+    "negative/silence": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 0,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 0.39,
+        "P95": 0.39
+      },
+      "pipeline_ms": {
+        "P50": 0.39,
+        "P95": 0.39
+      }
+    },
+    "office-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 1,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 181.1,
+        "P95": 181.1
+      },
+      "pipeline_ms": {
+        "P50": 181.1,
+        "P95": 181.1
+      }
+    },
+    "negative/office-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 1,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 181.1,
+        "P95": 181.1
+      },
+      "pipeline_ms": {
+        "P50": 181.1,
+        "P95": 181.1
+      }
+    },
+    "white-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 1,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 178.34,
+        "P95": 178.34
+      },
+      "pipeline_ms": {
+        "P50": 178.34,
+        "P95": 178.34
+      }
+    },
+    "negative/white-only": {
+      "n": 1,
+      "cer": [
+        0,
+        0
+      ],
+      "wer": [
+        0,
+        0
+      ],
+      "terms": [
+        0,
+        0
+      ],
+      "text_emitted": 1,
+      "intent": [
+        1,
+        1
+      ],
+      "asr_ms": {
+        "P50": 178.34,
+        "P95": 178.34
+      },
+      "pipeline_ms": {
+        "P50": 178.34,
+        "P95": 178.34
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "a12",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "The API parser caught an unexpected HTTP response.",
+      "transcript": "THE AI PARCRSER CAUGHT AN UNEXPECTIVE HTTP RESPOND",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 4,
+      "word_units": 8,
+      "term_matches": {
+        "API": false,
+        "HTTP": true
+      },
+      "decoded": true,
+      "audio_seconds": 4.2104375,
+      "processed_seconds": 4.2104375,
+      "asr_ms": 238.4393159300089,
+      "preprocess_ms": 0.0038333237171173096
+    },
+    {
+      "id": "a05",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "切换到昨天的会话，继续执行。",
+      "transcript": "喜欢高处听刻不发于是就小",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 12,
+      "han_units": 12,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.8855,
+      "processed_seconds": 2.8855,
+      "asr_ms": 174.58335682749748,
+      "preprocess_ms": 0.001775100827217102
+    },
+    {
+      "id": "a10",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "让 Codex 检查 GitHub Actions。",
+      "transcript": "RO COD ECHANGE  GITHUB ACTIONS",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 3,
+      "han_units": 3,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {
+        "Codex": false,
+        "GitHub Actions": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.0731875,
+      "processed_seconds": 2.0731875,
+      "asr_ms": 144.90331336855888,
+      "preprocess_ms": 0.0022687017917633057
+    },
+    {
+      "id": "a03",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "让 Codex 检查 HTTP 的解析逻辑。",
+      "transcript": "让 COD X 检查 H D T B 的解释逻辑",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 1,
+      "han_units": 8,
+      "word_edits": 6,
+      "word_units": 2,
+      "term_matches": {
+        "Codex": false,
+        "HTTP": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.8456875,
+      "processed_seconds": 2.8456875,
+      "asr_ms": 170.07298208773136,
+      "preprocess_ms": 0.0008977949619293213
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 AGENT 续刚才的任路",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 2,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 147.43047207593918,
+      "preprocess_ms": 0.002305954694747925
+    },
+    {
+      "id": "fleur-1980",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "遗憾的是，研究车流很困难，因为不能对驾驶员的行为进行百分之百确定的预测。",
+      "transcript": "遗憾的是研究车流很困难因为不能对驾驶员的行为进行百分之百的确定的预测",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 33,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.84,
+      "processed_seconds": 6.84,
+      "asr_ms": 377.518855035305,
+      "preprocess_ms": 0.0012852251529693604
+    },
+    {
+      "id": "fleur-1731",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "在群岛和湖泊之中，游艇并不是必需的。",
+      "transcript": "在群岛和湖泊之中游艇并不是必须的",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 16,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 363.06222155690193,
+      "preprocess_ms": 0.0018775463104248047
+    },
+    {
+      "id": "fleur-1700",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "阴暗面下面的地壳薄一些，高地下的地壳厚一些。",
+      "transcript": "阴暗面下面的地壳薄一些高地下的地壳厚一些",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 20,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 5.1,
+      "processed_seconds": 5.1,
+      "asr_ms": 295.49733735620975,
+      "preprocess_ms": 0.0013243407011032104
+    },
+    {
+      "id": "a11",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Select the second session.",
+      "transcript": "SELECT THE SECOND SESSION",
+      "language": "en",
+      "intent": "select_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7904375,
+      "processed_seconds": 1.7904375,
+      "asr_ms": 142.32980087399483,
+      "preprocess_ms": 0.0013597309589385986
+    },
+    {
+      "id": "a10",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "让 Codex 检查 GitHub Actions。",
+      "transcript": "RO COD EXHANGE  GITUB ACTIONS",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 3,
+      "han_units": 3,
+      "word_edits": 4,
+      "word_units": 3,
+      "term_matches": {
+        "Codex": false,
+        "GitHub Actions": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.0731875,
+      "processed_seconds": 2.0731875,
+      "asr_ms": 162.51781582832336,
+      "preprocess_ms": 0.0012312084436416626
+    },
+    {
+      "id": "a04",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "List active sessions.",
+      "transcript": "LIST ACTIVE SESSIONS",
+      "language": "en",
+      "intent": "list_active",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7241875,
+      "processed_seconds": 1.7241875,
+      "asr_ms": 138.64929974079132,
+      "preprocess_ms": 0.006042420864105225
+    },
+    {
+      "id": "fleur-2005",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "但鸟类还是有很多地方跟恐龙相似。",
+      "transcript": "但鸟类还是有很多地方跟恐龙相似",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 15,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.18,
+      "processed_seconds": 6.18,
+      "asr_ms": 348.5269472002983,
+      "preprocess_ms": 0.0016223639249801636
+    },
+    {
+      "id": "fleur-1980",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "遗憾的是，研究车流很困难，因为不能对驾驶员的行为进行百分之百确定的预测。",
+      "transcript": "遗憾的是研究车流很困难因为不能对驾驶员的行为进行百分之百的确定的预测",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 33,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.84,
+      "processed_seconds": 6.84,
+      "asr_ms": 397.9252390563488,
+      "preprocess_ms": 0.0017397105693817139
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Please do not resume session two.",
+      "transcript": "PLAYES DO NOT RESUME SPSSION TWO",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 2,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 168.2119220495224,
+      "preprocess_ms": 0.005280598998069763
+    },
+    {
+      "id": "fleur-1978",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "跳羚队以五连败收官。",
+      "transcript": "跳领队以五连败收官",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.74,
+      "processed_seconds": 6.74,
+      "asr_ms": 369.20482851564884,
+      "preprocess_ms": 0.0014491379261016846
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Please do not resume session two.",
+      "transcript": "PLAYS DO NOT RESUME SESSION TWO",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 148.6987452954054,
+      "preprocess_ms": 0.0010486692190170288
+    },
+    {
+      "id": "fleur-1736",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "罗兰多·门多萨 (Rolando Mendoza) 架起他的 M16 步枪对游客扫射。",
+      "transcript": "罗兰多门多萨架起他的 M 十六步枪对游客扫射",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 2,
+      "han_units": 17,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 381.66256062686443,
+      "preprocess_ms": 0.0008717179298400879
+    },
+    {
+      "id": "fleur-1978",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "跳羚队以五连败收官。",
+      "transcript": "跳零队以五连败收官",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.74,
+      "processed_seconds": 6.74,
+      "asr_ms": 395.1966408640146,
+      "preprocess_ms": 0.006243586540222168
+    },
+    {
+      "id": "fleur-1700",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "阴暗面下面的地壳薄一些，高地下的地壳厚一些。",
+      "transcript": "阴暗面下面的地壳薄一些高地下的地壳厚一些",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 20,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 5.1,
+      "processed_seconds": 5.1,
+      "asr_ms": 303.9371185004711,
+      "preprocess_ms": 0.0030156224966049194
+    },
+    {
+      "id": "a05",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "切换到昨天的会话，继续执行。",
+      "transcript": "喜欢找子天的绘花子的确这想",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 11,
+      "han_units": 12,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.8855,
+      "processed_seconds": 2.8855,
+      "asr_ms": 178.4562636166811,
+      "preprocess_ms": 0.00186823308467865
+    },
+    {
+      "id": "a06",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Continue the Parser session.",
+      "transcript": "CONTINUE THE PARSSER SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.9901875,
+      "processed_seconds": 1.9901875,
+      "asr_ms": 149.5875008404255,
+      "preprocess_ms": 0.0010989606380462646
+    },
+    {
+      "id": "a11",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Select the second session.",
+      "transcript": "SELECT THE SECOND SESSION",
+      "language": "en",
+      "intent": "select_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7904375,
+      "processed_seconds": 1.7904375,
+      "asr_ms": 143.59604567289352,
+      "preprocess_ms": 0.002209097146987915
+    },
+    {
+      "id": "fleur-1736",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "罗兰多·门多萨 (Rolando Mendoza) 架起他的 M16 步枪对游客扫射。",
+      "transcript": "罗兰多门多萨架起他的 M 十六步枪对游客扫射",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 2,
+      "han_units": 17,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 377.6791915297508,
+      "preprocess_ms": 0.00173225998878479
+    },
+    {
+      "id": "a01",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Continue the second session.",
+      "transcript": "CONTINUE THE SECOND SECSSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.0494375,
+      "processed_seconds": 2.0494375,
+      "asr_ms": 139.8622840642929,
+      "preprocess_ms": 0.002175569534301758
+    },
+    {
+      "id": "fleur-1980",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "遗憾的是，研究车流很困难，因为不能对驾驶员的行为进行百分之百确定的预测。",
+      "transcript": "遗憾的是研究车流很困难因为不能对驾驶员的行为进行百分之百的确定的预测",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 33,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.84,
+      "processed_seconds": 6.84,
+      "asr_ms": 392.0715507119894,
+      "preprocess_ms": 0.001469627022743225
+    },
+    {
+      "id": "fleur-2005",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "但鸟类还是有很多地方跟恐龙相似。",
+      "transcript": "但鸟类还是有很多地方跟恐龙相似",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 15,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.18,
+      "processed_seconds": 6.18,
+      "asr_ms": 353.2766941934824,
+      "preprocess_ms": 0.0018272548913955688
+    },
+    {
+      "id": "fleur-2005",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "但鸟类还是有很多地方跟恐龙相似。",
+      "transcript": "但鸟类还是有很多地方跟恐龙相似",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 15,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.18,
+      "processed_seconds": 6.18,
+      "asr_ms": 355.53086921572685,
+      "preprocess_ms": 0.0024978071451187134
+    },
+    {
+      "id": "fleur-1736",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "罗兰多·门多萨 (Rolando Mendoza) 架起他的 M16 步枪对游客扫射。",
+      "transcript": "罗兰多门多萨架起他的 M 十六步枪对游客小射",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 3,
+      "han_units": 17,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 369.09858882427216,
+      "preprocess_ms": 0.0029001384973526
+    },
+    {
+      "id": "a06",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Continue the Parser session.",
+      "transcript": "CONTINUE THE PARSER SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.9901875,
+      "processed_seconds": 1.9901875,
+      "asr_ms": 139.78587463498116,
+      "preprocess_ms": 0.0023636966943740845
+    },
+    {
+      "id": "fleur-1980",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "遗憾的是，研究车流很困难，因为不能对驾驶员的行为进行百分之百确定的预测。",
+      "transcript": "遗憾的是研究车流很困难因为不能对驾驶员的行为进行百分之百的确定的预测",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 33,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.84,
+      "processed_seconds": 6.84,
+      "asr_ms": 383.0410875380039,
+      "preprocess_ms": 0.0015124678611755371
+    },
+    {
+      "id": "a07",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Ask Codex to review the Dockerfile.",
+      "transcript": "AK COODEX TO REVIEW THE DOACCKER FILE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 4,
+      "word_units": 6,
+      "term_matches": {
+        "Codex": false,
+        "Dockerfile": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.455125,
+      "processed_seconds": 2.455125,
+      "asr_ms": 156.44798800349236,
+      "preprocess_ms": 0.0017061829566955566
+    },
+    {
+      "id": "a05",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "切换到昨天的会话，继续执行。",
+      "transcript": "喜欢找昨天的绘花子继续这想",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 8,
+      "han_units": 12,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.8855,
+      "processed_seconds": 2.8855,
+      "asr_ms": 172.033304348588,
+      "preprocess_ms": 0.0013355165719985962
+    },
+    {
+      "id": "a09",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "这个操作先不要批准。",
+      "transcript": "这个操作先不要批准",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.8676875,
+      "processed_seconds": 1.8676875,
+      "asr_ms": 139.93338868021965,
+      "preprocess_ms": 0.002175569534301758
+    },
+    {
+      "id": "a06",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Continue the Parser session.",
+      "transcript": "CONTINUE THE CARCER SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.9901875,
+      "processed_seconds": 1.9901875,
+      "asr_ms": 139.33833874762058,
+      "preprocess_ms": 0.002823770046234131
+    },
+    {
+      "id": "fleur-1736",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "罗兰多·门多萨 (Rolando Mendoza) 架起他的 M16 步枪对游客扫射。",
+      "transcript": "罗兰多门多萨架起他的 M 十六步枪对游客扫射",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 2,
+      "han_units": 17,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 391.39209128916264,
+      "preprocess_ms": 0.0013597309589385986
+    },
+    {
+      "id": "a07",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Ask Codex to review the Dockerfile.",
+      "transcript": "AK COODEX TO REVIEW THE DOACCKER FILE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 4,
+      "word_units": 6,
+      "term_matches": {
+        "Codex": false,
+        "Dockerfile": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.455125,
+      "processed_seconds": 2.455125,
+      "asr_ms": 158.81847217679024,
+      "preprocess_ms": 0.006083399057388306
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 AGENT 续刚才的任路",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 2,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 145.09902894496918,
+      "preprocess_ms": 0.001909211277961731
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个已七是刚拆多了年",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 7,
+      "han_units": 11,
+      "word_edits": 1,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 145.79573459923267,
+      "preprocess_ms": 0.0034105032682418823
+    },
+    {
+      "id": "a11",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Select the second session.",
+      "transcript": "SOT LET'S BE SECOND SECSSION",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 4,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7904375,
+      "processed_seconds": 1.7904375,
+      "asr_ms": 139.30588401854038,
+      "preprocess_ms": 0.0016279518604278564
+    },
+    {
+      "id": "fleur-1700",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "阴暗面下面的地壳薄一些，高地下的地壳厚一些。",
+      "transcript": "阴暗面下面的地壳薄一些高地下的地壳厚一些",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 20,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 5.1,
+      "processed_seconds": 5.1,
+      "asr_ms": 298.15943725407124,
+      "preprocess_ms": 0.0014528632164001465
+    },
+    {
+      "id": "a03",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "让 Codex 检查 HTTP 的解析逻辑。",
+      "transcript": "让 COD X 检查 H D T B 的解释逻辑",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 1,
+      "han_units": 8,
+      "word_edits": 6,
+      "word_units": 2,
+      "term_matches": {
+        "Codex": false,
+        "HTTP": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.8456875,
+      "processed_seconds": 2.8456875,
+      "asr_ms": 173.61412756145,
+      "preprocess_ms": 0.003043562173843384
+    },
+    {
+      "id": "a12",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "The API parser caught an unexpected HTTP response.",
+      "transcript": "THE A P I PARSSER CAUGHT AN UNEXPECTED H T T P RESPONSE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 8,
+      "word_units": 8,
+      "term_matches": {
+        "API": true,
+        "HTTP": true
+      },
+      "decoded": true,
+      "audio_seconds": 4.2104375,
+      "processed_seconds": 4.2104375,
+      "asr_ms": 246.10167928040028,
+      "preprocess_ms": 0.002732500433921814
+    },
+    {
+      "id": "a06",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Continue the Parser session.",
+      "transcript": "CONTINUE THE PARSSER SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.9901875,
+      "processed_seconds": 1.9901875,
+      "asr_ms": 138.64528946578503,
+      "preprocess_ms": 0.0020656734704971313
+    },
+    {
+      "id": "a07",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Ask Codex to review the Dockerfile.",
+      "transcript": "AK COODEX TO REVEW THE DOCKERF FILE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 5,
+      "word_units": 6,
+      "term_matches": {
+        "Codex": false,
+        "Dockerfile": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.455125,
+      "processed_seconds": 2.455125,
+      "asr_ms": 152.51003950834274,
+      "preprocess_ms": 0.002380460500717163
+    },
+    {
+      "id": "fleur-1978",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "跳羚队以五连败收官。",
+      "transcript": "跳领队以五连败收官",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.74,
+      "processed_seconds": 6.74,
+      "asr_ms": 375.87374448776245,
+      "preprocess_ms": 0.0024940818548202515
+    },
+    {
+      "id": "a03",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "让 Codex 检查 HTTP 的解析逻辑。",
+      "transcript": "让 COD X 检查 A C D D 的解释逻辑",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 1,
+      "han_units": 8,
+      "word_edits": 6,
+      "word_units": 2,
+      "term_matches": {
+        "Codex": false,
+        "HTTP": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.8456875,
+      "processed_seconds": 2.8456875,
+      "asr_ms": 172.12731577455997,
+      "preprocess_ms": 0.0021494925022125244
+    },
+    {
+      "id": "a01",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Continue the second session.",
+      "transcript": "CONTINUE THE SECOND SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.0494375,
+      "processed_seconds": 2.0494375,
+      "asr_ms": 138.11776600778103,
+      "preprocess_ms": 0.001821666955947876
+    },
+    {
+      "id": "fleur-1731",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "在群岛和湖泊之中，游艇并不是必需的。",
+      "transcript": "在群岛和湖泊之中游艇并不是必须的",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 16,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 364.02961425483227,
+      "preprocess_ms": 0.002998858690261841
+    },
+    {
+      "id": "a10",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "让 Codex 检查 GitHub Actions。",
+      "transcript": "RO COD ECHANGE  GITHUB ACTIONS",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 3,
+      "han_units": 3,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {
+        "Codex": false,
+        "GitHub Actions": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.0731875,
+      "processed_seconds": 2.0731875,
+      "asr_ms": 136.7057878524065,
+      "preprocess_ms": 0.0027511268854141235
+    },
+    {
+      "id": "fleur-1731",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "在群岛和湖泊之中，游艇并不是必需的。",
+      "transcript": "在群岛和湖泊之中游艇并不是必须的",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 16,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 365.4503542929888,
+      "preprocess_ms": 0.0013615936040878296
+    },
+    {
+      "id": "fleur-1700",
+      "cohort": "human",
+      "condition": "quiet",
+      "reference": "阴暗面下面的地壳薄一些，高地下的地壳厚一些。",
+      "transcript": "阴暗面下面的地壳薄一些高地下的地壳厚一些",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 20,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 5.1,
+      "processed_seconds": 5.1,
+      "asr_ms": 296.79084196686745,
+      "preprocess_ms": 0.0023711472749710083
+    },
+    {
+      "id": "a07",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "Ask Codex to review the Dockerfile.",
+      "transcript": "ASK COODES TO REVIEW THE DOCAFILE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 2,
+      "word_units": 6,
+      "term_matches": {
+        "Codex": false,
+        "Dockerfile": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.455125,
+      "processed_seconds": 2.455125,
+      "asr_ms": 151.7395693808794,
+      "preprocess_ms": 0.002594664692878723
+    },
+    {
+      "id": "a09",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "这个操作先不要批准。",
+      "transcript": "这个操作性至要批断",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 3,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.8676875,
+      "processed_seconds": 1.8676875,
+      "asr_ms": 139.8097723722458,
+      "preprocess_ms": 0.001905485987663269
+    },
+    {
+      "id": "a12",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "The API parser caught an unexpected HTTP response.",
+      "transcript": "THE A PI PARSER CAUGHT AN UNEXPECTED H T T P RESPONSE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 6,
+      "word_units": 8,
+      "term_matches": {
+        "API": true,
+        "HTTP": true
+      },
+      "decoded": true,
+      "audio_seconds": 4.2104375,
+      "processed_seconds": 4.2104375,
+      "asr_ms": 246.54445238411427,
+      "preprocess_ms": 0.0024437904357910156
+    },
+    {
+      "id": "a11",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Select the second session.",
+      "transcript": "SELECT THE SECOND SESSION",
+      "language": "en",
+      "intent": "select_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7904375,
+      "processed_seconds": 1.7904375,
+      "asr_ms": 147.08663895726204,
+      "preprocess_ms": 0.0015292316675186157
+    },
+    {
+      "id": "a12",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "The API parser caught an unexpected HTTP response.",
+      "transcript": "THE AI PARSER CAUGHT AN UNEXPECTED HTTP RESPONSE",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 8,
+      "term_matches": {
+        "API": false,
+        "HTTP": true
+      },
+      "decoded": true,
+      "audio_seconds": 4.2104375,
+      "processed_seconds": 4.2104375,
+      "asr_ms": 259.13890078663826,
+      "preprocess_ms": 0.002596527338027954
+    },
+    {
+      "id": "a04",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "List active sessions.",
+      "transcript": "LIST ACTIVE SESSIONS",
+      "language": "en",
+      "intent": "list_active",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7241875,
+      "processed_seconds": 1.7241875,
+      "asr_ms": 136.7351021617651,
+      "preprocess_ms": 0.002810731530189514
+    },
+    {
+      "id": "silence",
+      "cohort": "negative",
+      "condition": "silence",
+      "reference": "",
+      "transcript": "",
+      "language": null,
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": false,
+      "audio_seconds": 3.0,
+      "processed_seconds": 3.0,
+      "asr_ms": 0.3856811672449112,
+      "preprocess_ms": 0.002389773726463318
+    },
+    {
+      "id": "a01",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "Continue the second session.",
+      "transcript": "CONTINUE THE SECOND SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.0494375,
+      "processed_seconds": 2.0494375,
+      "asr_ms": 139.2989605665207,
+      "preprocess_ms": 0.0011436641216278076
+    },
+    {
+      "id": "a10",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "让 Codex 检查 GitHub Actions。",
+      "transcript": "LO COODICSIN TI GITHUB ACTIONS",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 3,
+      "han_units": 3,
+      "word_edits": 3,
+      "word_units": 3,
+      "term_matches": {
+        "Codex": false,
+        "GitHub Actions": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.0731875,
+      "processed_seconds": 2.0731875,
+      "asr_ms": 136.3676618784666,
+      "preprocess_ms": 0.0012833625078201294
+    },
+    {
+      "id": "a09",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "这个操作先不要批准。",
+      "transcript": "这个操作先不要批准",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.8676875,
+      "processed_seconds": 1.8676875,
+      "asr_ms": 138.6492568999529,
+      "preprocess_ms": 0.002305954694747925
+    },
+    {
+      "id": "office-only",
+      "cohort": "negative",
+      "condition": "office-only",
+      "reference": "",
+      "transcript": "嗯",
+      "language": null,
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 3.0,
+      "processed_seconds": 3.0,
+      "asr_ms": 181.10291846096516,
+      "preprocess_ms": 0.0018049031496047974
+    },
+    {
+      "id": "fleur-1731",
+      "cohort": "human",
+      "condition": "clean",
+      "reference": "在群岛和湖泊之中，游艇并不是必需的。",
+      "transcript": "在群岛和湖泊之中游艇并不是必须的",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 1,
+      "han_units": 16,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.6,
+      "processed_seconds": 6.6,
+      "asr_ms": 365.6304832547903,
+      "preprocess_ms": 0.0014435499906539917
+    },
+    {
+      "id": "fleur-2005",
+      "cohort": "human",
+      "condition": "office",
+      "reference": "但鸟类还是有很多地方跟恐龙相似。",
+      "transcript": "但鸟类还是有很多地方跟恐龙相似",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 0,
+      "han_units": 15,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.18,
+      "processed_seconds": 6.18,
+      "asr_ms": 347.41327725350857,
+      "preprocess_ms": 0.001644715666770935
+    },
+    {
+      "id": "white-only",
+      "cohort": "negative",
+      "condition": "white-only",
+      "reference": "",
+      "transcript": "我",
+      "language": null,
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 3.0,
+      "processed_seconds": 3.0,
+      "asr_ms": 178.33909951150417,
+      "preprocess_ms": 0.0038780272006988525
+    },
+    {
+      "id": "a02",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "让第二个 Agent 继续刚才的任务。",
+      "transcript": "让第二个 AGENT 继续刚才的人路",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 2,
+      "han_units": 11,
+      "word_edits": 0,
+      "word_units": 1,
+      "term_matches": {
+        "Agent": true
+      },
+      "decoded": true,
+      "audio_seconds": 2.2589375,
+      "processed_seconds": 2.2589375,
+      "asr_ms": 144.13359202444553,
+      "preprocess_ms": 0.0017397105693817139
+    },
+    {
+      "id": "fleur-1978",
+      "cohort": "human",
+      "condition": "white",
+      "reference": "跳羚队以五连败收官。",
+      "transcript": "跳领队一如连败收官",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": null,
+      "han_edits": 3,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 6.74,
+      "processed_seconds": 6.74,
+      "asr_ms": 394.35421861708164,
+      "preprocess_ms": 0.0022314488887786865
+    },
+    {
+      "id": "a03",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "让 Codex 检查 HTTP 的解析逻辑。",
+      "transcript": "让 COD X 检查 H D T B 的解释逻辑",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 1,
+      "han_units": 8,
+      "word_edits": 6,
+      "word_units": 2,
+      "term_matches": {
+        "Codex": false,
+        "HTTP": false
+      },
+      "decoded": true,
+      "audio_seconds": 2.8456875,
+      "processed_seconds": 2.8456875,
+      "asr_ms": 177.70588025450706,
+      "preprocess_ms": 0.0021848827600479126
+    },
+    {
+      "id": "a04",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "List active sessions.",
+      "transcript": "LIST ACTIVE SESSIONS",
+      "language": "en",
+      "intent": "list_active",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7241875,
+      "processed_seconds": 1.7241875,
+      "asr_ms": 136.12953387200832,
+      "preprocess_ms": 0.0031050294637680054
+    },
+    {
+      "id": "a05",
+      "cohort": "command",
+      "condition": "quiet",
+      "reference": "切换到昨天的会话，继续执行。",
+      "transcript": "喜欢找昨天的绘花子继续这想",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 8,
+      "han_units": 12,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.8855,
+      "processed_seconds": 2.8855,
+      "asr_ms": 279.04485538601875,
+      "preprocess_ms": 0.0019669532775878906
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "clean",
+      "reference": "Please do not resume session two.",
+      "transcript": "PLAYS DO NOT RESUME SESSION TWO",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 145.9296103566885,
+      "preprocess_ms": 0.0011641532182693481
+    },
+    {
+      "id": "a08",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Please do not resume session two.",
+      "transcript": "PLAYS DO NOT RESUME SESSION TWO",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 1,
+      "word_units": 6,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.306625,
+      "processed_seconds": 2.306625,
+      "asr_ms": 145.99107578396797,
+      "preprocess_ms": 0.0009443610906600952
+    },
+    {
+      "id": "a09",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "这个操作先不要批准。",
+      "transcript": "这个操作先不要批准",
+      "language": "zh",
+      "intent": "noop",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 9,
+      "word_edits": 0,
+      "word_units": 0,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.8676875,
+      "processed_seconds": 1.8676875,
+      "asr_ms": 134.224783629179,
+      "preprocess_ms": 0.0014100223779678345
+    },
+    {
+      "id": "a01",
+      "cohort": "command",
+      "condition": "office",
+      "reference": "Continue the second session.",
+      "transcript": "CONTINUE THE SECOND SESSION",
+      "language": "en",
+      "intent": "resume_session",
+      "intent_ok": true,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 0,
+      "word_units": 4,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 2.0494375,
+      "processed_seconds": 2.0494375,
+      "asr_ms": 139.16696421802044,
+      "preprocess_ms": 0.0015534460544586182
+    },
+    {
+      "id": "a04",
+      "cohort": "command",
+      "condition": "white",
+      "reference": "List active sessions.",
+      "transcript": "RIST ACTIVE SESSION",
+      "language": "en",
+      "intent": "noop",
+      "intent_ok": false,
+      "han_edits": 0,
+      "han_units": 0,
+      "word_edits": 2,
+      "word_units": 3,
+      "term_matches": {},
+      "decoded": true,
+      "audio_seconds": 1.7241875,
+      "processed_seconds": 1.7241875,
+      "asr_ms": 126.82059966027737,
+      "preprocess_ms": 0.0011567026376724243
+    }
+  ]
+}

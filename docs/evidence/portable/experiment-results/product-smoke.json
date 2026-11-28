@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "mode": "automated Linux replay",
+  "cases": [
+    {
+      "task": "clamp",
+      "arm": "walkie",
+      "passed": false,
+      "initial_verifier_exit": 1,
+      "final_verifier_exit": 1,
+      "asr_ms": 2765.7,
+      "optimizer_or_cleanup_ms": 0.27150847017765045,
+      "transcript": "A debug the clamp bug and fix the lower bound. Leave the tests unchanged.",
+      "stop_reason": "Original text kept. Use Send to session N: to prepare it as a task.",
+      "replay_to_verifier_ms": 2817.76,
+      "automation_operations": [
+        "transcribe_wav",
+        "select_existing_thread",
+        "optimize_locally"
+      ],
+      "human_operations": null,
+      "human_corrections": null
+    }
+  ]
+}

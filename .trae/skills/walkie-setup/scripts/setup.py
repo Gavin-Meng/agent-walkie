@@ -78,7 +78,8 @@ def safe_path(path):
     for item in (path, *path.parents):
         if item.is_symlink():
             raise SetupError("A managed path contains a symlink; refusing to follow it.")
-    return path
+    # Normalize lexical aliases only after rejecting symlink components.
+    return Path(os.path.abspath(path))
 
 
 def file_hash(path):

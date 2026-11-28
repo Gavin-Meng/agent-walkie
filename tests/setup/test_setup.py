@@ -475,6 +475,24 @@ class SetupTests(unittest.TestCase):
             self.apply()
         self.assertEqual(self.docs()["settings:app"], self.settings)
 
+    def test_home_and_project_path_aliases_share_receipts_and_lock(self):
+        first = self.apply(self.plan(skill_scope="user"))
+        aliased_home = self.home / ".." / self.home.name
+        aliased_project = self.project / ".." / self.project.name
+        other = setup.Environment(aliased_home)
+        self.assertEqual(other.home, self.env.home)
+        with self.env.lock(self.project):
+            with self.assertRaisesRegex(setup.SetupError, "holds the lock"):
+                with other.lock(aliased_project):
+                    self.fail("The same home acquired a second lock.")
+        plan = setup.make_plan(other, setup.normalize_inputs(aliased_project, skill_scope="user", language="english"))
+        self.assertFalse(plan["blockers"])
+        result = setup.apply_plan(other, plan, plan["id"])
+        setup.rollback(other, aliased_project, result["transaction"])
+        self.assertEqual(self.env.owner(self.project)["transaction"], first["transaction"])
+        setup.rollback(other, aliased_project, first["transaction"])
+        self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
+
     def test_rollback_rechecks_all_files_after_database_preparation(self):
         result = self.apply()
         before = self.docs()

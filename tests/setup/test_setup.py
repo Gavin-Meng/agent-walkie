@@ -493,6 +493,25 @@ class SetupTests(unittest.TestCase):
         setup.rollback(other, aliased_project, first["transaction"])
         self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
 
+    def test_case_aliases_share_ownership_and_lock_on_insensitive_filesystems(self):
+        aliased_home = self.home.with_name(self.home.name.upper())
+        aliased_project = self.project.with_name(self.project.name.upper())
+        if not aliased_home.exists() or not aliased_home.samefile(self.home):
+            self.skipTest("This filesystem treats upper/lower case paths as different directories.")
+        first = self.apply(self.plan(skill_scope="user"))
+        other = setup.Environment(aliased_home)
+        self.assertEqual(other.home, self.home)
+        with self.env.lock(self.project):
+            with self.assertRaisesRegex(setup.SetupError, "holds the lock"):
+                with other.lock(aliased_project):
+                    self.fail("A case alias acquired a second lock.")
+        plan = setup.make_plan(other, setup.normalize_inputs(aliased_project, skill_scope="user", language="english"))
+        self.assertFalse(plan["blockers"])
+        result = setup.apply_plan(other, plan, plan["id"])
+        setup.rollback(other, aliased_project, result["transaction"])
+        setup.rollback(other, aliased_project, first["transaction"])
+        self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
+
     def test_rollback_rechecks_all_files_after_database_preparation(self):
         result = self.apply()
         before = self.docs()

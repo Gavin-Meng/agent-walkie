@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import uuid
 
 VERSION = "0.3.0-preview.2"
@@ -78,8 +79,31 @@ def safe_path(path):
     for item in (path, *path.parents):
         if item.is_symlink():
             raise SetupError("A managed path contains a symlink; refusing to follow it.")
-    # Normalize lexical aliases only after rejecting symlink components.
-    return Path(os.path.abspath(path))
+    # Resolve lexical and case aliases without accepting symlink components.
+    normalized = Path(os.path.abspath(path))
+    current = Path(normalized.anchor)
+    for part in normalized.parts[1:]:
+        candidate = current / part
+        if candidate.exists():
+            names = os.listdir(current)
+            if part not in names:
+                info = candidate.stat()
+                actual = None
+                for name in names:
+                    if unicodedata.normalize("NFC", name).casefold() != unicodedata.normalize("NFC", part).casefold():
+                        continue
+                    try:
+                        match = (current / name).lstat()
+                    except FileNotFoundError:
+                        continue
+                    if (match.st_dev, match.st_ino) == (info.st_dev, info.st_ino):
+                        actual = name
+                        break
+                if actual is None:
+                    raise SetupError("Cannot determine a managed path's filesystem spelling.")
+                candidate = current / actual
+        current = candidate
+    return current
 
 
 def file_hash(path):
@@ -319,6 +343,8 @@ def microphones():
 class Environment:
     def __init__(self, home=None, voxt_app=None, codex_app=None):
         self.home = safe_path(home or Path.home())
+        if not self.home.is_dir():
+            raise SetupError("Choose an existing user home directory.")
         self.extra = [voxt_app, codex_app]
         self.state = safe_path(self.home / "Library/Application Support/AgentWalkieSetup")
 
@@ -344,7 +370,7 @@ class Environment:
 
     def scope(self, project):
         # Voxt rules and user skills are shared across projects in this home.
-        return "deployment-v2-" + digest({"home": str(self.home)})[:24]
+        return "deployment-v2-" + digest({"home_directory": file_identity(self.home)})[:24]
 
     def active_path(self, project):
         return self.state / self.scope(project) / "active.json"

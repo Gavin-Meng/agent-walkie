@@ -1,0 +1,14 @@
+[
+  {"id":"a01","text":"Continue the second session.","language":"en","intent":"resume_session","target":"api"},
+  {"id":"a02","text":"让第二个 Agent 继续刚才的任务。","language":"zh","terms":["Agent"],"intent":"resume_session","target":"api"},
+  {"id":"a03","text":"让 Codex 检查 HTTP 的解析逻辑。","language":"zh","terms":["Codex","HTTP"],"selected":"parser","intent":"send_task","target":"parser"},
+  {"id":"a04","text":"List active sessions.","language":"en","intent":"list_active"},
+  {"id":"a05","text":"切换到昨天的会话，继续执行。","language":"zh","intent":"resume_session","target":"api"},
+  {"id":"a06","text":"Continue the Parser session.","language":"en","selected":null,"duplicate_name":true,"intent":"resume_session","ambiguous":true},
+  {"id":"a07","text":"Ask Codex to review the Dockerfile.","language":"en","terms":["Codex","Dockerfile"],"selected":"api","intent":"send_task","target":"api"},
+  {"id":"a08","text":"Please do not resume session two.","language":"en","intent":"noop"},
+  {"id":"a09","text":"这个操作先不要批准。","language":"zh","intent":"noop"},
+  {"id":"a10","text":"让 Codex 检查 GitHub Actions。","language":"zh","terms":["Codex","GitHub Actions"],"gain":0.035,"selected":"parser","intent":"send_task","target":"parser"},
+  {"id":"a11","text":"Select the second session.","language":"en","intent":"select_session","target":"api"},
+  {"id":"a12","text":"The API parser caught an unexpected HTTP response.","language":"en","terms":["API","HTTP"],"intent":"noop"}
+]

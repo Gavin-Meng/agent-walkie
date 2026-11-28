@@ -12,6 +12,9 @@
   Simplified Chinese and Japanese installation prompts and usage pages.
 - Package the new scripts, client matrix, multilingual docs and branding with
   a deterministic content manifest.
+- Read a cleanly stopped WAL database without creating auxiliary files when
+  SQLite's normal read-only opening fails; refuse snapshot reads with live
+  journals, unknown/running Voxt, or a changing database.
 
 This remains a preview. Model setup uses Voxt's official UI; fully automatic
 model deployment, scoped dictionaries, terminal session matching, clean-Mac

@@ -26,6 +26,11 @@ Physical behavior remains pending until observed on the installed application.
 Only `settings:app` and `appctx:rules` are read. Plans contain hashes and proposed
 owned changes, never complete settings, credentials, dictation history or audio.
 Backup databases are private, mode `0600`, outside the project and bundle.
+Normal inspection uses SQLite's read-only connection. When a cleanly closed WAL
+database has no auxiliary files and that connection cannot open it, a read-only
+snapshot is allowed only with Voxt fully stopped, no WAL/SHM/journal, and stable
+file identity, size and modification time before and after reading. It does not
+ignore live WAL or create journal files to make a plan work.
 An unrelated existing rule, disabled App Enhancement with existing groups, or
 an existing sending rule for Codex blocks automatic binding.
 

@@ -219,14 +219,49 @@ def database_path(home):
     return safe_path(root / "voxtnew.db")
 
 
+def stopped_snapshot_state(path):
+    if voxt_running() is not False:
+        raise SetupError("A read-only snapshot requires Voxt to be fully stopped.")
+    for suffix in ("-wal", "-shm", "-journal"):
+        if safe_path(Path(str(path) + suffix)).exists():
+            raise SetupError("A read-only snapshot cannot ignore a live database journal.")
+    info = path.stat()
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+
+
+class SnapshotConnection(sqlite3.Connection):
+    def check_snapshot(self):
+        if stopped_snapshot_state(self.snapshot_path) != self.snapshot_state:
+            raise SetupError("Voxt database changed during the read-only snapshot.")
+
+
 def connect(path, writable=False):
     if not safe_path(path).is_file():
         raise SetupError("Voxt database is missing; launch and initialize Voxt first.")
     for suffix in ("-wal", "-shm"):
         safe_path(Path(str(path) + suffix))
-    db = sqlite3.connect(path.as_uri() + ("?mode=rw" if writable else "?mode=ro"), timeout=2, uri=True)
-    db.execute("PRAGMA busy_timeout=2000")
-    columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
+    db = None
+    try:
+        db = sqlite3.connect(path.as_uri() + ("?mode=rw" if writable else "?mode=ro"), timeout=2, uri=True)
+        db.execute("PRAGMA busy_timeout=2000")
+        columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
+    except sqlite3.OperationalError as exc:
+        if db:
+            db.close()
+        if writable or str(exc) != "unable to open database file":
+            raise
+        # A cleanly closed WAL database can lack auxiliary files. Some SQLite
+        # builds refuse mode=ro in that state. Never use immutable for live WAL.
+        state = stopped_snapshot_state(path)
+        db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", timeout=2, uri=True,
+                             factory=SnapshotConnection)
+        db.snapshot_path, db.snapshot_state = path, state
+        try:
+            columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
+            db.check_snapshot()
+        except Exception:
+            db.close()
+            raise
     if not {"key", "doc", "updated_at"}.issubset(columns):
         db.close()
         raise SetupError("Unsupported Voxt documents table schema.")
@@ -234,10 +269,14 @@ def connect(path, writable=False):
 
 
 def read_docs(db):
+    if isinstance(db, SnapshotConnection):
+        db.check_snapshot()
     result = {}
     for key in KEYS:
         row = db.execute("SELECT doc FROM documents WHERE key=?", (key,)).fetchone()
         result[key] = parse_json(row[0]) if row else None
+    if isinstance(db, SnapshotConnection):
+        db.check_snapshot()
     return result
 
 

@@ -97,6 +97,62 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(after["settings:app"]["dictionary"], self.settings["dictionary"])
         self.assertEqual(result["status"], "configuration_applied_not_physically_accepted")
 
+    def test_closed_wal_snapshot_fallback_is_readonly_and_detects_later_journals(self):
+        real_connect = sqlite3.connect
+        def without_auxiliary_files(database_uri, **kwargs):
+            if "immutable=1" not in database_uri:
+                raise sqlite3.OperationalError("unable to open database file")
+            return real_connect(database_uri, **kwargs)
+        before = self.db_path.read_bytes()
+        with patch.object(setup.sqlite3, "connect", side_effect=without_auxiliary_files):
+            db = setup.connect(self.db_path)
+            try:
+                self.assertEqual(setup.read_docs(db)["settings:app"], self.settings)
+                with self.assertRaises(sqlite3.OperationalError):
+                    db.execute("CREATE TABLE forbidden (x)")
+                wal = Path(str(self.db_path) + "-wal")
+                wal.touch()
+                with self.assertRaises(setup.SetupError):
+                    setup.read_docs(db)
+            finally:
+                db.close()
+                wal.unlink()
+        self.assertEqual(self.db_path.read_bytes(), before)
+
+    def test_snapshot_fallback_refuses_running_unknown_and_existing_journals(self):
+        for running in (True, None):
+            with self.subTest(running=running), \
+                    patch.object(setup.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")), \
+                    patch.object(setup, "voxt_running", return_value=running), self.assertRaises(setup.SetupError):
+                setup.connect(self.db_path)
+        for suffix in ("-wal", "-shm", "-journal"):
+            journal = Path(str(self.db_path) + suffix)
+            journal.touch()
+            try:
+                with self.subTest(suffix=suffix), \
+                        patch.object(setup.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")), \
+                        self.assertRaises(setup.SetupError):
+                    setup.connect(self.db_path)
+            finally:
+                journal.unlink()
+
+    def test_snapshot_fallback_detects_database_replacement(self):
+        real_connect = sqlite3.connect
+        def unavailable_ro(database_uri, **kwargs):
+            if "immutable=1" not in database_uri:
+                raise sqlite3.OperationalError("unable to open database file")
+            return real_connect(database_uri, **kwargs)
+        with patch.object(setup.sqlite3, "connect", side_effect=unavailable_ro):
+            db = setup.connect(self.db_path)
+            try:
+                replacement = self.db_path.with_suffix(".replacement")
+                replacement.write_bytes(self.db_path.read_bytes())
+                replacement.replace(self.db_path)
+                with self.assertRaises(setup.SetupError):
+                    setup.read_docs(db)
+            finally:
+                db.close()
+
     def test_repeat_install_is_noop_and_not_duplicate(self):
         self.apply()
         plan = self.plan()

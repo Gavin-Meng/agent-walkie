@@ -1,0 +1,53 @@
+name: Setup preview checks
+
+on:
+  push:
+    paths:
+      - ".trae/skills/walkie-setup/**"
+      - "tests/setup/**"
+      - "scripts/package_setup.py"
+      - ".github/workflows/setup.yml"
+      - "README*"
+      - "INSTALL_PROMPT.txt"
+      - "docs/setup-preview.md"
+      - "docs/voxt-setup-gaps.md"
+      - "LICENSE"
+  pull_request:
+    paths:
+      - ".trae/skills/walkie-setup/**"
+      - "tests/setup/**"
+      - "scripts/package_setup.py"
+      - ".github/workflows/setup.yml"
+      - "README*"
+      - "INSTALL_PROMPT.txt"
+      - "docs/setup-preview.md"
+      - "docs/voxt-setup-gaps.md"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run configuration and recovery regressions
+        run: python -m unittest discover -s tests/setup -v
+      - name: Package and verify the public setup kit
+        run: |
+          python scripts/package_setup.py dist/Agent-Walkie-Setup.zip
+          python scripts/package_setup.py dist/Agent-Walkie-Setup.zip --verify-only
+          python -m zipfile -e dist/Agent-Walkie-Setup.zip dist/unpacked
+      - name: Run regressions from the unpacked kit
+        working-directory: dist/unpacked
+        run: python -m unittest discover -s tests/setup -v

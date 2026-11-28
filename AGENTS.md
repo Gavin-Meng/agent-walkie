@@ -1,5 +1,18 @@
 # Agent Walkie
 
+## Current product scope
+
+The current implementation is Voxt's setup and scenario kit for Vibe Coding.
+Use `.trae/skills/walkie-setup/` and `docs/setup-preview.md`. Daily input belongs
+to Voxt; do not build another recorder, ASR runtime, agent, app or web service.
+The setup CLI is standard-library-only; do not install legacy ASR dependencies
+for setup. Native client accounts, model providers and approvals stay unchanged.
+Do not publish, commit, push or modify real user configuration without the
+authorization required for that action. Test writes in a temporary home first.
+
+The policy below documents the historical harness. Preserve its code and test
+evidence; it is not the current product's installation or daily input path.
+
 Speak naturally. Code precisely.
 
 This is the project engineering policy for the precision-first voice-native

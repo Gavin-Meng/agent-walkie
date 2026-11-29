@@ -5,9 +5,8 @@
 <p align="center"><strong>次の変更を、声で伝える。</strong></p>
 <p align="center">いつもの Coding Agent に、声で編集できる下書きを入力します。</p>
 <p align="center">
-  <a href="docs/setup-preview.ja.md#コピーして使うインストール-prompt"><strong>Mac で試す</strong></a> ·
-  <a href="#音声から下書きへ">例を見る</a> ·
-  <a href="https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1">v0.4.0-preview.1 を入手</a>
+  <a href="docs/setup-preview.ja.md#mac-にインストール"><strong>Mac にインストール</strong></a> ·
+  <a href="docs/setup-preview.ja.md#windows-11"><strong>Windows 11 の音声入力</strong></a>
 </p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b></p>
 
@@ -32,27 +31,6 @@ Walkie は、既存の Coding Agent による設定と復元の手順をまと�
 | **既存の Coding Agent** | ユーザーが下書きを送信してから、既存のアカウント、モデル、権限でタスクを実行します。 |
 
 Codex 用の場面では AutoKey は空です。下書きを送るタイミングは自分で決めます。
-
-## 試してみる
-
-| モード | 選び方 |
-| --- | --- |
-| [**基本 · ローカル音声認識**](docs/setup-preview.ja.md#基本モード--ローカル音声認識) | 初回の試用向け。Voxt がローカルで文字起こしし、編集できる下書きを入力します。 |
-| [**スマート · ローカル音声認識と文章整理**](docs/setup-preview.ja.md#スマートモード--ローカル音声認識--llm-による文章整理) | Voxt で選択した文章モデルを利用します。Coding Prompt は否定、パス、識別子、バージョン番号を保つよう指示します。 |
-
-完全なセットアップには **Apple シリコン Mac、macOS 15 以上、Voxt 2.1.4、Python 3.10 以上** が必要です。
-初回は Voxt で権限とモデルを選びます。[設定ガイド](docs/setup-preview.ja.md)にコピー用 Prompt と実機検証の手順があります。
-
-<details>
-<summary>共通のインストール Prompt をコピーする</summary>
-
-```text
-https://github.com/Gavin-Meng/agent-walkie の v0.4.0-preview.1 タグを新しいディレクトリにクローンしてください。
-.trae/skills/walkie-setup/SKILL.md を読み、既存の Coding Agent で Voxt の音声入力を使えるようにしてください。
-未指定の希望だけ確認し、設定と復元の計画を提示してから、私の承認後に適用してください。
-```
-
-</details>
 
 ## 対応環境とクライアント
 

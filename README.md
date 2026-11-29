@@ -5,9 +5,8 @@
 <p align="center"><strong>Speak your next change.</strong></p>
 <p align="center">Write an editable task draft by voice in the coding agent you already use.</p>
 <p align="center">
-  <a href="docs/setup-preview.md#copy-ready-setup-prompts"><strong>Try on Mac</strong></a> ·
-  <a href="#from-voice-to-draft">See an example</a> ·
-  <a href="https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1">Download v0.4.0-preview.1</a>
+  <a href="docs/setup-preview.md#install-on-mac"><strong>Install on Mac</strong></a> ·
+  <a href="docs/setup-preview.md#windows-11"><strong>Windows 11 voice typing</strong></a>
 </p>
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
 
@@ -32,28 +31,6 @@ Voxt handles daily recording and text input.
 | **Your coding agent** | Receives the task after you send the draft and uses its own account, model, and permissions. |
 
 Walkie's Codex scene leaves AutoKey empty. You decide when to submit the draft.
-
-## Try it
-
-| Mode | When to choose it |
-| --- | --- |
-| [**Basic · local speech recognition**](docs/setup-preview.md#basic-with-local-speech-recognition) | Start here. Voxt transcribes locally and inserts an editable draft. |
-| [**Smart · local speech with LLM cleanup**](docs/setup-preview.md#smart-with-local-speech-recognition-and-llm-cleanup) | Choose this after selecting a text model in Voxt. The coding prompt asks it to preserve negation, paths, identifiers, and version numbers. |
-
-Full setup targets **Apple silicon Macs with macOS 15+, Voxt 2.1.4, and Python 3.10+**.
-First use includes Voxt permissions and model selection. The guide has
-copy-ready prompts and a physical checklist. [Setup guide](docs/setup-preview.md)
-
-<details>
-<summary>Copy the general setup prompt</summary>
-
-```text
-Clone https://github.com/Gavin-Meng/agent-walkie at tag v0.4.0-preview.1 into a new local directory.
-Read .trae/skills/walkie-setup/SKILL.md and prepare Voxt voice input for my existing coding agent.
-Ask only for missing preferences. Show the setup and rollback plan, then apply it with my approval.
-```
-
-</details>
 
 ## Platforms and clients
 

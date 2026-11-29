@@ -1,103 +1,74 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark-dark.svg">
-    <img src="assets/brand/wordmark-light.svg" width="450" alt="Agent Walkie">
-  </picture>
+  <img src="assets/brand/icon.svg" width="88" height="88" alt="Agent Walkie 标志">
 </p>
-<h3 align="center">把下一步改动说出来。</h3>
-<p align="center">用语音，继续和你已经在用的 Coding Agent 协作。</p>
+<h1 align="center">Agent Walkie</h1>
+<p align="center"><strong>把下一步改动说出来。</strong></p>
+<p align="center">在你已经使用的编程助手里，用语音写一份可编辑的任务草稿。</p>
+<p align="center">
+  <a href="docs/setup-preview.zh-CN.md#可复制的安装-prompt"><strong>在 Mac 上试用</strong></a> ·
+  <a href="#从口述到草稿">看一个例子</a> ·
+  <a href="https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1">下载 v0.4.0-preview.1</a>
+</p>
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a></p>
-<p align="center"><a href="https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1">macOS 预览版 · v0.4.0-preview.1</a> · <a href="LICENSE">Apache-2.0</a></p>
 
-[平台与版本](docs/setup-preview.zh-CN.md#平台与版本) · [基础版和智能版安装 Prompt](docs/setup-preview.zh-CN.md#可复制的安装-prompt)
+## 从口述到草稿
 
-**把这句话交给你的 Coding Agent 开始安装。**
+> 帮我解释这个 HTTP 服务为什么启动失败。先不要修改任何文件。
 
-> 将 https://github.com/Gavin-Meng/agent-walkie 的 `v0.4.0-preview.1` 标签克隆到新的本地目录，读取 `.trae/skills/walkie-setup/SKILL.md`，为我已有的 Agent 配置语音编程。只询问尚未提供的偏好，展示变更后，在我的授权范围内执行。
+在 Codex 的空白输入框长按 Fn 说完这句，松开后检查转录稿。如果「不要修改任何文件」完整保留，再编辑或发送。
 
-**长按 Fn → 说出需求 → 松开 → 检查草稿 → 自己发送。**
+**按住 Fn 说话 → Voxt 转录 → 检查 Codex 草稿 → 自己发送**
 
-[为什么用 Walkie](#为什么用-walkie) · [可以怎么说](#可以怎么说) · [场景预设](#场景预设) · [客户端支持](#客户端支持) · [文档入口](#文档入口)
+## Walkie 做了什么
 
-## 为什么用 Walkie
+Walkie 把一次安装、设置和回滚整理成现有编程助手可以执行的套件。日常录音和输入交给 Voxt。
 
-写代码时，你也在解释报错、描述改动、补充约束。Walkie 帮你把这些话带到已经在用的开发工具里。
+| 谁负责 | 实际做什么 |
+| --- | --- |
+| **Agent Walkie** | 检查环境，校验并安装官方 Voxt，生成可审阅的配置计划。设置 Fn、Codex 专用听写、语言预设、编程提示词和原生 Skills，并保存备份用于回滚。 |
+| [**Voxt**](https://github.com/sgl-project/sglang-omni/tree/voxt-v2.1.4/Voxt) | 录音、语音转文字、可选的文字整理，以及把文字放进当前输入框。 |
+| **你的编程助手** | 收到你确认发送的指令后，用自己的账号、模型和权限处理任务。 |
 
-Walkie 基于 [Voxt](https://github.com/sgl-project/sglang-omni/tree/voxt-v2.1.4/Voxt)，
-为编程准备语言预设、保守的编程提示词、原生 Skills 和应用规则，并提供配置恢复。
-Voxt 负责录音和转录，Coding Agent 负责执行任务。
+Codex 场景的自动按键设置为空。草稿留在输入框，发送由用户决定。
 
-- **一句话开始安装。** Agent 检查环境、生成计划，只安装你需要的 Skills。
-- **保留你要说的意思。** 基础模式默认忠实转录。智能模式可选，用你在 Voxt 中选择的模型整理文字。
-- **接着原来的工作做。** 文字先进入可编辑草稿，由你决定发送。Agent 继续使用自己的账号和权限。
-- **配置可以恢复。** 安装有备份，更新和回滚会检查归属，保护你后来做的个人修改。
+## 开始试用
 
-## 可以怎么说
+| 怎么试 | 什么时候选它 |
+| --- | --- |
+| [**基础版 · 本地听写**](docs/setup-preview.zh-CN.md#基础版--本地语音识别) | 第一次试用。用 Voxt 的本地语音识别直接写草稿。 |
+| [**智能版 · 本地听写加文字整理**](docs/setup-preview.zh-CN.md#智能版--本地语音识别--llm-文字整理) | 已在 Voxt 选定文字模型。编程提示词要求整理时保留否定、路径、标识符和版本号。 |
 
-可以用下面几句指令试一轮，听写后先检查草稿。
+完整安装面向 **Apple 芯片 Mac、macOS 15+、Voxt 2.1.4、Python 3.10+**。首次使用要在 Voxt 完成权限和模型选择。安装指南提供两条可直接复制到 Codex 的 Prompt 和验收步骤。[三语安装指南](docs/setup-preview.zh-CN.md)
 
-| 场景 | 说法示例 |
-|---|---|
-| 理解代码 | “解释一下这个报错是从哪里来的，先不要修改任何文件。” |
-| 修改功能 | “修一下这个组件的空状态，保持 API 不变。” |
-| 继续迭代 | “接着刚才的修改，只调整一下间距。” |
-| 审查改动 | “Review 一下这份 diff，指出正确性问题，先别改代码。” |
+<details>
+<summary>复制通用安装 Prompt</summary>
 
-可以用中文、英语或中英混合描述任务。发送前检查技术词、路径，以及“不要”这类约束。
+```text
+把 https://github.com/Gavin-Meng/agent-walkie 的 v0.4.0-preview.1 标签克隆到新目录。
+读取 .trae/skills/walkie-setup/SKILL.md，为我已有的编程助手配置 Voxt 语音输入。
+只询问未提供的偏好。先展示计划和回滚办法，获得我的确认后再应用。
+```
 
-## 场景预设
+</details>
 
-安装时选择适合自己的预设。多语言识别不需要为每种语言分别部署一个模型。
+## 平台与客户端
 
-| 预设 | 适合的说法 |
-|---|---|
-| Chinese Coding | 中文解释，夹杂英文技术词 |
-| English Coding | 英文指令和标识符 |
-| Mixed Coding | 同一段任务中切换中文和英语 |
-| Japanese Coding | 日语解释，夹杂英文技术词 |
-| Other Language | 安装时说明你使用的语言 |
-| Lightweight | 优先推荐较小的本地语音识别模型 |
-| Privacy First | 本地语音识别与基础转录 |
+自动编程场景目前面向 **Codex 桌面版**。套件提供 Codex、Claude Code、Kimi Code、OpenCode 和 Gemini CLI 的原生 Skills 安装入口。其他客户端可使用 Voxt 的普通听写。Windows 11 用户可按指南使用 Win+H 或 Handy。Windows 版 Walkie 套件仍待开发。[客户端支持](.trae/skills/walkie-setup/references/clients.md) · [平台与版本](docs/setup-preview.zh-CN.md#平台与版本)
 
-默认使用**基础模式**。**智能模式**可选，需要先选择文字整理模型。
-Privacy First 使用本地语音识别和基础转录。Coding Agent 继续使用自己的模型配置。
+## 这版验到了哪一步
 
-## 客户端支持
+| 进度 | 已验证的范围 |
+| --- | --- |
+| **公开预览版** | GitHub 提供 `v0.4.0-preview.1` 安装包。签名应用的安装和复用已有 macOS 验证。公开安装包通过 72 项解包后回归。 |
+| **真人基础试用** | 在一台 Mac 上关闭 Voxt 的「按回车结束录音」后，使用 Codex 完成 Fn 松开、草稿和取消的对照复测。 |
+| **待验收或接入** | 朋友的首次安装、智能版真人验证、模型自动部署、按录音切换词典和终端会话识别仍在后续范围。 |
 
-完整安装需要 **Apple 芯片 Mac、macOS 15+、Voxt 2.1.4 和 Python 3.10+**，并复用已有的 Coding Agent。
-安装器可以准备官方 Voxt。Windows 11 的手动听写方式见[平台说明](docs/setup-preview.zh-CN.md#平台与版本)。
+[公开版测试记录](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) · [真人验收清单](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt 接入进度](docs/voxt-setup-gaps.md)
 
-| 开发工具 | 原生 Skills | 自动编程应用场景 |
-|---|---|---|
-| Codex | 已支持 | 仅独立 Codex 应用 |
-| Claude Code | 已支持 | 尚未支持 |
-| Kimi Code | 已支持 | 尚未支持 |
-| OpenCode | 已支持 | 尚未支持 |
-| Gemini CLI | 已支持 | 尚未支持 |
+## 文档与贡献
 
-其他客户端沿用 Voxt 的普通听写方式。CLI 会话的自动识别仍待支持。
-[客户端说明](.trae/skills/walkie-setup/references/clients.md)列出了安装位置和仅安装 Skills 的用法。
+[安装和回滚](docs/setup-preview.zh-CN.md) · [能力说明](.trae/skills/walkie-setup/references/capabilities.md) · [更新记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
-## 当前版本
+品牌素材可用于介绍项目。[浅色字标](assets/brand/wordmark-light.svg) · [深色字标](assets/brand/wordmark-dark.svg) · [品牌说明](assets/brand/NOTICE.md)
 
-公开版本已包含官方 Voxt 安装器、语言预设、五类原生 Skills 适配、Codex 应用配置，以及备份、更新和回滚。
-模型通过 Voxt 官方界面选择。
-
-**日常使用前，请在自己的 Mac 上验证 Fn 按住与松开、麦克风录音和草稿插入。**
-真人 Fn 验收和全新 Mac 安装仍待完成。公开版已完成的检查见[发布记录](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)。
-
-自动部署模型、按录音切换词典和识别终端会话仍待支持。[Voxt 接入说明](docs/voxt-setup-gaps.md)
-
-## 文档入口
-
-| 从这里开始 | 可以找到什么 |
-|---|---|
-| [安装指南](docs/setup-preview.zh-CN.md) | 两条安装 Prompt、Windows 用法、权限、模型与恢复 |
-| [真人验收](.trae/skills/walkie-setup/references/acceptance.md) | 检查 Fn、输入焦点、取消与手动发送 |
-| [客户端支持](.trae/skills/walkie-setup/references/clients.md) | 五类原生 Skills 与应用场景的支持范围 |
-| [功能说明](.trae/skills/walkie-setup/references/capabilities.md) | 公开版配置范围与恢复方式 |
-| [更新记录](CHANGELOG.md) | 已发布版本的变更 |
-| [参与贡献](CONTRIBUTING.md) | 小范围改动、可复现检查与上游协作 |
-
-感谢 Voxt 提供语音与输入能力。[Claude Scholar](https://github.com/Galaxy-Dawn/claude-scholar)
-为按场景介绍产品、组织文档入口提供了参考。Walkie 的品牌图形为原创，详见[品牌说明](assets/brand/NOTICE.md)。
+感谢 Voxt 提供语音和输入能力。README 的内容组织参考了 [Claude Scholar](https://github.com/Galaxy-Dawn/claude-scholar)。

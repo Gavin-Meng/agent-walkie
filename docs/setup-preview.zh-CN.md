@@ -2,30 +2,20 @@
 
 [English](setup-preview.md) · [简体中文](setup-preview.zh-CN.md) · [日本語](setup-preview.ja.md)
 
-`0.4.0-preview.1` 是由你已有的 Coding Agent 执行的 macOS 安装套件。
-录音、识别、模型管理、文本增强、快捷键和文字输入都由 Voxt 处理。
-安装脚本只用 Python 3.10 及以上版本的标准库，日常使用不需要 Walkie 服务或独立 App。
+[**Mac 安装**](#mac-安装) · [**Windows 11 语音输入**](#windows-11)
 
-## 平台与版本
+## Mac 安装
 
-这页的安装 Prompt 固定使用 [公开预览版 v0.4.0-preview.1](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)。
+Apple 芯片 Mac · macOS 15+ · Python 3.10+ · Codex 桌面版
 
-| 环境 | 现在可以怎么用 |
-| --- | --- |
-| Apple 芯片 Mac，macOS 15+，Python 3.10+ | 用 Voxt 2.1.4 和 Codex 桌面版试基础版或智能版。Codex 桌面版提供自动编程场景配置。 |
-| Mac 上的其他受支持客户端 | 可按客户端说明安装原生 Skills，再用 Voxt 的普通听写。 |
-| Windows 11 | 可用系统语音输入或独立的本地语音工具。Walkie 的 Windows 安装包、快捷键和编程场景适配仍待开发与验收。 |
-| Intel Mac 与 Linux | 本预览版的 Voxt 安装路径面向 Apple 芯片 Mac。Linux CI 覆盖安装脚本的配置与打包。 |
+### 可复制的安装 Prompt
 
-在 Windows 11 上，把光标放到 Codex 或其他编辑器的空白输入框，按 Win+H，等界面开始聆听再说话。点击语音输入面板的麦克风结束，检查草稿后自己发送。系统语音输入需要联网和麦克风访问权限。[微软语音输入说明](https://support.microsoft.com/zh-cn/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+**首次试用选基础版。** 展开一条 Prompt，整段复制到 Codex 桌面版。两条都使用 `v0.4.0-preview.1`。
 
-想在 Windows 本地识别语音，可以从 [Handy 官方项目](https://github.com/cjpais/Handy) 安装其 Windows 版，在 Handy 里选好本地语音模型和转录快捷键，再把光标放进输入框试用。这是 Windows 上的独立使用路径。Walkie 的 Windows 集成和真人验收仍待完成。
+#### 基础版 · 本地语音识别
 
-## 可复制的安装 Prompt
-
-把所选代码块整段贴给 **Codex 桌面版**。首次试用建议选基础版。智能版沿用本地语音识别，另外使用你在 Voxt 中选定的文字整理模型。
-
-### 基础版 · 本地语音识别
+<details>
+<summary>展开并复制基础版 Prompt</summary>
 
 ```text
 请为我已有的 Codex 桌面版配置 Agent Walkie。
@@ -53,7 +43,14 @@
 请逐项记下实际结果。
 ```
 
-### 智能版 · 本地语音识别 + LLM 文字整理
+</details>
+
+#### 智能版 · 本地语音识别 + LLM 文字整理
+
+已有 Voxt 文字模型且希望整理口语时，选智能版。
+
+<details>
+<summary>展开并复制智能版 Prompt</summary>
 
 ```text
 请为我已有的 Codex 桌面版配置 Agent Walkie。
@@ -86,10 +83,28 @@
 请逐项记下实际结果。
 ```
 
-## 把安装交给 Agent
+</details>
 
-复制 [首页安装 Prompt](../README.zh-CN.md)，交给自己的 Coding Agent。
-它会检测环境，只询问尚未提供的偏好，展示具体改动后在授权范围内执行。
+## Windows 11
+
+1. 把光标放进 Codex 或编辑器的输入框。
+2. 按 <kbd>Win</kbd> + <kbd>H</kbd>，等面板显示正在聆听后说话。
+3. 点击面板的麦克风停止听写，检查草稿后自己发送。
+
+系统语音输入需要联网和麦克风权限。[微软语音输入说明](https://support.microsoft.com/zh-cn/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+
+想在本地识别，可以安装 Handy 的 Windows 版，在 Handy 里选好本地模型和转录快捷键，再到输入框试用。[Handy 官方项目](https://github.com/cjpais/Handy)
+
+这两条路径都是手动听写。Walkie 的 Windows 安装和自动场景配置仍待开发和验收。
+
+## 平台与版本
+
+Mac 预览版使用 Voxt 2.1.4 处理录音、转录和输入。Codex 桌面版支持自动场景配置。
+Mac 上的其他受支持客户端可安装原生 Skills，并使用 Voxt 的普通听写。[支持的客户端](../.trae/skills/walkie-setup/references/clients.md)
+
+Apple 芯片 Mac 是自动安装的目标环境。Linux CI 检查安装脚本的配置和打包。
+
+## 手动安装 Voxt
 
 没有 Voxt 时，安装器会把官方 `2.1.4` 安装到 `~/Applications/Voxt.app`。
 它校验安装包大小、SHA-256、应用身份和版本、开发者签名及 Gatekeeper。
@@ -166,6 +181,8 @@ python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
 
 ## 检查分发包
 
+[手动下载 v0.4.0-preview.1 和校验文件](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+
 ```bash
 python3 -m unittest discover -s tests/setup -v
 python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip
@@ -175,4 +192,5 @@ python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip --verify-
 套件包含三语说明、原创 Logo、安装脚本、资源、测试、文件校验清单和 Apache-2.0 许可。
 不包含私有配置、录音、模型、Voxt 安装包或旧版浏览器运行路径。
 CI 检查临时目录中的配置逻辑；真实签名包安装另在 macOS 验证。
-全新 Mac 安装与真人 Fn 语音验收尚未完成。
+基础版在一台 Mac 上关闭 Voxt 的「按回车结束录音」后完成了 Fn、草稿和 Esc 的真人复测。
+新 Mac 首装和智能版真人验收待完成。

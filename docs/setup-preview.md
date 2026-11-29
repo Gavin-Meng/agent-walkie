@@ -2,41 +2,21 @@
 
 [English](setup-preview.md) · [简体中文](setup-preview.zh-CN.md) · [日本語](setup-preview.ja.md)
 
-Version `0.4.0-preview.1` is a macOS setup kit read by your existing Coding Agent.
-Voxt handles recording, ASR, optional text enhancement, model management, hotkeys
-and insertion. Walkie has no daily service or separate app. The setup scripts
-use Python 3.10+ standard library; do not install this repository's legacy ASR
-dependencies.
+[**Install on Mac**](#install-on-mac) · [**Windows 11 voice typing**](#windows-11)
 
-## Platforms and versions
+## Install on Mac
 
-The prompts on this page use the public [v0.4.0-preview.1](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) release.
+Apple silicon Mac · macOS 15+ · Python 3.10+ · Codex desktop
 
-| Environment | What to use today |
-| --- | --- |
-| Apple silicon Mac, macOS 15+, Python 3.10+ | Try Basic or Smart with Voxt 2.1.4 and Codex desktop. Codex desktop has automatic coding scene setup. |
-| Other supported clients on Mac | Install their native Skills and use Voxt's normal dictation. |
-| Windows 11 | Use Windows voice typing or a separate local speech tool. A Walkie installer, hotkey setup, and coding scene integration for Windows are future work. |
-| Intel Mac and Linux | The preview's Voxt installer targets Apple silicon Macs. Linux CI covers setup configuration and packaging. |
+### Copy-ready setup prompts
 
-On Windows 11, put the cursor in an empty Codex or editor input. Press Win+H,
-wait for listening, then speak. Click the microphone in the voice typing panel
-to stop, review the draft, and send it yourself. Voice typing requires an
-internet connection and microphone access. [Microsoft voice typing guide](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+**Start with Basic.** Expand one prompt and paste the whole block into Codex
+desktop. Both use `v0.4.0-preview.1`.
 
-For local speech recognition on Windows, install the Windows build from
-[Handy's official project](https://github.com/cjpais/Handy). Select a local
-speech model and a transcription shortcut in Handy, then test in the focused
-input. This uses Handy directly. Walkie integration and physical acceptance
-on Windows are pending.
+#### Basic with local speech recognition
 
-## Copy-ready setup prompts
-
-Paste one whole block into **Codex desktop**. Start with Basic for a first
-trial. Smart keeps local speech recognition and also uses the text model you
-choose in Voxt.
-
-### Basic with local speech recognition
+<details>
+<summary>Expand and copy the Basic prompt</summary>
 
 ```text
 Set up Agent Walkie for my existing Codex desktop app. Clone
@@ -67,7 +47,14 @@ temporarily turn off “Return finishes a recording” under Voxt Settings → S
 the test. Restore the original setting after the comparison. Report each observed result.
 ```
 
-### Smart with local speech recognition and LLM cleanup
+</details>
+
+#### Smart with local speech recognition and LLM cleanup
+
+Choose Smart if you have selected a text model in Voxt and want it to clean up your draft.
+
+<details>
+<summary>Expand and copy the Smart prompt</summary>
 
 ```text
 Set up Agent Walkie for my existing Codex desktop app. Clone
@@ -102,11 +89,35 @@ Shortcuts and repeat the test. Restore the original setting after the comparison
 observed result.
 ```
 
-## Install through your Agent
+</details>
 
-Copy the [README prompt](../README.md) into Codex, Claude Code or another
-Coding Agent. It detects your environment, asks only missing preferences, shows
-the actual changes, then applies within your authorization.
+## Windows 11
+
+1. Put the cursor in the Codex or editor input.
+2. Press <kbd>Win</kbd> + <kbd>H</kbd>. Wait for the listening panel, then speak.
+3. Click the microphone in the panel to stop. Review the draft and send it yourself.
+
+Voice typing requires an internet connection and microphone access.
+[Microsoft voice typing guide](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+
+For local speech recognition, install Handy for Windows. Choose a local model
+and shortcut in Handy, then try dictating into the focused input.
+[Handy's official project](https://github.com/cjpais/Handy)
+
+Both options are manual dictation. Walkie setup and automatic coding scenes on
+Windows remain to be built and tested on a device.
+
+## Platforms and versions
+
+The Mac preview uses Voxt 2.1.4 for recording, recognition and insertion.
+Codex desktop supports automatic coding scene setup. Other supported Mac
+clients can install native Skills and use Voxt's normal dictation.
+[Client support](../.trae/skills/walkie-setup/references/clients.md)
+
+The automatic installer targets Apple silicon Macs. Linux CI covers setup
+configuration and packaging.
+
+## Install Voxt manually
 
 If Voxt is missing, the kit can install official release `2.1.4` to
 `~/Applications/Voxt.app`. It checks the pinned archive size and SHA-256, app
@@ -203,6 +214,8 @@ not establish human acceptance or measured end-to-end latency.
 
 ## Verify the distribution
 
+[Download v0.4.0-preview.1 and its checksum file](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+
 ```bash
 python3 -m unittest discover -s tests/setup -v
 python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip
@@ -214,4 +227,6 @@ setup scripts, resources, regression tests, content manifest and Apache-2.0
 license. It excludes private receipts, audio, downloaded apps/models and the
 historical recording/browser runtime. Linux and macOS CI test configuration and
 failure handling in temporary homes. Real signed-app installation is separately
-tested on macOS. Clean-Mac setup and end-to-end human Fn acceptance are pending.
+tested on macOS. On one Mac, a Basic trial verified Fn, draft insertion and Esc
+after turning off Voxt's “Return finishes a recording” setting. First setup on
+another Mac and a hands-on Smart trial remain pending.

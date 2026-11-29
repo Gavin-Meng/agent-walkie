@@ -5,9 +5,8 @@
 <p align="center"><strong>把下一步改动说出来。</strong></p>
 <p align="center">在你已经使用的编程助手里，用语音写一份可编辑的任务草稿。</p>
 <p align="center">
-  <a href="docs/setup-preview.zh-CN.md#可复制的安装-prompt"><strong>在 Mac 上试用</strong></a> ·
-  <a href="#从口述到草稿">看一个例子</a> ·
-  <a href="https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1">下载 v0.4.0-preview.1</a>
+  <a href="docs/setup-preview.zh-CN.md#mac-安装"><strong>Mac 安装</strong></a> ·
+  <a href="docs/setup-preview.zh-CN.md#windows-11"><strong>Windows 11 语音输入</strong></a>
 </p>
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a></p>
 
@@ -30,26 +29,6 @@ Walkie 把一次安装、设置和回滚整理成现有编程助手可以执行�
 | **你的编程助手** | 收到你确认发送的指令后，用自己的账号、模型和权限处理任务。 |
 
 Codex 场景的自动按键设置为空。草稿留在输入框，发送由用户决定。
-
-## 开始试用
-
-| 怎么试 | 什么时候选它 |
-| --- | --- |
-| [**基础版 · 本地听写**](docs/setup-preview.zh-CN.md#基础版--本地语音识别) | 第一次试用。用 Voxt 的本地语音识别直接写草稿。 |
-| [**智能版 · 本地听写加文字整理**](docs/setup-preview.zh-CN.md#智能版--本地语音识别--llm-文字整理) | 已在 Voxt 选定文字模型。编程提示词要求整理时保留否定、路径、标识符和版本号。 |
-
-完整安装面向 **Apple 芯片 Mac、macOS 15+、Voxt 2.1.4、Python 3.10+**。首次使用要在 Voxt 完成权限和模型选择。安装指南提供两条可直接复制到 Codex 的 Prompt 和验收步骤。[三语安装指南](docs/setup-preview.zh-CN.md)
-
-<details>
-<summary>复制通用安装 Prompt</summary>
-
-```text
-把 https://github.com/Gavin-Meng/agent-walkie 的 v0.4.0-preview.1 标签克隆到新目录。
-读取 .trae/skills/walkie-setup/SKILL.md，为我已有的编程助手配置 Voxt 语音输入。
-只询问未提供的偏好。先展示计划和回滚办法，获得我的确认后再应用。
-```
-
-</details>
 
 ## 平台与客户端
 

@@ -2,38 +2,21 @@
 
 [English](setup-preview.md) · [简体中文](setup-preview.zh-CN.md) · [日本語](setup-preview.ja.md)
 
-`0.4.0-preview.1` は、既存の Coding Agent が実行する macOS 向けセットアップです。
-録音、ASR、モデル管理、テキスト補正、キー操作と入力は Voxt が担当します。
-Python 3.10 以上の標準ライブラリのみを使い、普段の入力に Walkie の常駐サービスや別のアプリは不要です。
+[**Mac にインストール**](#mac-にインストール) · [**Windows 11 の音声入力**](#windows-11)
 
-## 対応環境とバージョン
+## Mac にインストール
 
-以下の Prompt は公開版 [v0.4.0-preview.1](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) を使います。
+Apple シリコン Mac · macOS 15 以上 · Python 3.10 以上 · Codex デスクトップ版
 
-| 環境 | 現在の使い方 |
-| --- | --- |
-| Apple シリコン Mac、macOS 15 以上、Python 3.10 以上 | Voxt 2.1.4 と Codex デスクトップ版で基本モードまたはスマートモードを試せます。Codex デスクトップ版はコーディング場面の自動設定に対応します。 |
-| Mac 上のその他の対応クライアント | クライアント用の Skills を導入し、Voxt の通常の音声入力を使います。 |
-| Windows 11 | Windows の音声入力、または独立したローカル音声認識ツールを利用できます。Windows 用の Walkie インストーラー、ショートカット、場面設定は今後の開発・検証項目です。 |
-| Intel Mac と Linux | このプレビューの Voxt インストールは Apple シリコン Mac が対象です。Linux CI は設定処理とパッケージ化を検証します。 |
+### コピーして使うインストール Prompt
 
-Windows 11 では、Codex やエディターの空の入力欄にカーソルを置き、
-Win+H を押します。聞き取りが始まったら話し、パネルのマイクをクリックして
-終了します。下書きを確認してから自分で送信してください。
-インターネット接続とマイクへのアクセスが必要です。
-[Microsoft の音声入力ガイド](https://support.microsoft.com/ja-jp/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+**初回は基本モードを選んでください。** どちらかの Prompt を開き、全文を Codex デスクトップ版に貼り付けます。
+どちらも `v0.4.0-preview.1` を使います。
 
-Windows でローカル音声認識を使う場合は、[Handy の公式プロジェクト](https://github.com/cjpais/Handy)
-から Windows 版を導入できます。Handy でモデルとショートカットを設定し、
-入力欄を選んで試します。Handy を直接使う手順です。Windows での Walkie の統合と実機検証は保留中です。
+#### 基本モード · ローカル音声認識
 
-## コピーして使うインストール Prompt
-
-選んだブロックをそのまま **Codex デスクトップ版**に貼り付けてください。
-初回は基本モードが適しています。スマートモードではローカル音声認識に加えて、
-Voxt で選んだ文章整理モデルを使います。
-
-### 基本モード · ローカル音声認識
+<details>
+<summary>基本モードの Prompt を開く</summary>
 
 ```text
 既存の Codex デスクトップ版に Agent Walkie を設定してください。
@@ -63,7 +46,14 @@ Fn を離しても止まらない場合は、Voxt の「設定 → ショート�
 観察できた結果を項目ごとに記録してください。
 ```
 
-### スマートモード · ローカル音声認識 + LLM による文章整理
+</details>
+
+#### スマートモード · ローカル音声認識 + LLM による文章整理
+
+Voxt で文章モデルを選択済みで、下書きを整えたい場合に選びます。
+
+<details>
+<summary>スマートモードの Prompt を開く</summary>
 
 ```text
 既存の Codex デスクトップ版に Agent Walkie を設定してください。
@@ -97,10 +87,33 @@ Fn を離しても止まらない場合は、Voxt の「設定 → ショート�
 観察できた結果を項目ごとに記録してください。
 ```
 
-## Agent に設定を依頼する
+</details>
 
-[README のインストール文](../README.ja.md) を Coding Agent に渡してください。
-環境を検出し、未指定の希望だけを確認し、具体的な変更を示してから許可の範囲内で適用します。
+## Windows 11
+
+1. Codex やエディターの入力欄にカーソルを置きます。
+2. <kbd>Win</kbd> + <kbd>H</kbd> を押します。聞き取りが始まったら話します。
+3. パネルのマイクをクリックして終了し、下書きを確認してから自分で送信します。
+
+インターネット接続とマイクへのアクセスが必要です。
+[Microsoft の音声入力ガイド](https://support.microsoft.com/ja-jp/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+
+ローカルで文字起こしする場合は、Handy の Windows 版を導入できます。
+Handy でモデルとショートカットを設定し、入力欄を選んで試します。
+[Handy の公式プロジェクト](https://github.com/cjpais/Handy)
+
+どちらも手動の音声入力です。Windows 用の Walkie インストーラーと場面の自動設定は今後の開発・検証項目です。
+
+## 対応環境とバージョン
+
+Mac のプレビュー版は録音、文字起こし、入力に Voxt 2.1.4 を使います。
+Codex デスクトップ版はコーディング場面の自動設定に対応します。他の対応クライアントでは
+ネイティブ Skills を導入し、Voxt の通常の音声入力を使えます。
+[対応クライアント](../.trae/skills/walkie-setup/references/clients.md)
+
+自動インストールの対象は Apple シリコン Mac です。Linux CI は設定処理とパッケージ化を検証します。
+
+## Voxt を手動でインストールする
 
 Voxt がない場合、公式 `2.1.4` を `~/Applications/Voxt.app` にインストールできます。
 サイズ、SHA-256、アプリの ID とバージョン、開発者署名、Gatekeeper を検証します。
@@ -183,6 +196,8 @@ Cursor、VS Code、Warp、DeepSeek と一般のターミナルは自動場面設
 
 ## 配布物を検証する
 
+[v0.4.0-preview.1 とチェックサムをダウンロード](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+
 ```bash
 python3 -m unittest discover -s tests/setup -v
 python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip
@@ -192,4 +207,5 @@ python3 scripts/package_setup.py /absolute/path/Agent-Walkie-Setup.zip --verify-
 3 言語の文書、独自ロゴ、設定スクリプト、リソース、テスト、検証マニフェスト、
 Apache-2.0 ライセンスを含みます。私的な設定、音声、モデル、Voxt のバイナリと
 旧ブラウザ実装は含みません。CI は一時ディレクトリで設定処理を検証します。
-署名済みアプリの実際の導入は macOS で別に確認し、新しい Mac と人による Fn 音声検証は未完了です。
+署名済みアプリの実際の導入は macOS で別に確認しました。1 台の Mac で Voxt の「Return finishes a recording」を
+オフにし、基本モードの Fn、下書き入力、Esc を確認しました。別の Mac での初回設定とスマートモードの実機試用は保留中です。

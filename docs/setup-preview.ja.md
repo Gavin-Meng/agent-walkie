@@ -6,6 +6,97 @@
 録音、ASR、モデル管理、テキスト補正、キー操作と入力は Voxt が担当します。
 Python 3.10 以上の標準ライブラリのみを使い、普段の入力に Walkie の常駐サービスや別のアプリは不要です。
 
+## 対応環境とバージョン
+
+以下の Prompt は公開版 [v0.4.0-preview.1](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) を使います。
+
+| 環境 | 現在の使い方 |
+| --- | --- |
+| Apple シリコン Mac、macOS 15 以上、Python 3.10 以上 | Voxt 2.1.4 と Codex デスクトップ版で基本モードまたはスマートモードを試せます。Codex デスクトップ版はコーディング場面の自動設定に対応します。 |
+| Mac 上のその他の対応クライアント | クライアント用の Skills を導入し、Voxt の通常の音声入力を使います。 |
+| Windows 11 | Windows の音声入力、または独立したローカル音声認識ツールを利用できます。Windows 用の Walkie インストーラー、ショートカット、場面設定は今後の開発・検証項目です。 |
+| Intel Mac と Linux | このプレビューの Voxt インストールは Apple シリコン Mac が対象です。Linux CI は設定処理とパッケージ化を検証します。 |
+
+Windows 11 では、Codex やエディターの空の入力欄にカーソルを置き、
+Win+H を押します。聞き取りが始まったら話し、パネルのマイクをクリックして
+終了します。下書きを確認してから自分で送信してください。
+インターネット接続とマイクへのアクセスが必要です。
+[Microsoft の音声入力ガイド](https://support.microsoft.com/ja-jp/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+
+Windows でローカル音声認識を使う場合は、[Handy の公式プロジェクト](https://github.com/cjpais/Handy)
+から Windows 版を導入できます。Handy でモデルとショートカットを設定し、
+入力欄を選んで試します。Handy を直接使う手順です。Windows での Walkie の統合と実機検証は保留中です。
+
+## コピーして使うインストール Prompt
+
+選んだブロックをそのまま **Codex デスクトップ版**に貼り付けてください。
+初回は基本モードが適しています。スマートモードではローカル音声認識に加えて、
+Voxt で選んだ文章整理モデルを使います。
+
+### 基本モード · ローカル音声認識
+
+```text
+既存の Codex デスクトップ版に Agent Walkie を設定してください。
+https://github.com/Gavin-Meng/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
+Apple シリコン Mac、macOS 15 以上、Python 3.10 以上、Codex デスクトップ版を確認してください。
+試用する既存のプロジェクトは私に選ばせてください。
+--skill-scope project --agent codex --language mixed --processing local --mode basic を使ってください。
+導入、設定、復元の内容を示し、適用のたびに私の承認を待ってください。
+既存の Voxt があれば、まずバージョンと互換性を確認してください。
+
+初回設定は私が行います。
+Voxt がなければ Skill に沿って公式 Voxt 2.1.4 の導入計画を示し、承認後に導入してください。
+私に Voxt を起動させ、システム設定でマイクとアクセシビリティを許可し、文字起こしの初期設定を完了させてください。
+Voxt の音声認識モデル画面で、文字起こし用の対応ローカルモデルを選ぶよう案内してください。
+適切な Qwen3-ASR があれば再利用し、必要なら私がダウンロードします。
+基本モードは忠実な文字起こしを使い、Codex の既存アカウントとモデルを使い続けます。
+
+Voxt の設定を書き込む前に、メニューから通常の手順で終了するよう案内し、新しい計画を示して承認を待ってください。
+適用後に Voxt を開き直し、doctor で Fn 長押し、Codex の場面設定、空の AutoKey を確認してください。
+
+Codex の空の入力欄で実機検証します。
+Fn を長押しし、録音開始を確認して “Explain what an HTTP server does. Do not modify any file.” と話します。
+Fn を離し、Enter を押さずに下書きを待ちます。
+録音が止まること、現在の入力欄に入ること、Do not が残ること、自動送信されないことを確認します。
+もう一度録音し、録音中に Esc を押してから Fn を離し、文字が挿入されないことを確認します。
+Fn を離しても止まらない場合は、Voxt の「設定 → ショートカット」で “Return finishes a recording” を一時的にオフにして再試行し、比較後に元に戻します。
+観察できた結果を項目ごとに記録してください。
+```
+
+### スマートモード · ローカル音声認識 + LLM による文章整理
+
+```text
+既存の Codex デスクトップ版に Agent Walkie を設定してください。
+https://github.com/Gavin-Meng/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
+Apple シリコン Mac、macOS 15 以上、Python 3.10 以上、Codex デスクトップ版を確認してください。
+試用する既存のプロジェクトは私に選ばせてください。
+--skill-scope project --agent codex --language mixed --processing local --mode smart を使ってください。
+導入、設定、復元の内容を示し、適用のたびに私の承認を待ってください。
+既存の Voxt があれば、まずバージョンと互換性を確認してください。
+
+初回設定は私が行います。
+Voxt がなければ Skill に沿って公式 Voxt 2.1.4 の導入計画を示し、承認後に導入してください。
+私に Voxt を起動させ、システム設定でマイクとアクセシビリティを許可し、文字起こしの初期設定を完了させてください。
+Voxt の音声認識モデル画面で、文字起こし用の対応ローカル Qwen3-ASR を選択またはダウンロードします。
+次に Voxt の言語モデル設定で、私の選んだサービスを設定または再利用し、文字起こし用の文章整理モデルを明示的に選びます。
+既存の Ollama や LM Studio のローカルサービスも使えます。
+外部サービスを選ぶ場合は、文字起こしを渡すことを私に確認してください。
+認証情報は Voxt の画面で私が入力します。
+文章整理モデルが利用できるまでスマートモードの設定は一時停止してください。
+同梱の Coding Prompt を使い、Codex の既存アカウントとモデルを使い続けます。
+
+Voxt の設定を書き込む前に、メニューから通常の手順で終了するよう案内し、新しい計画を示して承認を待ってください。
+適用後に Voxt を開き直し、doctor で Fn 長押し、Codex の場面設定、空の AutoKey を確認してください。
+
+Codex の空の入力欄で実機検証します。
+Fn を長押しし、録音開始を確認して “Explain what an HTTP server does. Do not modify any file.” と話します。
+Fn を離し、Enter を押さずに下書きを待ちます。
+録音が止まること、現在の入力欄に入ること、文章整理後も Do not が残り作業が追加されないこと、自動送信されないことを確認します。
+もう一度録音し、録音中に Esc を押してから Fn を離し、文字が挿入されないことを確認します。
+Fn を離しても止まらない場合は、Voxt の「設定 → ショートカット」で “Return finishes a recording” を一時的にオフにして再試行し、比較後に元に戻します。
+観察できた結果を項目ごとに記録してください。
+```
+
 ## Agent に設定を依頼する
 
 [README のインストール文](../README.ja.md) を Coding Agent に渡してください。

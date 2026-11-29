@@ -8,6 +8,100 @@ and insertion. Walkie has no daily service or separate app. The setup scripts
 use Python 3.10+ standard library; do not install this repository's legacy ASR
 dependencies.
 
+## Platforms and versions
+
+The prompts on this page use the public [v0.4.0-preview.1](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) release.
+
+| Environment | What to use today |
+| --- | --- |
+| Apple silicon Mac, macOS 15+, Python 3.10+ | Try Basic or Smart with Voxt 2.1.4 and Codex desktop. Codex desktop has automatic coding scene setup. |
+| Other supported clients on Mac | Install their native Skills and use Voxt's normal dictation. |
+| Windows 11 | Use Windows voice typing or a separate local speech tool. A Walkie installer, hotkey setup, and coding scene integration for Windows are future work. |
+| Intel Mac and Linux | The preview's Voxt installer targets Apple silicon Macs. Linux CI covers setup configuration and packaging. |
+
+On Windows 11, put the cursor in an empty Codex or editor input. Press Win+H,
+wait for listening, then speak. Click the microphone in the voice typing panel
+to stop, review the draft, and send it yourself. Voice typing requires an
+internet connection and microphone access. [Microsoft voice typing guide](https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc)
+
+For local speech recognition on Windows, install the Windows build from
+[Handy's official project](https://github.com/cjpais/Handy). Select a local
+speech model and a transcription shortcut in Handy, then test in the focused
+input. This uses Handy directly. Walkie integration and physical acceptance
+on Windows are pending.
+
+## Copy-ready setup prompts
+
+Paste one whole block into **Codex desktop**. Start with Basic for a first
+trial. Smart keeps local speech recognition and also uses the text model you
+choose in Voxt.
+
+### Basic with local speech recognition
+
+```text
+Set up Agent Walkie for my existing Codex desktop app. Clone
+https://github.com/Gavin-Meng/agent-walkie at tag v0.4.0-preview.1 into a new local directory
+and read .trae/skills/walkie-setup/SKILL.md. Check for an Apple silicon Mac, macOS 15+, Python
+3.10+, and Codex desktop. Ask me to choose an existing project for the trial. Use --skill-scope
+project --agent codex --language mixed --processing local --mode basic. Show the installation,
+settings, and rollback plans, and wait for my approval before applying each plan. Check the
+version and compatibility of any existing Voxt app first.
+
+Pause for my first-run steps. If Voxt is missing, show the Skill's plan for official Voxt 2.1.4
+and apply it after approval. Ask me to launch Voxt, grant Microphone and Accessibility access in
+System Settings, and finish setting up Transcribe. Have me select a supported local model for
+Transcribe on Voxt's Speech Models page. Reuse installed Qwen3-ASR if suitable or let me
+download it there. Use faithful transcription in Basic mode and keep using my Codex account and
+model.
+
+Before writing Voxt settings, ask me to quit it normally from its menu. Generate a fresh plan
+for approval. After applying it, ask me to reopen Voxt and run doctor to check long-press Fn,
+the Codex scene, and an empty AutoKey.
+
+Guide me through a physical test in an empty Codex input. Hold Fn, wait for recording to start,
+and say “Explain what an HTTP server does. Do not modify any file.” Release Fn and wait for the
+draft without pressing Enter. Check that recording stops, the draft goes to the focused input,
+“Do not” survives, and nothing is sent automatically. Record again, press Esc while recording,
+release Fn, and check for any inserted text. If recording continues after release, have me
+temporarily turn off “Return finishes a recording” under Voxt Settings → Shortcuts and repeat
+the test. Restore the original setting after the comparison. Report each observed result.
+```
+
+### Smart with local speech recognition and LLM cleanup
+
+```text
+Set up Agent Walkie for my existing Codex desktop app. Clone
+https://github.com/Gavin-Meng/agent-walkie at tag v0.4.0-preview.1 into a new local directory
+and read .trae/skills/walkie-setup/SKILL.md. Check for an Apple silicon Mac, macOS 15+, Python
+3.10+, and Codex desktop. Ask me to choose an existing project for the trial. Use --skill-scope
+project --agent codex --language mixed --processing local --mode smart. Show the installation,
+settings, and rollback plans, and wait for my approval before applying each plan. Check the
+version and compatibility of any existing Voxt app first.
+
+Pause for my first-run steps. If Voxt is missing, show the Skill's plan for official Voxt 2.1.4
+and apply it after approval. Ask me to launch Voxt, grant Microphone and Accessibility access in
+System Settings, and finish setting up Transcribe. Have me select or download a supported local
+Qwen3-ASR model for Transcribe on Voxt's Speech Models page. In Voxt's Language Models settings,
+have me configure or reuse the service I choose, then explicitly select a text model for
+Transcribe. An existing local Ollama or LM Studio server is an option. Ask me to approve a
+remote service processing my transcript if I choose one. I will enter credentials in Voxt. Pause
+Smart setup until a text model is ready. Apply the kit's Coding Prompt and keep using my Codex
+account and model.
+
+Before writing Voxt settings, ask me to quit it normally from its menu. Generate a fresh plan
+for approval. After applying it, ask me to reopen Voxt and run doctor to check long-press Fn,
+the Codex scene, and an empty AutoKey.
+
+Guide me through a physical test in an empty Codex input. Hold Fn, wait for recording to start,
+and say “Explain what an HTTP server does. Do not modify any file.” Release Fn and wait for the
+draft without pressing Enter. Check that recording stops, the draft goes to the focused input,
+cleanup keeps “Do not” and adds no tasks, and nothing is sent automatically. Record again, press
+Esc while recording, release Fn, and check for any inserted text. If recording continues after
+release, have me temporarily turn off “Return finishes a recording” under Voxt Settings →
+Shortcuts and repeat the test. Restore the original setting after the comparison. Report each
+observed result.
+```
+
 ## Install through your Agent
 
 Copy the [README prompt](../README.md) into Codex, Claude Code or another
@@ -120,4 +214,4 @@ setup scripts, resources, regression tests, content manifest and Apache-2.0
 license. It excludes private receipts, audio, downloaded apps/models and the
 historical recording/browser runtime. Linux and macOS CI test configuration and
 failure handling in temporary homes. Real signed-app installation is separately
-tested on macOS; human speech and a fresh Mac remain untested.
+tested on macOS. Clean-Mac setup and end-to-end human Fn acceptance are pending.
